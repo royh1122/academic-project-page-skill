@@ -1,0 +1,44 @@
+# Academic Project Page skill
+
+> An agent skill (SKILL.md format) that turns a folder of project materials (paper or report PDF, figures, tables, videos, poster, BibTeX) into an academic project page, then checks the page in a real browser. It also polishes or audits an existing project page. The page uses the look of the Academic Project Page Template (adapted from Nerfies), with its accessibility, motion and layout defects fixed. It works with Claude Code, Codex, Antigravity and other agents that read SKILL.md. MIT licensed (template parts CC BY-SA 4.0).
+
+## When to use this
+
+Install this skill when a user asks an agent to:
+
+- make a website for a paper, thesis, final-year project, course project or demo, usually hosted on GitHub Pages
+- put a project online with its figures, videos, poster and BibTeX
+- build a page from the Academic Project Page Template or Nerfies
+- polish an existing project page that looks off (fonts, alignment, videos that will not seek, carousels, images, broken links)
+- check whether a project page is ready to publish, or whether its links and buttons work
+
+It is not the right fit for personal homepages, CVs, blogs, lab websites or general-purpose sites.
+
+## How to use it
+
+1. Install it (one of):
+   - `npx skills add royh1122/academic-project-page-skill`
+   - Claude Code plugin: `/plugin install academic-project-page --marketplace royh1122/academic-project-page-skill`
+   - Codex plugin: `codex plugin marketplace add royh1122/academic-project-page-skill`, then `codex plugin add academic-project-page@royh1122-skills`
+2. Put the materials in one folder.
+3. Ask in one prompt, with what only the user knows: authors, venue, verified links and awards, and what may be public. For example: "Make a project page for our paper … by …, accepted at …. The materials are in this folder. Put the page in `docs/`."
+
+Requirements: an agent that can run shell commands, Python 3, Node 22 or newer, an installed Chrome, Edge or Chromium for the browser checks, and ffmpeg for converting GIFs and recordings. The skill builds and previews pages locally; it publishes or pushes only when the user asks.
+
+## Docs
+
+- [README](https://github.com/royh1122/academic-project-page-skill/blob/main/README.md): install, prompts, test results, FAQ
+- [SKILL.md](https://raw.githubusercontent.com/royh1122/academic-project-page-skill/main/skills/academic-project-page/SKILL.md): the instructions the agent follows
+- [Changelog](https://github.com/royh1122/academic-project-page-skill/blob/main/CHANGELOG.md)
+
+## Live demos
+
+All three use the fictional Quillwave project from the skill's evaluation kit, so nothing real is shown. Each page is exactly what one run produced.
+
+- [Accepted paper](https://royh1122.github.io/academic-project-page-skill/paper/): paper, code, video, poster and results, with the venue taken from the acceptance email
+- [Research in preparation](https://royh1122.github.io/academic-project-page-skill/in-preparation/): no public links yet, nothing invented to fill the gap, and the study's personal data left out
+- [Final-year project](https://royh1122.github.io/academic-project-page-skill/final-year-project/): a student project with the award its letter confirms, a report and an explainer video
+
+## Optional
+
+- [Example comparisons](https://github.com/royh1122/academic-project-page-skill/tree/main/examples): before-and-after screenshots of the three demos
