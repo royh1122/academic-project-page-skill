@@ -61,9 +61,9 @@ UNTESTED = {
 # changed reference). (name, what is planted, audit_id expected, pending: True while the check is not in the
 # audit yet; a pending fixture is reported but does not fail the run. Clear the flag when the check lands.)
 GENERATED = [
-    ('size-60mb', 'a 60 MB video file (GitHub warns over 50 MB)', 'file-large', True),
-    ('size-101mb', 'a 101 MB video file (GitHub rejects files over 100 MB)', 'file-too-large', True),
-    ('srcset-only', 'an image whose only reference is a srcset candidate, and the file is missing', 'resource-missing', True),
+    ('size-60mb', 'a 60 MB video file (GitHub warns over 50 MB)', 'file-large', False),
+    ('size-101mb', 'a 101 MB video file (GitHub rejects files over 100 MB)', 'file-too-large', False),
+    ('srcset-only', 'an image whose only reference is a srcset candidate, and the file is missing', 'resource-missing', False),
 ]
 GENERATED_BASE = FIXTURES / 'update-v1' / 'docs'
 
@@ -123,6 +123,7 @@ def specs():
 def coverage():
     ids = re.findall(r"^\s*\['([a-z0-9-]+)',", (SCRIPTS / 'lib' / 'findings.mjs').read_text(encoding='utf-8'), re.M)
     planted = {d['audit_id'] for spec in specs().values() for d in spec['defects'] if d.get('audit_id')}
+    planted |= {audit_id for _, _, audit_id, pending in GENERATED if not pending}
     uncovered = [i for i in ids if i not in planted and i not in UNTESTED]
     stale = [i for i in UNTESTED if i in planted or i not in ids]
     print(f'{len(ids)} finding ids: {len(planted & set(ids))} with a planted flaw, {len(set(ids) & set(UNTESTED))} listed as untested.')

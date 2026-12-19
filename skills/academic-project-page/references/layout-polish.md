@@ -48,6 +48,18 @@ Read this before arranging media. Part 1 applies to any academic project page, w
 
 - Pick local poster frames by looking at candidates: a representative frame with no typos, black frames, or mid-transition blur.
 
+### Media files
+
+- Video for the web: H.264 at CRF 26, at most 1920 px wide, AAC audio at 96 kbit/s (for a silent loop, `-an` instead of the audio options):
+
+  ```bash
+  ffmpeg -i input.mp4 -c:v libx264 -crf 26 -preset slow -vf "scale='min(1920,iw)':-2" -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart output.mp4
+  ```
+
+  A video still over 50 MB belongs on YouTube, embedded; GitHub rejects files over 100 MB.
+- Figures: export at about twice their shown width, no more (a 960 px column needs about 1920 px). PNG for plots and diagrams, JPEG at quality 85 for photos and renders.
+- A figure only in a PDF: prefer its file from the LaTeX source when the materials have one; otherwise render the page with `pdftoppm -r 200 -f <page> -l <page> -png paper.pdf fig` and crop to the figure, or extract the embedded image with PyMuPDF.
+
 ### Motion
 
 - Nothing moves by itself for visitors who prefer reduced motion: no autoplaying video, no rotating carousel, no entrance animation, no smooth scrolling. Any rotation has a visible pause control and stops on hover and focus.
@@ -58,6 +70,18 @@ Read this before arranging media. Part 1 applies to any academic project page, w
 - Tables: caption above, natural width (never stretched), a keyboard-focusable scrolling container on narrow screens; cells do not wrap. Right-align numeric columns, left-align text.
 - In the title, keep hyphenated terms (such as Non-Autoregressive) from breaking at the hyphen; in the header's status, venue, and award lines, keep year ranges and short labels together ("2025–2026" in `<span class="nowrap">`). In body text a break at a hyphen is normal.
 - Buttons and links say what they do or where they go ("Paper", "Code", "Download poster (PDF, 2.4 MB)", "Copy"), never "Click here" or "Learn more". One action keeps one name across the page, buttons share one capitalisation style, and each label fits one line at 360 px.
+
+### Math
+
+- Inline symbols in HTML: `<i>x</i><sup>2</sup>`, `<i>O</i>(<i>n</i> log <i>n</i>)`, Unicode (α, ≤, ∑). No library for these.
+- Display equations (a theorem, a loss, a bound): KaTeX from a CDN, only on a page that shows them. Write `$$ ... $$` for a display and `\( ... \)` inline, then check the slice shows rendered math, not its source:
+
+  ```html
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]})"></script>
+  ```
 
 ## Part 2: The bundled template
 

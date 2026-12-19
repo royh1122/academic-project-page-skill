@@ -171,8 +171,10 @@ async (page) => {
       const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
       navLinks.forEach(a => { if (!document.querySelector(a.getAttribute('href'))) out.failures.push(`Navigation link to missing section ${a.getAttribute('href')}`); });
 
+      // srcset holds comma-separated candidates ("a.png 1x, b.png 2x"); each URL is a resource of its own.
+      const candidates = value => (value || '').split(/,\s+/).map(part => part.trim().split(/\s+/)[0]);
       out.localRefs = [...new Set([...document.querySelectorAll('[src], [href], [poster], [data-zoom-src], source[srcset], img[srcset]')]
-        .flatMap(el => ['src', 'href', 'poster', 'data-zoom-src'].map(attr => el.getAttribute(attr)))
+        .flatMap(el => [...['src', 'href', 'poster', 'data-zoom-src'].map(attr => el.getAttribute(attr)), ...candidates(el.getAttribute('srcset'))])
         .filter(ref => ref && !/^(https?:|mailto:|#|data:|javascript:)/.test(ref)))];
       document.querySelectorAll('iframe').forEach(frame => {
         if (!frame.getAttribute('title')) out.failures.push(`Iframe without a title (screen readers announce it by title): ${(frame.getAttribute('src') || '').slice(0, 80)}`);
@@ -241,6 +243,11 @@ async (page) => {
     for (const ref of report.localRefs) {
       const response = await page.request.get(new URL(ref, page.url()).href);
       if (!response.ok()) failures.push(`Missing local resource ${ref} (${response.status()})`);
+      // GitHub rejects a pushed file over 100 MB and warns over 50 MB; visitors wait for it either way.
+      const megabytes = Number(response.headers?.()['content-length'] || 0) / 2 ** 20;
+      const fix = 'compress it (layout-polish.md, Media files), or host a video on YouTube and embed it';
+      if (megabytes > 100) failures.push(`File over 100 MB: ${ref} (${Math.round(megabytes)} MB); GitHub rejects the push, so ${fix}.`);
+      else if (megabytes > 50) warnings.push(`Large file: ${ref} (${Math.round(megabytes)} MB); GitHub warns over 50 MB and visitors wait for it, so ${fix}.`);
       await response.dispose();
     }
 
@@ -323,18 +330,35 @@ async (page) => {
         await new Promise(resolve => setTimeout(resolve, 120));
       }
       await new Promise(resolve => setTimeout(resolve, 600));
-      const found = [];
-      for (const el of document.querySelectorAll('body *')) {
-        if (![...el.childNodes].some(node => node.nodeType === 3 && node.data.trim())) continue;
-        if (el.closest('[inert], [aria-hidden="true"], dialog, details:not([open]), script, style, noscript, template')) continue;
-        if (!el.checkVisibility() || getComputedStyle(el).visibility === 'hidden') continue;
+      const hidden = el => {
         let opacity = 1, pinned = false;
         for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
           const cs = getComputedStyle(a);
           opacity *= parseFloat(cs.opacity);
           if (/fixed|sticky/.test(cs.position)) pinned = true;
         }
-        if (opacity < 0.1 && !pinned) found.push(`${el.tagName.toLowerCase()} "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)}"`);
+        return opacity < 0.1 && !pinned;
+      };
+      const candidates = [...document.querySelectorAll('body *')].filter(el =>
+        [...el.childNodes].some(node => node.nodeType === 3 && node.data.trim())
+        && !el.closest('[inert], [aria-hidden="true"], dialog, details:not([open]), script, style, noscript, template')
+        && el.checkVisibility() && getComputedStyle(el).visibility !== 'hidden' && hidden(el));
+      // A reveal can lag behind a fast scroll on a busy machine: give each one its own turn in view, and let
+      // its fade finish, before calling it hidden.
+      const settle = async () => {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        for (let waited = 0; waited < 2000 && document.getAnimations().some(a => a.playState === 'running'
+          && a.effect?.getComputedTiming?.().iterations !== Infinity); waited += 100) {
+          await new Promise(resolve => setTimeout(resolve, 100));
+        }
+      };
+      const found = [];
+      for (const el of candidates) {
+        if (!hidden(el)) continue;
+        el.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await new Promise(resolve => setTimeout(resolve, 150));
+        await settle();
+        if (hidden(el)) found.push(`${el.tagName.toLowerCase()} "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)}"`);
       }
       window.scrollTo(0, 0);
       return found;

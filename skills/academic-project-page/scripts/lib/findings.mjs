@@ -42,6 +42,8 @@ export const FINDINGS = [
   ['poster-blank', /^Video poster is a blank/],
   ['video-size', /^Video without width\/height/],
   ['resource-missing', /^Missing local resource/],
+  ['file-too-large', /^File over 100 MB/],
+  ['file-large', /^Large file:/],
   ['root-relative', /^Root-relative paths/],
   ['range-requests', /ignores Range/],
   ['motion-video', /^Videos keep playing under prefers-reduced-motion/],

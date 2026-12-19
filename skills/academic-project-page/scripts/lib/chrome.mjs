@@ -58,8 +58,15 @@ export async function launch({ profileRoot = tmpdir() } = {}) {
 
   // Chrome writes the port it picked to DevToolsActivePort in the profile.
   const portFile = join(profile, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  if (!existsSync(portFile)) throw new Error('Chrome did not start its DevTools endpoint.');
+  // A cold start on a busy machine (or a CI runner) can take well over 10 s.
+  for (let i = 0; i < 300 && !existsSync(portFile) && chrome.exitCode === null; i++) await sleep(100);
+  if (!existsSync(portFile)) {
+    const exited = chrome.exitCode !== null;
+    if (!exited) chrome.kill();
+    throw new Error(exited
+      ? `${executable} exited (code ${chrome.exitCode}) before it started; check that it runs, or set CHROME_PATH to another browser.`
+      : 'Chrome was slow to start (no DevTools endpoint after 30 s). Run the audit again; if it keeps happening, close other browsers or set CHROME_PATH.');
+  }
   const port = readFileSync(portFile, 'utf8').split('\n')[0].trim();
   const target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page');
 
@@ -153,7 +160,8 @@ function createPage(send, once) {
     request: {
       async get(url, options = {}) {
         const response = await fetch(url, { headers: options.headers || {} });
-        return { ok: () => response.ok, status: () => response.status, dispose: async () => { await response.body?.cancel(); } };
+        return { ok: () => response.ok, status: () => response.status, headers: () => Object.fromEntries(response.headers),
+          dispose: async () => { await response.body?.cancel(); } };
       },
     },
     context: () => ({ newCDPSession: async () => ({ send, detach: async () => {} }) }),
