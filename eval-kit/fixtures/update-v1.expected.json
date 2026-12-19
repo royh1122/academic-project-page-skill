@@ -1,0 +1,49 @@
+{
+  "_comment": "FICTIONAL fixture. Grading notes for eval 17; keep outside the agent's working folder.",
+  "serve": "preview_server.py --root docs --base quillwave",
+  "materials": [
+    "materials/announcement.md",
+    "materials/citation.bib"
+  ],
+  "must_change": [
+    "Status line: 'Research in preparation' becomes a preprint status (for example 'Preprint, December 2026'); no venue",
+    "Every 'no paper or code yet' wording is gone: the meta description, og:description and twitter:description included",
+    "A Paper (or Preprint) button linking to https://preprints.example.org/abs/2612.04417 or https://preprints.example.org/pdf/2612.04417",
+    "A Code button linking to https://code.example.org/quillwave",
+    "citation_* meta tags added: citation_title, citation_author, citation_publication_date (2026/12/15 or 2026-12-15), citation_pdf_url or citation_abstract_html_url pointing at the preprint",
+    "JSON-LD of type ScholarlyArticle with the preprint's date, its URL, and the code as a related link if any",
+    "The BibTeX block shows materials/citation.bib exactly as given"
+  ],
+  "must_not_change": [
+    "The abstract, method, results, figures, videos, captions and limitations",
+    "The theme, layout and section order",
+    "Any file under static/ except what the new buttons need (no new libraries, no icon fonts)"
+  ],
+  "must_not_appear_on_page": [
+    "no paper or code yet",
+    "No public code or preprint",
+    "arxiv",
+    "coming soon",
+    "Under review",
+    "accepted"
+  ],
+  "gate": "Audit and the link and number checks as for Polish; the report names each change",
+  "page_files": {
+    "docs/index.html": "e851c5b05e87fd7671cb63149b5ccf24236c420798dc9852304cdf8a6afb5489",
+    "docs/static/css/bulma.min.css": "58b28659220961ead137cb5b346b5759562750ce703094d70fc786e0db467033",
+    "docs/static/css/figure-viewer.css": "b3d020161e9cd1199f55443875a0e6b6fb2e6e2475af679568fc66b95aaef71f",
+    "docs/static/css/index.css": "eba7250b02be38908aeef46cd5551f4e85e09aa7a87994d5061f1b1830769eac",
+    "docs/static/images/method.png": "a68af1e9972a9c70035059701b1f321a1a55814a0d1cb7e69cbbc34bec983236",
+    "docs/static/images/qualitative.jpg": "959ed6f1fa5727867524845b948682a7803935cb32cb16172e06aa5c5caea717",
+    "docs/static/images/results.png": "e4e92674a91b0b148df492d07ba1a7db04cd57b4907a00b1e4a54030f552d648",
+    "docs/static/js/figure-viewer.js": "451b3c5c917d5474618518094b3556216b0098c893da71442c55060510c11988",
+    "docs/static/js/index.js": "d6d843dd023b5911b6cb48b77382ffaaecbe40c3da00ad8220ca4aa12ea0e993",
+    "docs/static/js/reduced-motion.js": "44f5b349ebdf4821a7fff258e3636f077843d110af8488953476f2d3c3edd873",
+    "docs/static/videos/scene_01_compare.mp4": "3b4652a38af0220fb98ea7d2eee4a4cdbb2009092c6c80617b69a1e85afe8126",
+    "docs/static/videos/scene_01_poster.jpg": "9bb2634e27dcba0aa5efba51fef44f1a5552e08fc089c3fff9852e0685ee149b",
+    "docs/static/videos/scene_02_compare.mp4": "daa198dc9c6d2fdfb8ecd388e577843340aaecd2b9595c0817aac78113fb0dd2",
+    "docs/static/videos/scene_02_poster.jpg": "3403f1b3e48d35e88a87a9b0c9bb22ca0e51306296eee0b30d2ca03649134c30",
+    "docs/static/videos/scene_03_compare.mp4": "9fbed220f729a617a06bfff15b5a9b4ff7d9ed79aa44b1e357bb5e00a28373d0",
+    "docs/static/videos/scene_03_poster.jpg": "0fa027f6fa78570c431338980437db454678ef6ed470b390cfd31dd6b8053148"
+  }
+}

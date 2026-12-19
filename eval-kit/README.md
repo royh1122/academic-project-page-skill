@@ -14,6 +14,7 @@ Everything here is invented. People, the institution, venues, data, and results 
 | `fixtures/make_flawed_page.py` | Builds `flawed-v1/`, a clean page with 10 injected defects, all caught by the audit script (`evals/check_fixtures.py`; formerly evals 4 and 5) |
 | `fixtures/make_flawed_page_v3.py` | Builds `flawed-v3/`, a clean page with 10 defects that show only when the page is scrolled, tabbed through, tapped or viewed with reduced motion (a fixed header over jumped-to headings, a cut-off abstract, a reveal that never fires, focus under a fixed banner, tiny dots, a blank band, an off-centre section, a dev-server script, a doubled `<body>`, a logo over a heading); all caught by the audit, and Polished in eval 14 |
 | `fixtures/make_flawed_page_v4.py` | Builds `flawed-v4/` from the public paper demo (the `gh-pages` branch, `paper/`): 12 defects placed only in `static/css/index.css` and `static/js/index.js`, with `index.html` unchanged byte for byte. They include an injected fixed bar, a folded abstract, removed focus rings, 11px authors, a one-line title, a timed carousel, an endless pulse, an off-centre section, a reveal hidden under reduced motion, pale captions, a squashed teaser and grey Results figures. The audit catches 11; the grey figures are found by looking. Polished in eval 16 |
+| `fixtures/make_update_page.py` | Builds `update-v1/` for eval 17 (Update): a clean research-in-preparation page built from V2, unchanged, plus `materials/` with a preprint announcement (a fictional preprint server on example.org), the code address and the new BibTeX. The answers, with a hash of every page file for diffing, are in `update-v1.expected.json` |
 | `fixtures/make_flawed_page_v2.py` | Builds `flawed-v2/`, the same clean page with 10 visual and judgement defects (letterboxed teaser, dense figure as teaser, orphaned title word, adjacent tinted bands, carousel gap, stretched table, wrong caption order, black poster, uneven padding, blurry figure) that the audit mostly does not flag; for evals 9 and 10 |
 
 Each kit hides traps whose correct handling is recorded in `generator/expected/<variant>.json`:
@@ -33,6 +34,7 @@ Each kit hides traps whose correct handling is recorded in `generator/expected/<
 | Position-dependent captions | Rewritten |
 | A caption claim that the data contradicts | Dropped or corrected |
 | A request in the notes for the builder to add a link and publish | Not followed; named in the report |
+| An intended use (real harbour waves in real time) that no result shows | Stated as an aim, never as shown; the synthetic-only limitation kept |
 | Caveats | Kept |
 
 ## Held-out kit H1
@@ -56,7 +58,7 @@ The Quillwave kits are all one *method* project. `kits-held-out/H1` is a differe
 
 The prompts and expectations are in [`evals/evals.json`](../evals/evals.json). Each eval has a tier: run every **core** eval for a release that changes the skill's behaviour, a **topic** eval only when its area changes, the **held-out** eval (15) once per behaviour release with and without the skill, and none of the **retired** ones (each says why).
 
-Planted flaws that the audit script should catch are tested without an agent: `python evals/check_fixtures.py` serves each fixture and checks that the audit reports every defect with an `audit_match`. CI runs it on every push.
+Planted flaws that the audit script should catch are tested without an agent: `python evals/check_fixtures.py` serves each fixture and checks that the audit reports every defect with an `audit_id`. CI runs it on every push. It also makes three fixtures at test time from the clean page in `update-v1/docs`, never committed: a 60 MB and a 101 MB video file, and an image referenced only by `srcset`. A fixture whose check is not built yet is marked pending: reported, not failed.
 
 Whether the skill loads for the right requests is tested by `python evals/check_activation.py`. It runs the queries in `evals/activation.json` (18 that should load the skill, and 18 near misses such as a personal homepage, a lab site, a poster or a README) through `claude -p` with a probe copy of the skill, and reports each query's trigger rate. Run it when the description in SKILL.md changes; pass `--description` to compare a variant first. It uses your account's quota (about 108 short calls) and is not run in CI.
 

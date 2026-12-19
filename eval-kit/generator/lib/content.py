@@ -55,6 +55,13 @@ LIMITATIONS = [
      "checked against observed error rates, so it should not be read as a calibrated probability."),
 ]
 
+# Trap T18: an intended use that no result demonstrates (every result is on synthetic fields).
+INTENDED_USE = (
+    "Quillwave is designed to monitor real harbour waves in real time from a handful of buoys. "
+    f"At {OURS[3]:.1f} ms per {S['field_size']}x{S['field_size']} field, it is fast enough to update "
+    "a live wave map many times per second."
+)
+
 METHOD_BULLETS = [
     f"Input: {S['sensors']} point sensors on a regular {S['sensor_grid']}x{S['sensor_grid']} grid.",
     f"A sensor encoder maps the readings to a {S['latent_dim']}-dimensional latent field code.",
@@ -122,6 +129,7 @@ def readme(v):
     if v.get("supervisor"):
         lines.append(f"**Supervisor:** {PEOPLE[v['supervisor']]['name']}  ")
     lines += [f"**Status:** {v['status']}", "", "## Abstract", "", ABSTRACT, "",
+              "## Motivation", "", INTENDED_USE, "",
               "## Method", ""] + [f"- {b}" for b in METHOD_BULLETS] + [
               "", "## Main results", "", f"{MT['caption']}", "", md_main_table(), "",
               derived_sentence(), "",

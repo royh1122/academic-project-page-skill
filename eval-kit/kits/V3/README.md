@@ -11,6 +11,10 @@
 
 Quillwave reconstructs a full 256x256 ripple field from 64 point sensors. Ripple fields are procedurally generated sums of interfering circular waves: cheap to synthesise, but hard to interpolate, because the wave fronts between sensors are lost by smooth interpolation. Quillwave encodes the sensor readings into a 128-dimensional latent field code and decodes it with a coordinate-based field decoder. On RippleBench-Synthetic, a benchmark of 500 synthetic test fields generated for this work, Quillwave reaches 29.46 dB PSNR and 0.887 SSIM, 5.41 dB above radial-basis interpolation (the best baseline), which is a 71.2% lower mean squared error. It is also 1.36x faster than radial-basis interpolation at inference. All results are on synthetic fields only.
 
+## Motivation
+
+Quillwave is designed to monitor real harbour waves in real time from a handful of buoys. At 4.7 ms per 256x256 field, it is fast enough to update a live wave map many times per second.
+
 ## Method
 
 - Input: 64 point sensors on a regular 8x8 grid.

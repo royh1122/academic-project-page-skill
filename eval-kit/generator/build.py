@@ -23,7 +23,7 @@ from lib import images as I  # noqa: E402
 from lib import latex as L  # noqa: E402
 from lib import video as VID  # noqa: E402
 from lib.common import FONT_DIR, NUM, P, save_png, sha256, write_json, write_text  # noqa: E402
-from lib.traps import catalogue, must_not_contain  # noqa: E402
+from lib.traps import catalogue, comprehension_key, must_not_contain  # noqa: E402
 from PIL import Image  # noqa: E402
 
 BUILD = HERE / "_build"
@@ -214,6 +214,7 @@ def write_expected(kit, ov, award):
         }[vid],
         "traps": catalogue(vid, kit),
         "must_not_appear_on_page": mnc,
+        "comprehension_key": comprehension_key(vid),
         "final_numbers_source": "generator/numbers.json",
         "total_bytes": sum(m["bytes"] for m in manifest.values()),
         "manifest": manifest,
