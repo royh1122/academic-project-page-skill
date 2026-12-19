@@ -17,7 +17,7 @@ const usage = `Usage: node audit.mjs <url> [--out <dir>] [--no-screenshots] [--s
   --skip-style      Skip check_style.js (for an explicitly requested redesign with different typography)
 
 Prints failures (fix all) and warnings (fix, or defend each in one sentence), each with an [id], then the
-screenshot paths and a summary line.`;
+screenshot paths, the slices to open ("Open these") and a summary line.`;
 
 // Piping into a pager or `head` closes stdout early; that is not a failure of the checks.
 // Keep running so Chrome is still closed and its profile removed.
@@ -34,6 +34,36 @@ const outIndex = args.indexOf('--out');
 const out = resolve(outIndex >= 0 ? args[outIndex + 1] : '.page-audit');
 const sliceIndex = args.indexOf('--max-slices');
 const maxSlices = sliceIndex >= 0 ? Math.max(1, parseInt(args[sliceIndex + 1], 10) || 12) : 12;
+
+// Runs in the page: vertical spans of media and tables, and of whatever each finding message names.
+const locateSpots = messages => {
+  const span = el => { const r = el.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; };
+  const shown = el => el.checkVisibility() && el.getBoundingClientRect().width >= 48 && el.getBoundingClientRect().height >= 48
+    && !el.closest('[inert], [aria-hidden="true"], [data-cloned]');
+  const media = [...document.querySelectorAll('img, video, iframe, object, embed, canvas, table')].filter(shown)
+    .map(el => [...span(el), el.tagName === 'TABLE' ? 'table' : 'media']);
+  const texts = [...document.querySelectorAll('body *')].filter(el => el.checkVisibility() && !el.closest('script, style'));
+  const found = messages.map(message => {
+    const boxes = [];
+    const quoted = [...message.matchAll(/"([^"]{3,})"/g)].map(m => m[1].replace(/\s+/g, ' ').trim().slice(0, 30))
+      .filter(q => !/^(false|true|none)$/.test(q) && !/^[.#]?[\w-]+="/.test(q));
+    for (const q of quoted) {
+      // The innermost visible element whose text holds the quote.
+      const el = texts.filter(e => e.textContent.replace(/\s+/g, ' ').includes(q))
+        .find((e, _, all) => !all.some(o => o !== e && e.contains(o)));
+      if (el && el.getBoundingClientRect().height > 0) boxes.push(span(el));
+    }
+    for (const [file] of message.matchAll(/[\w.-]+\.(?:png|jpe?g|gif|webp|svg|avif|mp4|webm|mov|pdf)\b/gi)) {
+      document.querySelectorAll('[src], [poster], [href], [srcset], [data-zoom-src], source').forEach(el => {
+        const refs = ['src', 'poster', 'href', 'srcset', 'data-zoom-src'].map(a => el.getAttribute(a) || '').join(' ');
+        const target = el.tagName === 'SOURCE' ? el.parentElement : el;
+        if (refs.includes(file) && target.checkVisibility() && target.getBoundingClientRect().height > 0) boxes.push(span(target));
+      });
+    }
+    return boxes;
+  });
+  return { media, found };
+};
 
 // The check files are function expressions over a Playwright-style page (lib/chrome.mjs).
 const here = dirname(fileURLToPath(import.meta.url));
@@ -78,7 +108,7 @@ try {
       for (const message of list) {
         const id = findingId(message, fallback);
         console.log(`  ${level} [${id}] ${message}`);
-        findings.push({ level, id });
+        findings.push({ level, id, message });
       }
     }
     if (fails.length) failed = true;
@@ -90,8 +120,8 @@ try {
 
   if (!args.includes('--no-screenshots')) {
     mkdirSync(out, { recursive: true });
-    console.log('Screenshots (open every one before reporting):');
-    const sliced = [];
+    console.log('Screenshots:');
+    const sliced = [], openThese = [];
     for (const width of [375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(async () => {
@@ -116,6 +146,20 @@ try {
             .map(h => [h.getBoundingClientRect().top + scrollY, h.textContent.trim().replace(/\s+/g, ' ').slice(0, 30)]),
         }));
         const count = Math.ceil(height / 900), saved = Math.min(count, maxSlices);
+        // Which slices to open: the first and last, every slice with media or a table, and every slice that holds
+        // something a finding names (quoted text or a file name). Findings that name nothing placeable are listed.
+        const spots = await page.evaluate(locateSpots, findings.map(f => f.message));
+        const open = new Map([[0, ['top']], [saved - 1, ['end']]]);
+        const mark = (top, bottom, why) => {
+          for (let i = Math.max(0, Math.floor(top / 900)); i <= Math.min(saved - 1, Math.floor(Math.max(top, bottom - 1) / 900)); i++) {
+            if (!open.has(i)) open.set(i, []);
+            if (!open.get(i).includes(why)) open.get(i).push(why);
+          }
+        };
+        spots.media.forEach(([top, bottom, kind]) => mark(top, bottom, kind));
+        spots.found.forEach((boxes, index) => boxes.forEach(([top, bottom]) => mark(top, bottom, `[${findings[index].id}]`)));
+        const placed = new Set(findings.filter((_, index) => spots.found[index].length).map(f => f.id));
+        const unplaced = [...new Set(findings.map(f => f.id))].filter(id => !placed.has(id));
         // Name what each slice shows, so a finding can be matched to the slice that shows it.
         const guide = [];
         for (let i = 0; i < saved; i++) {
@@ -137,7 +181,10 @@ try {
           const natural = media.tagName === 'VIDEO' ? media.videoWidth : media.naturalWidth;
           return { tag: media.tagName.toLowerCase(), src: (media.currentSrc || media.getAttribute('src') || media.querySelector('source')?.getAttribute('src') || '').split('/').pop(), shown: Math.round(media.getBoundingClientRect().width), natural };
         }) : null;
-        sliced.push(`  ${width} px, ${saved} slices of 900 px (legible; open every one):\n${guide.join('\n')}`
+        const chosen = [...open.keys()].sort((a, b) => a - b);
+        openThese.push(`  ${width} px: ${chosen.map(i => `page-${width}-${String(i + 1).padStart(2, '0')}.png (${open.get(i).join(', ')})`).join(', ')}`
+          + (unplaced.length ? `\n    Not placed on a slice, so find them by looking: ${unplaced.map(id => `[${id}]`).join(', ')}` : ''));
+        sliced.push(`  ${width} px, ${saved} slices of 900 px:\n${guide.join('\n')}`
           + (count > saved ? `\n    The page is ${height} px tall, so slices stop at ${saved * 900} px; rerun with --max-slices ${count} for the rest.` : '')
           + (teaser ? `\n    Teaser at ${width} px: ${teaser.tag} ${teaser.src ? `${teaser.src} ` : ''}shown ${teaser.shown} px wide`
             + (teaser.natural ? `, ${Math.round(100 * teaser.shown / teaser.natural)}% of its natural ${teaser.natural} px; check its text and labels still read.` : ' (natural width not loaded).') : ''));
@@ -155,12 +202,13 @@ try {
         console.log(`  ${pdfPath}  (embedded PDF; blank in the full-page shot above)`);
       }
     }
-    console.log(`Slices in ${out} (open these; the full-page shots above are too small to read):\n${sliced.join('\n')}`);
+    console.log(`Slices in ${out} (legible; the full-page shots above are too small to read):\n${sliced.join('\n')}`);
+    console.log(`Open these (the first look; scoped work opens the slices of its part):\n${openThese.join('\n')}`);
   }
 } finally {
   await close();
 }
-// One line to read first, and to cite: defended warnings are named by id in the report.
+// One line to read first; the ids let runs be compared (the before and after counts of a Polish).
 const count = level => findings.filter(f => f.level === level).length;
 const ids = [...new Set(findings.map(f => f.id))];
 console.log(`Summary: FAIL ${count('FAIL')} / WARN ${count('WARN')}${ids.length ? `: ${ids.join(', ')}` : ''}`);

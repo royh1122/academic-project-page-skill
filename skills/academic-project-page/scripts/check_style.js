@@ -5,9 +5,11 @@
 // first family in the computed list. "optional": true skips a selector the page does not use.
 // Profile lookup: the second argument (object or path), else $THEME_PROFILE, else
 // <this skill>/references/theme-profile.json found from the running script, else ./references/.
+// A wrong font (family or rendered face) or a missing baseline element fails; size, weight and colour drift from
+// the profile is a warning, since a page can differ from the theme on purpose.
 async (page, profileArg) => {
   const previousViewport = page.viewportSize();
-  const failures = [];
+  const failures = [], drift = [];
   const evidence = {};
   const expect = (condition, message) => { if (!condition) failures.push(message); };
 
@@ -79,7 +81,9 @@ async (page, profileArg) => {
       }, Object.keys(expected));
       evidence[selector] = actual;
       for (const [key, value] of Object.entries(expected)) {
-        expect(compare(key, value, actual[key]), `${selector}: expected ${key}=${show(value)}, got ${actual[key]}`);
+        if (!compare(key, value, actual[key])) {
+          (key === 'fontFamily' ? failures : drift).push(`${selector}: expected ${key}=${show(value)}, got ${actual[key]}`);
+        }
       }
     }
 
@@ -107,8 +111,12 @@ async (page, profileArg) => {
       }
     }
 
-    if (failures.length) throw new Error(`Style verification failed (${profile.name || 'theme profile'}):\n${failures.join('\n')}\nEvidence: ${JSON.stringify(evidence)}`);
-    return { status: 'pass', profile: profile.name, evidence };
+    const warnings = drift.map(message => `${message} (drift from the theme; fix it, or defend it as intended)`);
+    if (failures.length) {
+      throw new Error(`Style verification failed (${profile.name || 'theme profile'}):\n${failures.join('\n')}`
+        + (warnings.length ? `\nWarnings:\n${warnings.join('\n')}` : '') + `\nEvidence: ${JSON.stringify(evidence)}`);
+    }
+    return { status: 'pass', profile: profile.name, evidence, warnings };
   } finally {
     if (previousViewport) await page.setViewportSize(previousViewport);
   }

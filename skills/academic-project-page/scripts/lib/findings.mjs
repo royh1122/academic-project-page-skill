@@ -1,4 +1,4 @@
-// Stable ids for audit findings, so a report can cite one ("defended: blank-band") and runs can be compared.
+// Stable ids for audit findings, so runs can be compared and "Open these" can say which finding a slice shows.
 // Matched against the message text in order; the first pattern that matches names the finding.
 // A message no pattern matches falls back to its check's name (page, interaction, typography).
 export const FINDINGS = [
