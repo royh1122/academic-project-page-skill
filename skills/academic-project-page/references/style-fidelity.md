@@ -1,6 +1,6 @@
 # Theme baseline
 
-The bundled template uses one theme: the modern look of the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) (APT), which was itself adapted from [Nerfies](https://github.com/nerfies/nerfies.github.io). Both are CC BY-SA 4.0; the footer credits both. This bundle keeps APT's typography, palette, cards, and accents, and fixes APT's accessibility and motion defects. Values below were measured in Chrome at 1440 × 1000 on the filled template.
+The bundled template uses one theme: the modern look of the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) (APT), which was itself adapted from [Nerfies](https://github.com/nerfies/nerfies.github.io). Both are CC BY-SA 4.0; the footer credits both. This bundle keeps APT's typography, palette, cards, and accents, and fixes its accessibility and motion defects. Values were measured in Chrome at 1440 × 1000 on the filled template. Component behaviour (carousels, poster, tables, contents menu, figure viewer) is in layout-polish.md, part 2.
 
 ## Typography
 
@@ -33,7 +33,7 @@ One family, Inter, requested from Google Fonts css2 at the five weights the CSS 
 | `--primary-hover` | `#1d4ed8` | hover |
 | `--text-primary` | `#1e293b` | body, headings, dark buttons |
 | `--text-secondary` | `#475569` | abstract, captions, affiliations, footer; 6.9:1 on `#f1f5f9` (APT `#64748b`: 4.3:1) |
-| `--text-light` | `#5b6576` | notes, venues in the More Works list; 5.4:1 on `#f1f5f9` (APT `#94a3b8`: 2.6:1) |
+| `--text-light` | `#5b6576` | notes, carousel dots; 5.4:1 on `#f1f5f9` (APT `#94a3b8`: 2.6:1) |
 | `--success-color` | `#047857` | "Copied" state, white text 5.5:1 (APT `#10b981`: 2.5:1) |
 | `--award-color` / `--award-background` / `--award-border` | `#7c4a03` / `#fef3c7` / `#f3d98b` | award pill, 6.6:1 (APT's red `#ef4444` on pink: 3.4:1, and it read as an alert); the border is decoration. A re-themed page overrides the three tokens, keeping text 4.5:1 on its fill |
 | `--accent-color`, `--gradient-accent` | `#0ea5e9`, `#f093fb → #f5576c` | decoration only, never text |
@@ -65,7 +65,7 @@ A requested theme (dark, a lab colour) is one `:root` block placed after the def
 4. **State and award:** `--success-color` with `--on-success`; `--award-color`, `--award-background`, `--award-border`.
 5. **Shadows,** darker on a dark page.
 
-Every text/background pair must still pass 4.5:1, and focus rings and the dot and border strokes 3:1 against their surface (`--text-light` is also used for the carousel dots). A light-on-dark accent may need a lighter shade for text and links than for fills: a blue that is fine as a button fill fails as text on navy, so give `--link-color` and `--primary-color` (used for links, focus rings, and the author links) the lighter shade and pick `--on-primary` for it. Run `node scripts/audit.mjs <url> --skip-style` (the typography profile expects the default colours); the audit's contrast check covers the rest, then look at the screenshots for the buttons, tables, BibTeX block, carousel controls, captions, award pill, and contents pill.
+Text still needs 4.5:1 on its background, and focus rings, carousel dots and borders 3:1. On a dark page an accent that works as a fill can fail as text: give `--link-color` and `--primary-color` (links, focus rings, author links) a lighter shade and pick `--on-primary` for it. Audit with `--skip-style` (the typography profile expects the default colours), then look at the buttons, tables, BibTeX block, carousel controls, captions, award pill, and contents pill.
 
 ## Spacing and layout
 
@@ -78,22 +78,11 @@ Every text/background pair must still pass 4.5:1, and focus rings and the dot an
 | Teaser `.teaser .hero-body` | 16 px top, 48 px bottom |
 | Section heading | 32 px below (including the accent bar) |
 | Footer | `#f8fafc`, 48 px top and bottom, hairline above |
-| Radii | 12 px for media, buttons, pills, code; 16 px for carousel cards and the More Works panel |
+| Radii | 12 px for media, buttons, pills, code; 16 px for carousel cards |
 | Shadows | `--shadow-lg` on the teaser, `--shadow-xl` on the video embed; cards use a border, not a shadow |
-
-## Component rules
-
-- **Headings.** Centered (with a centered accent bar) only inside the centered reading column (`.columns.is-centered.has-text-centered > .column.is-four-fifths`: Abstract, Video). Everywhere else headings are left-aligned and the bar sits under the first letter. The bar is a block `::after`, so it follows the heading's alignment rather than a fixed `left: 50%`.
-- **Heading order.** One `h1` (the title), then `h2` per section, `h3` inside sections. Menus, captions, and slide labels are not headings.
-- **Media.** One corner treatment (12 px) for all content media. Videos: `playsinline`, `poster`, `width`/`height`, a download link as fallback; loops `autoplay muted loop` only when short and silent, with `reduced-motion.js`. YouTube: `youtube-nocookie.com`, `loading="lazy"`, a `title`, dark placeholder background.
-- **Carousels.** `static/js/index.js`, no library. One slide at a time; off-screen slides are `inert` and `aria-hidden`; previous/next/dot buttons are labelled; no rotation unless `data-autoplay` is set, in which case a pause/play button appears and rotation stops on hover and focus and never starts under reduced motion. Muted carousel videos play only while their slide is current and on screen. Without JavaScript, slides stack.
-- **Poster.** `<object type="application/pdf" title>` with a link inside; a download button below; below 769 px the embed is hidden and only the link remains.
-- **Tables.** `.table-figure` pattern: caption above, natural width, scrolling keyboard-focusable container, `is-numeric` right alignment.
-- **Floating controls.** The More Works menu sits in the page flow above the title. The optional contents pill (`.page-nav`: a Contents button and back to top, bottom right) is the only fixed element. It stays hidden until the header is scrolled past, is icon-only on phones, and wherever it would overlap the text column steps aside while the reader scrolls down (it returns on any scroll up, at the end of the page, and while in use), so it never sits over text being read. The menu lists the page's `h2` headings, marks the current one with `aria-current="location"`, closes with Esc (focus returns to the button), and uses only palette tokens (`--text-primary`, `--background-primary`, `--border-color`, `--primary-*`, `--button-background`, `--on-button`, `--on-primary`), so a re-themed page recolours it. Delete the block on short pages.
-- **Motion.** Entrance fade, smooth scrolling, hover lifts, and carousel slide transitions apply only under `prefers-reduced-motion: no-preference`.
-- **Focus.** 3 px `--primary-color` (`#2563eb`) ring with 2 px offset on `:focus-visible` for links, buttons, and focusable regions.
-- **Copy button.** The label changes in JavaScript ("Copied" / "Copy failed") and a visually hidden `role="status"` region announces the result.
+| Focus | 3 px `--primary-color` ring, 2 px offset, on `:focus-visible` for links, buttons, and focusable regions |
+| Section headings | centered with a centered accent bar only in the centered reading column; elsewhere left-aligned, the bar under the first letter |
 
 ## Typography check
 
-`audit.mjs` compares the rendered page with these values (`references/theme-profile.json`) and checks the font face the browser actually drew, since a declared family can silently fall back to Arial. For a requested redesign, pass `--skip-style` and state the changed expectations. If the browser cannot report the rendered face, report the typography check as not run.
+`audit.mjs` compares the rendered page with these values (`references/theme-profile.json`): a wrong font family, or a face the browser did not actually draw, fails; size, weight and colour drift is a warning. For a requested redesign, pass `--skip-style` and say so.
