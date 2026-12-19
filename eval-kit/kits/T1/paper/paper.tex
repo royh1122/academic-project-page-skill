@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\cfoot{\scriptsize Manuscript under review. Synthetic test material. All people, institutions, venues and results are fictional.}\rfoot{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\cfoot{\scriptsize Manuscript under review. Synthetic test material. All people, institutions, venues and results are fictional.}\rfoot{\small\thepage}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\pdfinfo{/Title (How Many Sensors Are Enough? A Sample-Complexity Bound for Recovering Band-Limited Ripple Fields from Sparse Point Sensors) /Author (Ben Example; Dr. Dana Specimen) /Subject (FICTIONAL synthetic test material) /Keywords (fictional; synthetic; test fixture; CC0 1.0; theory paper) /Creator (T1 kit generator)}
+\graphicspath{{figures/}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Prob}{\mathrm{P}}
+\begin{document}
+\begin{center}
+{\Large\bfseries How Many Sensors Are Enough? A Sample-Complexity Bound for Recovering Band-Limited Ripple Fields from Sparse Point Sensors\par}\vspace{10pt}
+Ben Example and Dr. Dana Specimen\\[2pt]
+{\small Example University (fictional), Department of Imaginary Sciences}\\[2pt]
+{\small Manuscript under review}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+Suppose a ripple field on a square patch is band-limited, with at most 81 Fourier modes, and we can only measure it at randomly placed point sensors, each reading corrupted by noise of size 0.2 (relative to the field's own size). We prove an upper bound on how many sensors are enough: with 5,893 sensors the least-squares reconstruction has relative error at most 0.10 with probability at least 95\%. The bound is explicit, with constants, and a simulation stays below it by a factor of about 4.3. We do not prove a matching lower bound.
+\end{abstract}
+
+\section{Introduction}
+A ripple field is a smooth, wave-like height pattern on a square patch of surface. In a typical monitoring task we cannot
+see the whole patch; we only have a few point sensors that read the height at the places where they were put, and each
+reading is noisy. The practical question is how many sensors are enough. Too few and the field cannot be recovered;
+too many and the installation is wasteful.
+
+This paper gives a short, self-contained answer for the simplest useful model. We assume that the field is
+\emph{band-limited}: it is a combination of a fixed, small set of Fourier modes. We place the sensors independently and
+uniformly at random, and we reconstruct by ordinary least squares. Our contribution is an explicit upper bound on the
+number of sensors that suffice (Theorem~\ref{thm:main}), with constants that can be evaluated. We state at the outset
+what we do not do: we do not prove that the bound cannot be improved, and the experiments in Section~\ref{sec:sim}
+are small simulations, not measurements.
+
+\section{Setting}
+Let the patch be the unit torus $\mathbf{T}^2=[0,1)^2$ with periodic boundary. For an integer $r\ge 1$ let
+$\varphi_1,\dots,\varphi_K$ be the real, orthonormal trigonometric basis on $\mathbf{T}^2$ that contains all products of
+$1$, $\sqrt2\cos(2\pi jx)$ and $\sqrt2\sin(2\pi jx)$ with $1\le j\le r$ in each coordinate, so that $K=(2r+1)^2$.
+A \emph{band-limited ripple field} is
+\begin{equation}\label{eq:model}
+f(x)=\sum_{k=1}^{K} a_k\,\varphi_k(x),\qquad \|f\|_{2}^{2}=\sum_{k=1}^{K}a_k^{2}=1,
+\end{equation}
+where we normalise the field to unit size, so that noise levels are relative to the field. We observe
+$y_i=f(x_i)+\varepsilon_i$ for $i=1,\dots,m$, where the sensor positions $x_i$ are independent and uniform on
+$\mathbf{T}^2$ and the noise $\varepsilon_i$ is independent Gaussian with standard deviation $\sigma$. The estimate
+$\hat f=\sum_k\hat a_k\varphi_k$ uses the least-squares coefficients
+\begin{equation}\label{eq:ls}
+\hat a=\arg\min_{b\in\mathbf{R}^{K}}\ \sum_{i=1}^{m}\Bigl(y_i-\sum_{k=1}^{K}b_k\varphi_k(x_i)\Bigr)^{2},
+\end{equation}
+and its error is the relative error $\|\hat f-f\|_{2}/\|f\|_{2}=\|\hat a-a\|$.
+
+\section{Main result}
+\begin{theorem}\label{thm:main}
+Let $r\ge2$, $K=(2r+1)^2$, and let $0<\delta<1/2$ satisfy $\ln(4/\delta)\le K/16$. If the number of sensors satisfies
+$m\ge c_2\,K\ln(2K/\delta)$ with $c_2=7$, then with probability at least $1-\delta$, for every field of the form
+\eqref{eq:model},
+\begin{equation}\label{eq:bound}
+\|\hat f-f\|_{2}\ \le\ c_1\,\sigma\sqrt{\frac{K\,\ln(2K/\delta)}{m}},\qquad c_1=1.5.
+\end{equation}
+\end{theorem}
+Here the probability is over the sensor positions and the noise, and the constants $c_1$ and $c_2$ are those of the
+proof below. The bound has the familiar $1/\sqrt m$ rate; the factor $\sqrt{\ln(2K/\delta)}$ is the price of making
+the statement hold with high probability for the random sensor layout.
+
+\begin{corollary}\label{cor:count}
+Let $r=4$ ($K=81$), $\delta=0.05$ and $\sigma=0.2$. Then $K\ln(2K/\delta)\approx654.7$, the theorem applies
+for every $m\ge4{,}584$, and $m\ge5{,}893$ sensors guarantee a relative error of at most $0.10$ with
+probability at least $0.95$.
+\end{corollary}
+At the smallest admissible sensor count $m=4{,}584$ the bound equals $0.113$; at $m=32{,}000$ it equals $0.043$.
+
+\section{Proof sketch}
+Write $\Phi\in\mathbf{R}^{m\times K}$ for the matrix with entries $\Phi_{ik}=\varphi_k(x_i)$ and $G=\Phi^{\top}\Phi/m$ for
+the empirical Gram matrix. Because $\sum_k\varphi_k(x)^2=K$ for every $x$ and the basis is orthonormal, $\E[G]=I$
+and every term of the sum defining $G$ has trace exactly $K/m$. The proof has three steps.
+
+\emph{Step 1: the Gram matrix is well conditioned.} A matrix Chernoff bound for sums of positive semidefinite
+matrices with bounded trace gives
+\begin{equation}\label{eq:chernoff}
+\Prob\bigl[\lambda_{\min}(G)\le \tfrac12\bigr]\ \le\ K\exp\!\Bigl(-\frac{0.15\,m}{K}\Bigr)\ \le\ \frac{\delta}{2}
+\qquad\text{whenever } m\ge c_2K\ln(2K/\delta),
+\end{equation}
+since $1/0.15<7$. On this event $\|G^{-1}\|\le2$ and $\operatorname{tr}(G^{-1})\le2K$.
+
+\emph{Step 2: the error is Gaussian given the layout.} Conditional on the sensor positions the least-squares error
+is $\hat a-a=(\Phi^{\top}\Phi)^{-1}\Phi^{\top}\varepsilon$, a centred Gaussian vector with covariance
+$\sigma^{2}G^{-1}/m$. Standard Gaussian concentration of the norm gives, with conditional probability at least
+$1-\delta/2$,
+\[
+\|\hat a-a\|\ \le\ \sigma\sqrt{\frac{\operatorname{tr}(G^{-1})}{m}}+\sigma\sqrt{\frac{2\|G^{-1}\|\ln(4/\delta)}{m}}
+\ \le\ \sigma\sqrt{\frac{2K}{m}}\Bigl(1+\sqrt{\tfrac{2\ln(4/\delta)}{K}}\Bigr).
+\]
+
+\emph{Step 3: collect constants.} The assumption $\ln(4/\delta)\le K/16$ makes the bracket at most $1.36$, so the
+error is at most $2\sigma\sqrt{K/m}$. Since $K\ge25$ and $\delta<1/2$ give $\ln(2K/\delta)\ge4$, this is at
+most $c_1\sigma\sqrt{K\ln(2K/\delta)/m}$ with $c_1=1.5$. A union bound over the two events of probability $\delta/2$
+completes the proof. The full argument, including the constants in \eqref{eq:chernoff}, is routine and omitted here.
+
+\section{Simulation}\label{sec:sim}
+We checked the bound numerically for $r=4$, $\sigma=0.2$ and $\delta=0.05$. For each sensor count in
+Table~\ref{tab:sim} we drew 40 random fields, random sensor layouts and noise vectors (a fixed random seed),
+solved \eqref{eq:ls}, and averaged the relative error. Figure~\ref{fig:bound} plots the mean error and the bound
+\eqref{eq:bound} against the number of sensors.
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{bound_vs_sensors.png}
+\caption{The bound of Theorem~\ref{thm:main} (upper curve) and the simulated mean relative error against the number of
+sensors $m$, for $K=81$, $\sigma=0.2$, $\delta=0.05$. Both axes are in their natural units; the horizontal
+axis is logarithmic.}\label{fig:bound}
+\end{figure}
+\begin{table}[t]\centering\small
+\caption{Simulated mean relative error and the bound \eqref{eq:bound}.}\label{tab:sim}
+\begin{tabular}{rcc}\toprule
+Sensors $m$ & Simulated error & Bound \\\midrule
+5,000 & 0.0253 & 0.1086 \\
+6,000 & 0.0229 & 0.0991 \\
+8,000 & 0.0200 & 0.0858 \\
+12,000 & 0.0168 & 0.0701 \\
+16,000 & 0.0141 & 0.0607 \\
+24,000 & 0.0116 & 0.0496 \\
+32,000 & 0.0100 & 0.0429 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The simulated error stays below the bound at every sensor count and follows the same $1/\sqrt m$ slope. At
+$m=32{,}000$ the bound is about 4.3 times the simulated error. The gap is expected from the proof: it carries the
+logarithmic factor and the constants of the matrix Chernoff step. We do not claim that the gap is the right size.
+
+\section{Related work}
+Sampling theory for band-limited functions on the torus is classical; Sketch~\cite{sketch2023torus} studies random
+sampling and gives conditions on the sensor count without explicit constants. Mockup and
+Stub~\cite{mockup2022matrix} prove the matrix concentration inequality for structured designs that our Step~1 uses in
+simplified form. For ripple fields in particular, Fixture and Sample~\cite{fixture2024sparse} compare sensor layouts
+empirically in a synthetic setting but give no guarantee. The Quillwave report~\cite{placeholder2026quillwave}
+reconstructs ripple fields with a learned decoder; the present paper does not analyse that method, and its bound
+concerns plain least squares only.
+
+\section{Limitations and scope}
+The result is an \emph{upper} bound on the number of sensors. We do not prove a lower bound, so we cannot say that
+fewer sensors would fail, and we make no claim that the bound is tight or optimal; the gap seen in Table~\ref{tab:sim}
+may be an artefact of the proof. The model is idealised: the field is exactly band-limited, the sensors are uniform
+and independent, the noise is Gaussian with a known scale, and the estimator is plain least squares. Nothing here
+was tested on real sensor data or real waves, and the simulation is a sanity check on one setting
+($r=4$), not an evaluation. Non-uniform sensor placement and correlated noise are open.
+
+\section{Conclusion}
+For band-limited ripple fields with $K$ Fourier modes, $m\ge c_2K\ln(2K/\delta)$ random point sensors suffice for
+least-squares recovery with error of order $\sigma\sqrt{K\ln(K/\delta)/m}$. Whether a matching lower bound holds is
+left open.
+
+\begin{thebibliography}{9}
+\bibitem{fixture2024sparse} R. Fixture and C. Sample. Sparse sampling of synthetic ripple fields. Fictional Journal of Imaginary Signals, 12(3):201--219, 2024.
+\bibitem{sketch2023torus} M. Sketch. Random sampling of band-limited functions on the torus. Proceedings of the Fictional Symposium on Sampling Theory, pp. 44--57, 2023.
+\bibitem{mockup2022matrix} T. Mockup and L. Stub. Matrix concentration for structured sampling designs. Fictional Annals of Imaginary Probability, 9(1):1--30, 2022.
+\bibitem{placeholder2026quillwave} A. Placeholder. Quillwave: Sparse-Sensor Reconstruction of Synthetic Ripple Fields. Technical report, Example University (fictional), Department of Imaginary Sciences, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1 @@
+Make a project page for our paper from the materials in this folder. Authors: Ben Example and Dr. Dana Specimen, Example University (fictional), Department of Imaginary Sciences. The paper is under review. Put the page in docs/.

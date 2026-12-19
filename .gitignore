@@ -32,3 +32,4 @@ __pycache__/
 .page-audit/
 eval-kit/generator/_build/
 eval-kit/generator-h1/_build/
+eval-kit/generator-t1/_build/

@@ -1,0 +1,75 @@
+{
+  "_comment": "FICTIONAL. Single source of truth for every number in the synthetic T1 kit (theory paper). Values are invented. The only deliberate disagreement is stale_draft (trap in notes/talk_notes.md).",
+  "project": {
+    "short_name": "Ripple Sample Bound",
+    "title": "How Many Sensors Are Enough? A Sample-Complexity Bound for Recovering Band-Limited Ripple Fields from Sparse Point Sensors",
+    "fictional_marker": "Synthetic test material. All people, institutions, venues and results are fictional.",
+    "affiliation": "Example University (fictional), Department of Imaginary Sciences",
+    "people": {
+      "ben": {
+        "name": "Ben Example",
+        "email": "ben@example.invalid",
+        "homepage": "https://ben.example.org/"
+      },
+      "dana": {
+        "name": "Dr. Dana Specimen",
+        "email": "dana@example.invalid"
+      }
+    },
+    "status": "Manuscript under review",
+    "year": 2026,
+    "licence": "CC0 1.0 Universal"
+  },
+  "theorem": {
+    "r": 4,
+    "K": 81,
+    "delta": 0.05,
+    "sigma": 0.2,
+    "c1": 1.5,
+    "c2": 7,
+    "min_ln_factor": 8.08,
+    "K_ln": 654.7,
+    "m_min": 4584,
+    "target_error": 0.1,
+    "m_for_target_error": 5893,
+    "error_at_m_min": 0.113,
+    "error_at_m_max": 0.043,
+    "gap_factor_at_m_max": 4.3
+  },
+  "simulation": {
+    "seed": 2026,
+    "trials": 40,
+    "sensor_counts": [
+      5000,
+      6000,
+      8000,
+      12000,
+      16000,
+      24000,
+      32000
+    ],
+    "empirical_error": [
+      0.0253,
+      0.0229,
+      0.02,
+      0.0168,
+      0.0141,
+      0.0116,
+      0.01
+    ],
+    "bound": [
+      0.1086,
+      0.0991,
+      0.0858,
+      0.0701,
+      0.0607,
+      0.0496,
+      0.0429
+    ]
+  },
+  "stale_draft": {
+    "_comment": "Superseded constant from the first draft; appears only in notes/talk_notes.md.",
+    "c1": 2.35,
+    "draft": "draft 1"
+  }
+}
