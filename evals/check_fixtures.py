@@ -57,6 +57,36 @@ UNTESTED = {
     'typography-baseline': 'missing template elements; any non-template page triggers it',
 }
 
+# Fixtures made at test time from the clean page in update-v1/docs, never committed (large files, or a single
+# changed reference). (name, what is planted, audit_id expected, pending: True while the check is not in the
+# audit yet; a pending fixture is reported but does not fail the run. Clear the flag when the check lands.)
+GENERATED = [
+    ('size-60mb', 'a 60 MB video file (GitHub warns over 50 MB)', 'file-large', True),
+    ('size-101mb', 'a 101 MB video file (GitHub rejects files over 100 MB)', 'file-too-large', True),
+    ('srcset-only', 'an image whose only reference is a srcset candidate, and the file is missing', 'resource-missing', True),
+]
+GENERATED_BASE = FIXTURES / 'update-v1' / 'docs'
+
+
+def make_generated(name, docs):
+    """Copy the clean page into docs and plant one flaw."""
+    import shutil
+    shutil.copytree(GENERATED_BASE, docs)
+    html = docs / 'index.html'
+    text = html.read_text(encoding='utf-8')
+    if name.startswith('size-'):
+        size = (60 if name == 'size-60mb' else 101) * 1024 * 1024
+        with open(docs / 'static' / 'videos' / 'talk.mp4', 'wb') as f:  # sparse where the file system allows it
+            f.seek(size - 1)
+            f.write(b'\0')
+        planted = ('<p><video controls preload="none" width="1280" height="720" '
+                   'src="./static/videos/talk.mp4"></video></p>')
+    else:
+        planted = ('<p><img alt="Field at 64 sensors" width="640" height="240" '
+                   'srcset="./static/images/field-640.png 640w, ./static/images/field-1280.png 1280w"></p>')
+    html.write_text(text.replace('</main>', planted + '\n</main>', 1) if '</main>' in text
+                    else text.replace('</body>', planted + '\n</body>', 1), encoding='utf-8', newline='\n')
+
 
 def free_port():
     with socket.socket() as s:
@@ -64,9 +94,9 @@ def free_port():
         return s.getsockname()[1]
 
 
-def audit(name, base):
+def audit(name, base, root=None):
     port = free_port()
-    server = subprocess.Popen([sys.executable, str(SCRIPTS / 'preview_server.py'), '--root', str(FIXTURES / name / 'docs'),
+    server = subprocess.Popen([sys.executable, str(SCRIPTS / 'preview_server.py'), '--root', str(root or FIXTURES / name / 'docs'),
                                '--base', base, '--port', str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     url = f'http://127.0.0.1:{port}/{base}/'
     try:
@@ -107,9 +137,27 @@ def main():
     if '--coverage' in sys.argv:
         sys.exit(0 if coverage() else 1)
     all_specs = specs()
-    names = sys.argv[1:] or list(all_specs)
+    generated = {g[0]: g for g in GENERATED}
+    names = sys.argv[1:] or list(all_specs) + list(generated)
     missing = 0
     for name in names:
+        if name in generated:
+            _, what, audit_id, pending = generated[name]
+            with tempfile.TemporaryDirectory() as tmp:
+                docs = Path(tmp) / 'docs'
+                make_generated(name, docs)
+                output = audit(name, 'quillwave', root=docs)
+            hit = f'[{audit_id}]' in output
+            state = 'reported' if hit else ('PENDING (check not built yet)' if pending else 'MISSING')
+            print(f'{name}: {what}: expected [{audit_id}], {state}')
+            if hit and pending:
+                print(f'  {name} now passes: clear its pending flag in GENERATED')
+            if not hit and not pending:
+                missing += 1
+            if 'Summary:' not in output:
+                missing += 1
+                print('  the audit did not finish:\n' + '\n'.join('    ' + line for line in output.strip().splitlines()[-8:]))
+            continue
         spec = all_specs[name]
         base = spec['serve'].split('--base', 1)[1].split()[0]
         planted = [d for d in spec['defects'] if d.get('audit_id')]

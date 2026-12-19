@@ -9,7 +9,8 @@ the whole <out> folder and the prompt in evals.json. Everything is fictional: th
 host are example.org addresses (an invented id on a real preprint server could name someone's real paper).
 
 The grading notes are written next to the fixture as <out>.expected.json, with a SHA-256 of every page file, so
-a grader can diff the updated page against the fixture and see that only the named parts changed. Serve under a
+a grader can diff the updated page against the fixture and see that only the named parts changed (text files
+are hashed with LF line endings). Serve under a
 repository subpath (preview_server.py --root docs --base quillwave).
 """
 import argparse
@@ -84,8 +85,15 @@ EXPECTED = {
 }
 
 
+TEXT = {".html", ".css", ".js", ".json", ".txt", ".md", ".svg"}
+
+
 def sha256(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """Text files are hashed with LF endings, so the hash holds on any checkout (git may store CRLF as LF)."""
+    data = p.read_bytes()
+    if p.suffix.lower() in TEXT:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def main():
