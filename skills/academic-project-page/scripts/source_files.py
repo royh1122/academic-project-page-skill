@@ -31,6 +31,16 @@ def pdf_text(path, links=False):
     return None, None
 
 
+def report_unread(unread):
+    """Print the PDFs that could not be read; return True when there were any (the check is then incomplete)."""
+    if not unread:
+        return False
+    print(f'INCOMPLETE: {len(unread)} PDF source(s) could not be read, so nothing in them was checked: '
+          f'{", ".join(str(p) for p in unread)}. Install PyMuPDF (pip install pymupdf) or pdftotext and run '
+          f'again; if neither can be installed, report this check as not run for those files.')
+    return True
+
+
 def missing(paths):
     """The paths that do not exist, for an argparse error."""
     return [p for p in paths if not Path(p).exists()]
@@ -48,12 +58,16 @@ def source_files(arguments):
     return files
 
 
-def read_source(path, text_suffixes, extractors, read_any=False, links=False):
-    """The file's text: PDFs through pdf_text, text files by suffix (or any file when read_any), else ''."""
+def read_source(path, text_suffixes, extractors, read_any=False, links=False, unread=None):
+    """The file's text: PDFs through pdf_text, text files by suffix (or any file when read_any), else ''.
+
+    A PDF that cannot be read is added to unread, so the caller can report the check as incomplete.
+    """
     if path.suffix.lower() == '.pdf':
         text, extractor = pdf_text(path, links)
         if text is None:
-            print(f'note: skipped {path} (install PyMuPDF or pdftotext to read PDFs)')
+            if unread is not None:
+                unread.append(path)
             return ''
         extractors.add(extractor)
         return text

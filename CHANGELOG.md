@@ -2,6 +2,21 @@
 
 Versions match `metadata.version` in `skills/academic-project-page/SKILL.md`. Development history before the first release is not included.
 
+## 1.4.3
+
+**Fixes**
+
+- **Publication metadata follows the project's status.** The template always declared the page a free-to-read `ScholarlyArticle`, so a page for research in preparation could claim a publication and a publication date it does not have. The `citation_*` tags and JSON-LD are now kept only when a paper, preprint or report exists, with its real date and type (`Report` or `Thesis` for a report or thesis), and the template no longer sets `isAccessibleForFree`.
+- **`check_numbers.py` reads signs.** A number the page writes with a sign (−12.5, +0.4) must match a source number of the same sign, so a flipped result no longer passes. Unsigned numbers match either sign as before ("12.5% lower" from −12.5). Its help now says that matching is by value, not by label.
+- **`check_links.py` lists deeper pages separately.** A link to a page below a source address (`github.com/lab/project/some/path` when the sources name only the repository) was accepted silently; it is now listed as a deeper page to confirm, or to replace with the source address.
+- **Unreadable PDFs make the check incomplete.** When neither PyMuPDF nor pdftotext can read a PDF source, both checkers print `INCOMPLETE`, name the files and exit 1, instead of a one-line note that could pass for a clean result.
+- **`reduced-motion.js`** said to keep it for carousels too; the bundled carousels handle reduced motion themselves, so it is needed only for autoplaying video, as SKILL.md says.
+
+**Tested**
+
+- Both checkers give the same counts as 1.4.2 on the ten round 15 pages and four earlier real-project runs (no new false positives), and catch a sign-flipped result and an invented path under a real repository.
+- Fresh build runs of evals 2 and 3 on the release candidate: the research-in-preparation page has no `citation_*` tags or JSON-LD, the final-year project page keeps them as a `Report`, and both pass the audit with every content trap handled as in 1.4.2.
+
 ## 1.4.2
 
 **Fixes**

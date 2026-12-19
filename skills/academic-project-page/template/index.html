@@ -38,8 +38,10 @@
   <meta name="twitter:image:alt" content="[INSERT PREVIEW IMAGE DESCRIPTION]">
   -->
 
-  <!-- Scholar metadata (Google Scholar reads citation_*). One citation_author per author, "Last, First".
-       citation_conference_title only for a verified acceptance; delete it otherwise. -->
+  <!-- Scholar metadata (Google Scholar reads citation_*). It describes a publication: keep it, and the
+       structured data below, only when a paper, preprint or report exists; delete both otherwise.
+       One citation_author per author, "Last, First". citation_publication_date is the real date of that
+       publication. citation_conference_title only for a verified acceptance; delete it otherwise. -->
   <meta name="citation_title" content="[INSERT PAPER TITLE]">
   <meta name="citation_author" content="[INSERT AUTHOR 1 LAST NAME], [INSERT AUTHOR 1 FIRST NAME]">
   <meta name="citation_author" content="[INSERT AUTHOR 2 LAST NAME], [INSERT AUTHOR 2 FIRST NAME]">
@@ -47,8 +49,9 @@
   <meta name="citation_conference_title" content="[INSERT VERIFIED VENUE NAME]">
   <meta name="citation_pdf_url" content="[INSERT ABSOLUTE PAPER PDF URL]">
 
-  <!-- Structured data. Keep the values in step with the visible page. Add a "license" property only for
-       the paper's own licence; the page's CC BY-SA 4.0 licence covers the website code, not the paper. -->
+  <!-- Structured data. Keep the values in step with the visible page. @type is ScholarlyArticle for a paper
+       or preprint; use Report or Thesis for a report or thesis. Add a "license" property only for the
+       paper's own licence; the page's CC BY-SA 4.0 licence covers the website code, not the paper. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,8 +65,7 @@
     "datePublished": "[INSERT PUBLICATION DATE, e.g. 2026-06-01]",
     "url": "[INSERT PAGE URL, e.g. https://user.github.io/repo/]",
     "keywords": ["[INSERT KEYWORD 1]", "[INSERT KEYWORD 2]"],
-    "abstract": "[INSERT ABSTRACT AS PLAIN TEXT]",
-    "isAccessibleForFree": true
+    "abstract": "[INSERT ABSTRACT AS PLAIN TEXT]"
   }
   </script>
 

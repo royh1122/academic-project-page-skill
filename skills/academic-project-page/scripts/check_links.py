@@ -5,12 +5,15 @@
 Lists every external URL in the page (links, embeds, meta tags, JSON-LD) and flags any that
 appear in none of the sources, plus empty, "#" and placeholder links. arXiv, DOI and YouTube
 links match on their identifier, so an abs link to a paper the sources cite as "arXiv:2401.01234"
-passes; other links match their address, or a deeper page of a source address. The template's own
+passes; other links match their address. A deeper page of a source address (a file in a source
+repository) is listed separately: the sources name the site, not that page, so confirm it opens, or
+link the source address instead. The template's own
 links (fonts, icon styles, the template credits, the licence) are skipped. Pass --allow for each
 link the user gave you outside the files (in the request or the chat). Exit code 1 when any are
 flagged. With no source files (a Polish or Audit of a page alone), the links are listed as
 unverified, and only empty and placeholder links fail. PDF sources are read with PyMuPDF (text and link targets) when installed, else with the
-pdftotext command (text only); the extractor used is named in the output.
+pdftotext command (text only); the extractor used is named in the output. With neither, the check
+is reported INCOMPLETE and exits 1.
 """
 import argparse
 import html
@@ -18,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-from source_files import missing, read_source, source_files
+from source_files import missing, read_source, report_unread, source_files
 
 URL = re.compile(r'''https?://[^\s"'<>`\\(){}\[\]]+''')
 TEXT_SUFFIXES = {'.md', '.rst', '.txt', '.tex', '.bib', '.cff', '.json', '.yaml', '.yml', '.toml',
@@ -72,8 +75,8 @@ def main():
     links, empty = page_links(page.read_text(encoding='utf-8'))
 
     files = source_files(args.sources)
-    extractors = set()
-    text = ' '.join(read_source(f, TEXT_SUFFIXES, extractors, read_any=explicit, links=True)
+    extractors, unread = set(), []
+    text = ' '.join(read_source(f, TEXT_SUFFIXES, extractors, read_any=explicit, links=True, unread=unread)
                     for f, explicit in files if f.resolve() != page.resolve())
     text += ' ' + ' '.join(allowed)
     # git@github.com:owner/repo.git and other scp-style remotes name the same repository.
@@ -82,6 +85,7 @@ def main():
     source_keys = {key(u) for u in URL.findall(text)}
 
     def verified(url):
+        """True when the sources name the link, 'deeper' when they name only an address above it, else False."""
         for pattern in (ARXIV, DOI, YOUTUBE):
             match = pattern.search(url)
             if match:
@@ -94,17 +98,20 @@ def main():
         for s in source_keys:
             segments = s.split('/')[1:]
             if k.startswith(s + '/') and len(segments) >= (2 if s.split('/')[0] in ACCOUNT_HOSTS else 1):
-                return True
+                return 'deeper'
         return False
 
-    checked, flagged, placeholders, seen = 0, [], [], set()
+    checked, flagged, placeholders, deeper, seen = 0, [], [], [], set()
     for url in links:
         k = key(url)
         if k in seen or any(k.startswith(t) for t in TEMPLATE_LINKS):
             continue
         seen.add(k)
         checked += 1
-        if not verified(url):
+        result = verified(url)
+        if result == 'deeper':
+            deeper.append(url)
+        elif not result:
             (placeholders if PLACEHOLDER.search(url) else flagged).append(url)
 
     sources = len([f for f, _ in files if f.resolve() != page.resolve()])
@@ -113,7 +120,8 @@ def main():
               f'{len(placeholders) + empty} placeholder or empty.')
     else:
         print(f'{checked} external links checked against {sources} source file(s) and {len(allowed)} allowed; '
-              f'{len(flagged)} not found, {len(placeholders) + empty} placeholder or empty.')
+              f'{len(flagged)} not found, {len(placeholders) + empty} placeholder or empty, '
+              f'{len(deeper)} deeper page(s) to confirm.')
     if extractors:
         print(f'PDFs read with {" and ".join(sorted(extractors))}.')
     for url in flagged:
@@ -124,7 +132,10 @@ def main():
         print(f'  placeholder:    {url}')
     if empty:
         print(f'  {empty} link(s) with an empty, "#", javascript: or [INSERT ...] target')
-    sys.exit(1 if flagged or placeholders or empty else 0)
+    for url in deeper:
+        print(f'  deeper page:    {url}  (the sources name only an address above it; confirm it opens, or link that address)')
+    incomplete = report_unread(unread)
+    sys.exit(1 if flagged or placeholders or empty or incomplete else 0)
 
 
 if __name__ == '__main__':
