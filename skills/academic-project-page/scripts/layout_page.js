@@ -65,7 +65,7 @@ async (page) => {
         for (const [box, items] of cutBy) out.clipped.push(`${items.length} text element(s) inside ${label(box)}, e.g. ${items.slice(0, 2).join('; ')}`);
 
         // Jumps to in-page targets: scrollIntoView honours scroll-margin and scroll-padding, as a link does.
-        const targets = new Set([...document.querySelectorAll('a[href^="#"]')].map(a => decodeURIComponent(a.getAttribute('href').slice(1))).filter(Boolean));
+        const targets = new Set([...document.querySelectorAll('a[href^="#"]')].map(a => { const id = a.getAttribute('href').slice(1); try { return decodeURIComponent(id); } catch { return id; } }).filter(Boolean));
         for (const id of targets) {
           const target = document.getElementById(id);
           if (!target || !shown(target)) continue;

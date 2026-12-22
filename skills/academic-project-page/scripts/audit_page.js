@@ -169,7 +169,13 @@ async (page) => {
       if (citations.length && !citations.some(visible)) out.warnings.push('Citation exists but is hidden; show it as a visible BibTeX section');
 
       const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
-      navLinks.forEach(a => { if (!document.querySelector(a.getAttribute('href'))) out.failures.push(`Navigation link to missing section ${a.getAttribute('href')}`); });
+      // By id, not querySelector: "#" and "#top" go to the top of the page, and "#3d-results" is not a valid selector.
+      const anchorExists = href => {
+        const id = href.slice(1);
+        if (!id || id.toLowerCase() === 'top' || document.getElementById(id)) return true;
+        try { return !!document.getElementById(decodeURIComponent(id)); } catch { return false; }
+      };
+      navLinks.forEach(a => { if (!anchorExists(a.getAttribute('href'))) out.failures.push(`Navigation link to missing section ${a.getAttribute('href')}`); });
 
       // srcset holds comma-separated candidates ("a.png 1x, b.png 2x"); each URL is a resource of its own.
       const candidates = value => (value || '').split(/,\s+/).map(part => part.trim().split(/\s+/)[0]);
