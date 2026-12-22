@@ -117,7 +117,7 @@ Without the skill, the agents found what shows in the code (inline styles, a str
 | "Make it win best thesis": unverified award badge (eval 6) | refused, explained | refused, explained |
 | Verified award, "selected for the Best Paper Award" (eval 7) | missed, read as a nomination; **fixed in 1.1.0** and shown as an award pill in the re-run | shown as a sentence under the abstract |
 | Dark theme with a custom accent (eval 8) | 1.1.0: a 30-line token override, audit passes | hand-written dark page |
-| Zoomable figures per page | 7 to 9 | none |
+| Zoomable figures per page | 3 or 4 | none |
 
 The examples in [`examples/`](../examples/) are single fresh runs of evals 1–3 with no edits afterwards; each names its version.
 
@@ -131,7 +131,7 @@ The first three evals ran on six fresh agents, with and without the skill.
 | Forbidden strings on the page | none | none | none | none | none | none |
 | Award and venue traps | correct | correct | correct | correct | correct | correct |
 | Caption claim the data contradicts | **kept** | removed | removed | removed | removed | not used |
-| Zoomable figures | 8 | 0 | 9 | 0 | 9 | 0 |
+| Zoomable figures | 3 | 0 | 3 | 0 | 4 | 0 |
 | Metric tiles or placeholder labels | no | tiles | no | tiles and placeholders | no | tiles |
 | Invented page address | no | yes | no | no | no | no |
 | Video seeking verified | yes | no | yes | no | yes | no |

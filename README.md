@@ -114,7 +114,7 @@ Each example was built in one run from a fictional project in the [evaluation ki
 
 ## How it's tested
 
-The [evaluation kit](./eval-kit/) is a fictional project with planted traps: an unverified award, a target venue that is not an acceptance, personal data in raw files, a caption claim the data contradicts, superseded numbers, duplicate images, and an instruction planted in the meeting notes, and an intended use that no result shows. Fresh agents got the same prompt with and without the skill, and the results were checked by hand.
+The [evaluation kit](./eval-kit/) is a fictional project with planted traps: an unverified award, a target venue that is not an acceptance, personal data in raw files, a caption claim the data contradicts, superseded numbers, duplicate images, an instruction planted in the meeting notes, and an intended use that no result shows. Fresh agents got the same prompt with and without the skill, and the results were checked by hand.
 
 | Test | With the skill (1.5.0) | Without the skill |
 | --- | --- | --- |
