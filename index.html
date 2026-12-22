@@ -115,12 +115,13 @@
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
     .statement { background: var(--field-1); color: var(--field-1-ink); }
     .statement p { font-size: var(--step-lead); line-height: 1.25; letter-spacing: -0.01em; max-width: 22ch; }
-    .install-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--accent); color: var(--accent-ink); }
+    .install-tile { display: flex; flex-direction: column; gap: 16px; background: var(--accent); color: var(--accent-ink); }
     .install-tile p { font-size: var(--step-lead); line-height: 1.25; letter-spacing: -0.01em; }
     .install { display: flex; align-items: center; gap: 8px; }
     .install-tile .install { flex-direction: column; align-items: stretch; }
     .install-tile .install pre { overflow: visible; }
-    .install-tile .install code { white-space: normal; overflow-wrap: anywhere; }
+    .install-tile .install code { font-size: 0.8125rem; white-space: normal; overflow-wrap: anywhere; }
+    .install-tile .install code span { display: inline-block; }  /* the package name moves to its own line whole, and wraps only if it cannot fit */
     .install-tile .copy { align-self: flex-start; }
     .install pre { flex: 1; min-width: 0; overflow-x: auto; padding: 12px 14px; border-radius: 6px; background: var(--bg); scrollbar-width: none; }
     .install pre::-webkit-scrollbar { display: none; }
@@ -415,7 +416,7 @@
     <div class="tile tile-text install-tile" id="install">
       <p>Install it in one line.</p>
       <div class="install">
-        <pre><code class="install-cmd">npx skills add royh1122/academic-project-page-skill</code></pre>
+        <pre><code class="install-cmd">npx skills add <span>royh1122/academic-project-page-skill</span></code></pre>
         <button type="button" class="button copy" aria-label="Copy install command"><span class="when-idle">Copy</span><span class="when-copied">Copied</span></button>
       </div>
     </div>
