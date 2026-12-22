@@ -1,6 +1,6 @@
-# Transcript: Quillwave explainer video
+Transcript: Quillwave explainer video
 
-The video has no speech. These are its on-screen captions, also provided as `overview_explainer.en.vtt`. Synthetic test material. All people, institutions, venues and results are fictional.
+The video has no speech. These are its on-screen captions, also provided as a captions file. Synthetic test material. All people, institutions, venues and results are fictional.
 
 [00:01] Quillwave is a fictional project, made as synthetic test material.
 

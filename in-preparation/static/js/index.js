@@ -1,42 +1,11 @@
 // Page behaviour for the academic project page template. Plain JavaScript, no dependencies.
 // Each feature does nothing when its markup is absent, so remove markup freely.
-//   - More Works menu      (.more-works)
 //   - Copy BibTeX          ([data-copy-target])
 //   - Contents and top     (.page-nav; the contents list is built from the page's h2 headings)
 //   - Carousels            ([data-carousel]; data-autoplay="6000" opts in to rotation)
 // Adapted from the Academic Project Page Template (CC BY-SA 4.0); jQuery and bulma-carousel removed.
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // ---------- More Works menu ----------
-  document.querySelectorAll('.more-works').forEach(menu => {
-    const toggle = menu.querySelector('.more-works-btn');
-    const panel = menu.querySelector('.more-works-panel');
-    const close = menu.querySelector('.close-btn');
-    if (!toggle || !panel) return;
-
-    const setOpen = (open, returnFocus) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-      if (open) panel.querySelector('a, button')?.focus();
-      else if (returnFocus) toggle.focus();
-    };
-    setOpen(false);
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    close?.addEventListener('click', () => setOpen(false, true));
-    document.addEventListener('click', event => {
-      if (!menu.contains(event.target) && toggle.getAttribute('aria-expanded') === 'true') setOpen(false);
-    });
-    menu.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        event.stopPropagation();
-        setOpen(false, true);
-      }
-    });
-    menu.addEventListener('focusout', event => {
-      if (event.relatedTarget && !menu.contains(event.relatedTarget)) setOpen(false);
-    });
-  });
 
   // ---------- Copy BibTeX ----------
   document.querySelectorAll('[data-copy-target]').forEach(button => {

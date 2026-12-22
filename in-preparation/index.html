@@ -12,41 +12,24 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Quillwave: Sparse-Sensor Reconstruction of Synthetic Ripple Fields | A. Placeholder</title>
-  <meta name="description" content="Quillwave reconstructs a 256x256 synthetic ripple field from 64 point sensors, reaching 29.46 dB PSNR, 5.41 dB above radial-basis interpolation. Research in preparation.">
-  <meta name="keywords" content="sparse sensing, field reconstruction, coordinate-based decoder, latent code, synthetic ripple fields">
+  <title>Quillwave: Sparse-Sensor Reconstruction of Synthetic Ripple Fields | Ada Placeholder</title>
+  <meta name="description" content="Quillwave reconstructs synthetic 256x256 ripple fields from 64 point sensors, scoring 29.46 dB PSNR against 24.05 dB for radial-basis interpolation.">
+  <meta name="keywords" content="sparse sensing, field reconstruction, ripple fields, coordinate-based decoder, interpolation, synthetic benchmark">
   <meta name="author" content="Ada Placeholder">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2563eb">
-
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Quillwave">
   <meta property="og:title" content="Quillwave: Sparse-Sensor Reconstruction of Synthetic Ripple Fields">
-  <meta property="og:description" content="Quillwave reconstructs a 256x256 synthetic ripple field from 64 point sensors, reaching 29.46 dB PSNR, 5.41 dB above radial-basis interpolation. Research in preparation.">
+  <meta property="og:description" content="Quillwave reconstructs synthetic 256x256 ripple fields from 64 point sensors, scoring 29.46 dB PSNR against 24.05 dB for radial-basis interpolation.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Quillwave: Sparse-Sensor Reconstruction of Synthetic Ripple Fields">
-  <meta name="twitter:description" content="Quillwave reconstructs a 256x256 synthetic ripple field from 64 point sensors, reaching 29.46 dB PSNR, 5.41 dB above radial-basis interpolation. Research in preparation.">
-
-  <meta name="citation_title" content="Quillwave: Sparse-Sensor Reconstruction of Synthetic Ripple Fields">
-  <meta name="citation_author" content="Placeholder, Ada">
-  <meta name="citation_publication_date" content="2026">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Quillwave: Sparse-Sensor Reconstruction of Synthetic Ripple Fields",
-    "description": "Quillwave reconstructs a 256x256 synthetic ripple field from 64 point sensors, reaching 29.46 dB PSNR, 5.41 dB above radial-basis interpolation. Research in preparation.",
-    "author": [
-      { "@type": "Person", "name": "Ada Placeholder", "affiliation": { "@type": "Organization", "name": "Example University (fictional), Department of Imaginary Sciences" } }
-    ],
-    "keywords": ["sparse sensing", "field reconstruction", "coordinate-based decoder", "latent code", "synthetic ripple fields"],
-    "abstract": "Quillwave reconstructs a full 256x256 ripple field from 64 point sensors. On RippleBench-Synthetic, a benchmark of 500 synthetic test fields generated for this work, it reaches 29.46 dB PSNR and 0.887 SSIM, 5.41 dB above radial-basis interpolation, and runs 1.36x faster than it. All results are on synthetic fields only.",
-    "isAccessibleForFree": true
-  }
-  </script>
-
+  <meta name="twitter:description" content="Quillwave reconstructs synthetic 256x256 ripple fields from 64 point sensors, scoring 29.46 dB PSNR against 24.05 dB for radial-basis interpolation.">
+  <style>
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.778fr); gap: 1.5rem; align-items: start; }
+    .dashboard-grid video { width: 100%; height: auto; }
+    @media (max-width: 600px) { .dashboard-grid { grid-template-columns: 1fr; } }
+  </style>
   <!-- Inter at every weight the CSS uses: 400 body, 500 authors, 600 buttons and links, 700 headings, 800 title. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,28 +51,23 @@
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-
 <main id="main-content" tabindex="-1">
 
-<!-- Title block: title, authors, affiliations, notes, status/venue/award, resource buttons -->
 <section class="hero publication-header">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="has-text-centered">
-        <!-- Wrap hyphenated terms in <span class="nowrap"> so the title never breaks at the hyphen. -->
         <h1 class="title is-1 publication-title">Quillwave: <span class="nowrap">Sparse-Sensor</span> Reconstruction of Synthetic Ripple Fields</h1>
-
-        <p class="is-size-5 publication-authors">
-          <span class="author-block">Ada Placeholder</span>
-        </p>
-
-        <p class="is-size-5 publication-affiliations">
-          <span class="author-block">Example University (fictional), Department of Imaginary Sciences</span>
-        </p>
-
+        <p class="is-size-5 publication-authors"><span class="author-block">Ada Placeholder</span></p>
+        <p class="is-size-5 publication-affiliations"><span class="author-block">Example University (fictional), Department of Imaginary Sciences</span></p>
         <p class="publication-venue">Research in preparation</p>
-
-              </div>
+        <div class="publication-links">
+          <a href="./static/pdfs/quillwave-summary.pdf" class="button is-normal is-rounded is-dark">
+            <span class="icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 512 512" aria-hidden="true"><path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 144-208 0c-35.3 0-64 28.7-64 64l0 144-48 0c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z"/></svg></span>
+            <span>Project summary (PDF)</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -97,15 +75,10 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
+      <p class="teaser-caption">From 64 point sensors on synthetic ripple fields, Quillwave recovers wave fronts that smooth interpolation loses: 29.46 dB PSNR against 24.05 dB for radial-basis (RBF) interpolation, the best baseline.</p>
       <figure>
-        <video autoplay muted loop playsinline controls preload="metadata"
-               width="960" height="360"
-               poster="./static/videos/loop1.jpg"
-               aria-label="Side-by-side clip of one test scene: linear interpolation of the 64 sensor readings on the left, the Quillwave reconstruction on the right">
-          <source src="./static/videos/loop1.mp4" type="video/mp4">
-          <a href="./static/videos/loop1.mp4">Download the teaser video (MP4)</a>
-        </video>
-        <figcaption class="teaser-caption">Linear interpolation of 64 sensor readings (sensor positions marked) beside the Quillwave reconstruction of the same test scene.</figcaption>
+        <img src="./static/images/teaser.jpg" alt="One synthetic test scene in three panels: radial-basis interpolation is blurred, while the Quillwave reconstruction shows wave fronts close to the ground truth" width="921" height="362" data-zoom data-zoom-title="Test scene 1">
+        <figcaption class="teaser-caption">Test scene 1: radial-basis (RBF) interpolation, Quillwave and the ground truth.</figcaption>
       </figure>
     </div>
   </div>
@@ -117,8 +90,7 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>Quillwave reconstructs a full 256&times;256 ripple field from 64 point sensors. Ripple fields are procedurally generated sums of interfering circular waves: cheap to synthesise, but hard to interpolate, because the wave fronts between sensors are lost by smooth interpolation. Quillwave encodes the sensor readings into a 128-dimensional latent field code and decodes it with a coordinate-based field decoder. On RippleBench-Synthetic, a benchmark of 500 synthetic test fields generated for this work, Quillwave reaches 29.46 dB PSNR and 0.887 SSIM, 5.41 dB above radial-basis interpolation (the best baseline), which is a 71.2% lower mean squared error. It is also 1.36&times; faster than radial-basis interpolation at inference. All results are on synthetic fields only.</p>
-          <p>This is research in preparation: there is no paper or public code yet.</p>
+          <p>Quillwave reconstructs a full 256×256 ripple field from 64 point sensors. Ripple fields are procedurally generated sums of interfering circular waves: cheap to synthesise, but hard to interpolate, because the wave fronts between sensors are lost by smooth interpolation. Quillwave encodes the sensor readings into a 128-dimensional latent field code and decodes it with a coordinate-based field decoder. On <span class="nowrap">RippleBench-Synthetic</span>, a benchmark of 500 synthetic test fields generated for this work, Quillwave reaches 29.46 dB PSNR and 0.887 SSIM, 5.41 dB above radial-basis interpolation (the best baseline), which is a 71.2% lower mean squared error. It is also 1.36× faster than radial-basis interpolation at inference. All results are on synthetic fields only.</p>
         </div>
       </div>
     </div>
@@ -130,70 +102,26 @@
     <h2 class="title is-3">Method</h2>
     <div class="content" data-zoom-context>
       <figure class="figure-block">
-        <img src="./static/images/method.png" alt="Pipeline diagram: 64 point sensors feed a sensor encoder, which produces a 128-dimensional latent field code; a field decoder, given a pixel position, outputs the value and confidence at that pixel, forming the reconstructed 256 by 256 field."
-             width="1556" height="481"
-             data-zoom data-zoom-title="Quillwave pipeline">
-        <figcaption><strong>Figure 1.</strong> Quillwave pipeline. From left to right: the 64 point sensors, the sensor encoder, the 128-dimensional latent field code, the field decoder, and the reconstructed 256&times;256 field.</figcaption>
+        <img src="./static/images/method.png" alt="Pipeline: 64 point sensors, sensor encoder, 128-dimensional latent field code, field decoder taking a pixel position, and the 256 by 256 field" width="1556" height="481" data-zoom data-zoom-title="Method overview">
+        <figcaption><strong>Figure 1.</strong> The Quillwave pipeline, from the sensor readings to the reconstructed field.</figcaption>
       </figure>
-      <p class="measure">The input is 64 point sensors on a regular 8&times;8 grid. A sensor encoder maps the readings to a 128-dimensional latent field code, and a coordinate-based field decoder predicts the field value, together with a confidence, at every pixel. Quillwave-Lite is the ablation without the latent code: its decoder is conditioned on the raw readings instead. The model has 1.2M parameters and is trained on 2000 synthetic fields for 200 epochs; results are the mean over 5 training runs.</p>
+      <p class="measure">The input is 64 point sensors on a regular 8×8 grid. A sensor encoder maps their readings to a 128-dimensional latent field code, and a coordinate-based field decoder predicts the field value, with a confidence, at every pixel. The model has 1.2M parameters and was trained on 2000 synthetic fields for 200 epochs.</p>
+      <p class="measure">Quillwave-Lite is the ablation without the latent code: its decoder is conditioned on the raw readings.</p>
     </div>
   </div>
 </section>
 
 <section class="section is-light">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">Qualitative Results</h2>
-    <div class="content" data-zoom-context>
-      <figure class="figure-block">
-        <img src="./static/images/qualitative.jpg" alt="Grid of four test scenes. Columns: the 64 sensor readings, linear interpolation, radial-basis interpolation, Quillwave, and ground truth. The linear and radial-basis results are smooth and blurred; the Quillwave column shows wave fronts close to the ground truth."
-             width="1640" height="1304"
-             data-zoom data-zoom-title="Qualitative comparison on four test scenes">
-        <figcaption><strong>Figure 2.</strong> Qualitative comparison on four test scenes. Columns: sensor map, linear interpolation, radial-basis interpolation (RBF), Quillwave (ours), ground truth. The wave fronts in the Quillwave column stay sharp, where both interpolation baselines smooth them out.</figcaption>
-      </figure>
-    </div>
-    <h3 class="title is-5">More scenes</h3>
-    <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Comparison clips for two more test scenes">
-      <div class="carousel-viewport">
-        <div class="carousel-track">
-          <div class="carousel-slide">
-            <figure class="carousel-card">
-              <video muted loop playsinline controls preload="metadata" width="960" height="360"
-                     poster="./static/videos/loop2.jpg" aria-label="Second test scene: linear interpolation beside the Quillwave reconstruction">
-                <source src="./static/videos/loop2.mp4" type="video/mp4">
-                <a href="./static/videos/loop2.mp4">Download clip 2 (MP4)</a>
-              </video>
-              <figcaption>A second test scene: linear interpolation of 64 sensors beside Quillwave.</figcaption>
-            </figure>
-          </div>
-          <div class="carousel-slide">
-            <figure class="carousel-card">
-              <video muted loop playsinline controls preload="metadata" width="960" height="360"
-                     poster="./static/videos/loop3.jpg" aria-label="Third test scene: linear interpolation beside the Quillwave reconstruction">
-                <source src="./static/videos/loop3.mp4" type="video/mp4">
-                <a href="./static/videos/loop3.mp4">Download clip 3 (MP4)</a>
-              </video>
-              <figcaption>A third test scene: linear interpolation of 64 sensors beside Quillwave.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
     <h2 class="title is-3">Results</h2>
     <div class="content">
-      <p class="measure">On RippleBench-Synthetic (64 sensors, 256&times;256 fields, mean over 5 training runs), Quillwave improves PSNR by 5.41 dB over the best baseline, radial-basis interpolation, a 71.2% reduction in mean squared error, and runs 1.36&times; faster than it (4.7 ms against 6.4 ms per field). Linear interpolation is faster still (0.8 ms) but far less accurate. The latent code accounts for part of the gain: the Quillwave-Lite ablation reaches 27.82 dB. Quillwave is the best method at every sensor count from 16 to 128. In a user study with 20 participants, the mean ease-of-use rating was 4.10 out of 5 and the mean perceived-quality rating 3.90 out of 5.</p>
+      <p class="measure">With 64 sensors, Quillwave is 5.41 dB above radial-basis interpolation, a 71.2% lower mean squared error. At 4.7 ms per field it is 1.36× faster than radial-basis interpolation, though slower than linear interpolation (0.8 ms). The baselines need no training, while Quillwave is trained for 3.5 GPU-hours.</p>
     </div>
     <div class="table-figure">
-      <p class="table-caption" id="table-1-caption"><strong>Table 1.</strong> Reconstruction quality on RippleBench-Synthetic (64 sensors, 256&times;256 fields, mean over 5 training runs). Higher PSNR and SSIM are better; lower runtime is better.</p>
+      <p class="table-caption" id="table-1-caption"><strong>Table 1.</strong> Reconstruction quality on <span class="nowrap">RippleBench-Synthetic</span>: 64 sensors, 256×256 fields, mean over 5 training runs. Higher PSNR and SSIM are better; lower runtime is better.</p>
       <div class="table-container" role="region" aria-labelledby="table-1-caption" tabindex="0">
         <table class="table is-narrow is-numeric">
-          <thead>
-            <tr><th scope="col">Method</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th><th scope="col">Runtime (ms)</th></tr>
-          </thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th><th scope="col">Runtime (ms)</th></tr></thead>
           <tbody>
             <tr><th scope="row">Linear interpolation</th><td>21.37</td><td>0.612</td><td><strong>0.8</strong></td></tr>
             <tr><th scope="row">Radial-basis interpolation</th><td>24.05</td><td>0.701</td><td>6.4</td></tr>
@@ -203,13 +131,14 @@
         </table>
       </div>
     </div>
+    <div class="content">
+      <p class="measure">Quillwave has the highest PSNR at every sensor count tested, from 16 to 128 sensors.</p>
+    </div>
     <div class="table-figure">
-      <p class="table-caption" id="table-2-caption"><strong>Table 2.</strong> PSNR (dB) on RippleBench-Synthetic as the number of sensors changes.</p>
+      <p class="table-caption" id="table-2-caption"><strong>Table 2.</strong> PSNR (dB) as the number of sensors changes.</p>
       <div class="table-container" role="region" aria-labelledby="table-2-caption" tabindex="0">
         <table class="table is-narrow is-numeric">
-          <thead>
-            <tr><th scope="col">Method</th><th scope="col">16 sensors</th><th scope="col">32 sensors</th><th scope="col">64 sensors</th><th scope="col">128 sensors</th></tr>
-          </thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">16 sensors</th><th scope="col">32 sensors</th><th scope="col">64 sensors</th><th scope="col">128 sensors</th></tr></thead>
           <tbody>
             <tr><th scope="row">Linear interpolation</th><td>16.92</td><td>19.10</td><td>21.37</td><td>23.88</td></tr>
             <tr><th scope="row">Radial-basis interpolation</th><td>18.44</td><td>21.26</td><td>24.05</td><td>26.71</td></tr>
@@ -219,13 +148,90 @@
         </table>
       </div>
     </div>
-    <div class="content" data-zoom-context>
+    <div class="content">
       <figure class="figure-block">
-        <img src="./static/images/results.png" alt="Six result panels: PSNR and SSIM against number of sensors for the four methods, runtime per field, a histogram of absolute per-pixel error, per-scene PSNR of Quillwave against radial-basis interpolation with every point above the diagonal, and validation PSNR during training."
-             width="2346" height="1280"
-             data-zoom data-zoom-title="Results on RippleBench-Synthetic">
-        <figcaption><strong>Figure 3.</strong> Results on RippleBench-Synthetic. Top row: (a) PSNR and (b) SSIM against the number of sensors (16, 32, 64, 128), and (c) runtime per field. Bottom row: (d) histogram of absolute per-pixel error, (e) per-scene PSNR of Quillwave against radial-basis interpolation (points above the diagonal favour Quillwave), and (f) validation PSNR during training.</figcaption>
+        <img src="./static/images/results-panels.png" alt="Six plots: PSNR and SSIM rising with sensor count, runtime per method, error histogram, per-scene PSNR against radial-basis interpolation, and the training curve" width="1920" height="953" loading="lazy" data-zoom data-zoom-title="Results on RippleBench-Synthetic">
+        <figcaption><strong>Figure 2.</strong> (a) PSNR and (b) SSIM against the number of sensors; (c) runtime per field; (d) histogram of absolute per-pixel error; (e) per-scene PSNR of Quillwave against radial-basis interpolation (RBF), where points above the diagonal favour Quillwave; (f) validation PSNR during training.</figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Qualitative Results</h2>
+    <div class="content">
+      <figure class="figure-block">
+        <img src="./static/images/qualitative-grid.jpg" alt="Four test scenes, each with the sensor map, linear interpolation, radial-basis interpolation, Quillwave and ground truth" width="1640" height="1304" loading="lazy" data-zoom data-zoom-title="Qualitative comparison">
+        <figcaption><strong>Figure 3.</strong> Four test scenes. Columns: sensor map, linear interpolation, radial-basis interpolation (RBF), Quillwave and ground truth.</figcaption>
+      </figure>
+    </div>
+    <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Comparison clips">
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          <div class="carousel-slide">
+            <figure class="carousel-card">
+              <video muted loop playsinline controls preload="metadata" width="960" height="360" poster="./static/images/scene_01_poster.jpg" aria-label="Clip 1: linear interpolation of 64 sensor readings beside the Quillwave reconstruction of a changing ripple field">
+                <source src="./static/videos/scene_01_compare.mp4" type="video/mp4">
+                <a href="./static/videos/scene_01_compare.mp4">Download clip 1 (MP4)</a>
+              </video>
+              <figcaption>Clip 1: linear interpolation of the 64 sensor readings (dots) and the Quillwave reconstruction.</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-slide">
+            <figure class="carousel-card">
+              <video muted loop playsinline controls preload="metadata" width="960" height="360" poster="./static/images/scene_02_poster.jpg" aria-label="Clip 2: linear interpolation of 64 sensor readings beside the Quillwave reconstruction of a changing ripple field">
+                <source src="./static/videos/scene_02_compare.mp4" type="video/mp4">
+                <a href="./static/videos/scene_02_compare.mp4">Download clip 2 (MP4)</a>
+              </video>
+              <figcaption>Clip 2: linear interpolation of the 64 sensor readings (dots) and the Quillwave reconstruction.</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-slide">
+            <figure class="carousel-card">
+              <video muted loop playsinline controls preload="metadata" width="960" height="360" poster="./static/images/scene_03_poster.jpg" aria-label="Clip 3: linear interpolation of 64 sensor readings beside the Quillwave reconstruction of a changing ripple field">
+                <source src="./static/videos/scene_03_compare.mp4" type="video/mp4">
+                <a href="./static/videos/scene_03_compare.mp4">Download clip 3 (MP4)</a>
+              </video>
+              <figcaption>Clip 3: linear interpolation of the 64 sensor readings (dots) and the Quillwave reconstruction.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Dashboard</h2>
+    <div class="content">
+      <p class="measure">A dashboard displays the reconstructed field and can follow a marker on it. These views illustrate the interface; they are not measurements on real water.</p>
+    </div>
+    <div class="dashboard-grid">
+      <figure>
+        <video autoplay muted loop playsinline controls preload="metadata" width="360" height="360" poster="./static/images/dashboard-field-poster.jpg" aria-label="The dashboard's live field panel showing a changing ripple pattern">
+          <source src="./static/videos/dashboard-field.mp4" type="video/mp4">
+          <a href="./static/videos/dashboard-field.mp4">Download the clip (MP4)</a>
+        </video>
+        <figcaption>The live field panel.</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline controls preload="metadata" width="640" height="360" poster="./static/images/dashboard-marker-poster.jpg" aria-label="A marker labelled buoy 1 moving across a changing ripple field">
+          <source src="./static/videos/dashboard-marker.mp4" type="video/mp4">
+          <a href="./static/videos/dashboard-marker.mp4">Download the clip (MP4)</a>
+        </video>
+        <figcaption>The marker-tracking view, with a marker labelled “buoy 1”.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">User Study</h2>
+    <div class="content">
+      <p class="measure">In a user study with 20 participants, the mean rating was 4.10 out of 5 for ease of use and 3.90 out of 5 for perceived quality.</p>
     </div>
   </div>
 </section>
@@ -235,15 +241,14 @@
     <h2 class="title is-3">Limitations</h2>
     <div class="content">
       <ul class="measure">
-        <li><strong>Baselines are not compute-matched.</strong> Quillwave is trained for 3.5 GPU-hours, while the interpolation baselines need no training at all.</li>
-        <li><strong>Synthetic fields only.</strong> Every result is on RippleBench-Synthetic; no real sensor data was used, and behaviour on real measurements is unknown.</li>
-        <li><strong>Confidence is not calibration.</strong> The per-pixel confidence map that Quillwave outputs has not been checked against observed error rates, so it should not be read as a calibrated probability.</li>
+        <li><strong>Synthetic fields only.</strong> Every result is on <span class="nowrap">RippleBench-Synthetic</span>. No real sensor data was used, and behaviour on real measurements is unknown. Monitoring real harbour waves from a few buoys is the intended use and has not been tested.</li>
+        <li><strong>Baselines are not compute-matched.</strong> Quillwave is trained for 3.5 GPU-hours, while the interpolation baselines need no training.</li>
+        <li><strong>Confidence is not calibration.</strong> The per-pixel confidence map has not been checked against observed error rates, so it should not be read as a calibrated probability.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- BibTeX: visible whenever the project has a citation -->
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop">
     <div class="bibtex-header">

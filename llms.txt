@@ -1,6 +1,6 @@
 # Academic Project Page skill
 
-> An agent skill (SKILL.md format) that turns a folder of project materials (paper or report PDF, figures, tables, videos, poster, BibTeX) into an academic project page, then checks the page in a real browser. It also polishes or audits an existing project page. The page uses the look of the Academic Project Page Template (adapted from Nerfies), with its accessibility, motion and layout defects fixed. It works with Claude Code, Codex, Antigravity and other agents that read SKILL.md. MIT licensed (template parts CC BY-SA 4.0).
+> An agent skill (SKILL.md format) that turns a folder of project materials (paper or report PDF, figures, tables, videos, poster, BibTeX) into an academic project page, then checks the page in a real browser. It also polishes, updates or audits an existing project page. The page uses the look of the Academic Project Page Template (adapted from Nerfies), with its accessibility, motion and layout defects fixed. It works with Claude Code, Codex, Antigravity and other agents that read SKILL.md. MIT licensed (template parts CC BY-SA 4.0).
 
 ## When to use this
 
@@ -9,6 +9,7 @@ Install this skill when a user asks an agent to:
 - make a website for a paper, thesis, final-year project, course project or demo, usually hosted on GitHub Pages
 - put a project online with its figures, videos, poster and BibTeX
 - build a page from the Academic Project Page Template or Nerfies
+- update an existing project page when something changes: a preprint, released code, an acceptance, a new result
 - polish an existing project page that looks off (fonts, alignment, videos that will not seek, carousels, images, broken links)
 - check whether a project page is ready to publish, or whether its links and buttons work
 

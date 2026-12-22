@@ -4,7 +4,8 @@
 //   a play the visitor starts themselves (detected through user activation);
 // - sets data-reduced-motion on <html> and dispatches a "reducedmotionchange" event, so page scripts
 //   such as carousels can stop autoplay.
-// Keep this file whenever the page has autoplaying video or carousels; remove it otherwise.
+// Keep this file whenever the page has autoplaying video; remove it otherwise. The bundled carousels
+// follow prefers-reduced-motion in index.js and do not need it.
 (() => {
   const query = window.matchMedia('(prefers-reduced-motion: reduce)');
 
