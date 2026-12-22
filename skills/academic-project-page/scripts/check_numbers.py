@@ -79,7 +79,7 @@ def main():
     extractors, unread = set(), []
     sources = [value for f in files if f.resolve() != page.resolve()
                for m, value, _ in signed_numbers(split_dimensions(
-                   read_source(f, TEXT_SUFFIXES, extractors, unread=unread).replace('−', '-')))
+                   read_source(f, TEXT_SUFFIXES, extractors, unread=unread).replace('−', '-').replace('{,}', ',')))
                if len(m.group().replace(',', '').replace('.', '')) <= 15]
 
     found, unmatched, cache = 0, [], {}

@@ -356,6 +356,11 @@ main video {
   text-align: center;
 }
 
+/* The takeaway above a tall teaser (layout-polish.md, Teaser). */
+p.teaser-caption {
+  margin: 0 0 1.25rem;
+}
+
 .publication-video {
   position: relative;
   width: 100%;
@@ -671,6 +676,11 @@ pre code {
 
 .footer a:hover {
   color: var(--primary-hover);
+}
+
+/* Keyboard focus scrolls clear of the floating Contents button. */
+html:has(.page-nav) {
+  scroll-padding-bottom: 5rem;
 }
 
 /* ---------- Contents menu and back to top (optional; built by index.js from the h2 headings) ----------

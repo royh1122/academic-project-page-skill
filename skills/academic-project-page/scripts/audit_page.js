@@ -78,7 +78,8 @@ async (page) => {
         const ratio = (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05);
         const large = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontSize) >= 18.66 && +style.fontWeight >= 700);
         if (ratio < (large ? 3 : 4.5)) out.failures.push(`Contrast ${ratio.toFixed(2)}:1 below ${large ? 3 : 4.5}:1 for ${label(el)} "${el.textContent.trim().slice(0, 30)}"`);
-        if (parseFloat(style.fontSize) < 12) out.warnings.push(`Text below 12px: ${label(el)} "${el.textContent.trim().slice(0, 30)}"`);
+        // Math renderers size sub- and superscripts and invisible spacers themselves.
+        if (parseFloat(style.fontSize) < 12 && !el.closest('.katex, mjx-container, math')) out.warnings.push(`Text below 12px: ${label(el)} "${el.textContent.trim().slice(0, 30)}"`);
       });
 
       // Layout consistency.

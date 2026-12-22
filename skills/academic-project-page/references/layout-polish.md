@@ -24,6 +24,7 @@ Read this before arranging media. Part 1 applies to any academic project page, w
   @media (max-width: 600px) { .teaser-grid { grid-template-columns: 1fr; } }
   ```
 
+- The takeaway must show in the first 1440 x 900 slice. When the teaser pushes its caption below that, put the sentence above the figure as `<p class="teaser-caption">` and keep any caption to what the medium shows.
 - Never a fixed `height` with `object-fit: contain` on teaser media: it letterboxes. One caption per medium or one for the group, not both, and never by position ("left", "right"): media stack on phones.
 
 ### Figures
@@ -138,7 +139,7 @@ Class names and values are in [style-fidelity.md](style-fidelity.md). The templa
 
 The audit checks the measurable parts. Judge these by eye, on the slices it lists under "Open these" and in the live preview:
 
-- [ ] The first screen at 375 px: title, status, buttons, and a teaser whose labels read.
+- [ ] The first screen at 375 px: title, status, buttons, and a teaser whose labels read; at 1440 px, the takeaway too.
 - [ ] Each caption matches its figure (columns and panels in the order shown) and claims only what the data shows.
 - [ ] Figures are sharp at their shown size and in the viewer, with similar visual weight in grids.
 - [ ] Video posters are representative frames; embedded YouTube and PDF posters load.

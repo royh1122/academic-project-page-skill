@@ -4,7 +4,8 @@
 
 A reference is resolved against the file it appears in (a page's src or srcset, a stylesheet's url()), so a
 file is not counted as used because another file elsewhere shares its name. A reference that resolves to no
-file (a path built in a script, a root-relative path) falls back to matching by file name.
+file (a path built in a script, a root-relative path) falls back to matching by file name. An absolute URL
+counts when its path ends in a file of the site (og:image points at static/images/social.png this way).
 """
 import posixpath
 import re
@@ -23,7 +24,10 @@ used, loose_names = set(), set()
 for source in sources:
     base = source.parent.relative_to(site).as_posix()
     for token in TOKEN.findall(source.read_text(encoding='utf-8', errors='ignore')):
-        if token.startswith('//'):  # protocol-relative or part of an absolute URL: not a local file
+        if token.startswith('//'):  # an absolute URL: used when its path ends in static/... of this site
+            _, slash, tail = unquote(token).partition('/static/')
+            if slash and f'static/{tail}' in files:
+                used.add(f'static/{tail}')
             continue
         path = posixpath.normpath(posixpath.join('' if base == '.' else base, unquote(token)))
         if path in files:
@@ -33,6 +37,11 @@ for source in sources:
 
 unused = [p for p in sorted((site / 'static').rglob('*'))
           if p.is_file() and p.relative_to(site).as_posix() not in used and p.name not in loose_names]
+# The link-preview image is made before the page has an address, so nothing may point to it yet: keep it.
+social = [p for p in unused if p.relative_to(site).as_posix() == 'static/images/social.png']
+unused = [p for p in unused if p not in social]
+if social:
+    print('static/images/social.png\tkeep: og:image and twitter:image need the page address to point to it')
 for path in unused:
     print(f'{path.relative_to(site).as_posix()}\t{path.stat().st_size // 1024} KB')
 print(f'{len(unused)} unreferenced file(s)' if unused else 'No unreferenced files.')

@@ -20,6 +20,7 @@ import html
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 from source_files import missing, read_source, report_unread, source_files
 
@@ -58,6 +59,14 @@ def page_links(markup):
     return links, len(empty) + inserts
 
 
+def own_file(url, page, markup):
+    """True when the URL is a file of this site under the page's own canonical or og:url address."""
+    base = re.search(r'''<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"|<meta\b[^>]*property="og:url"[^>]*content="([^"]+)"''', markup)
+    home = (base.group(1) or base.group(2)).rstrip('/') + '/' if base else ''
+    name = url[len(home):].split('?')[0].split('#')[0]
+    return bool(home and name and url.startswith(home) and (page.parent / unquote(name)).is_file())
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -72,7 +81,10 @@ def main():
         parser.error(f'not found: {", ".join(missing([args.page, *args.sources]))}')
     allowed = args.allow
     page = Path(args.page)
-    links, empty = page_links(page.read_text(encoding='utf-8'))
+    markup = re.sub(r'(?s)<!--.*?-->', ' ', page.read_text(encoding='utf-8'))
+    links, empty = page_links(markup)
+    # The site's own files under its own address (the social image) are not external; the address itself is checked.
+    links = [url for url in links if not own_file(url, page, markup)]
 
     files = source_files(args.sources)
     extractors, unread = set(), []
