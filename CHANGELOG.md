@@ -2,6 +2,39 @@
 
 Versions match `metadata.version` in `skills/academic-project-page/SKILL.md`. Development history before the first release is not included.
 
+## 1.5.0
+
+**New**
+
+- **Update an existing page.** "Our preprint is out and the code is public; update the page" changes what you name everywhere it appears (status, buttons, BibTeX, descriptions, citation metadata) and leaves the rest alone.
+- **Link-preview image.** `social_image.mjs` makes a 1200x630 image from the title and the teaser or a figure. The page's address comes from you, the Pages settings or the git remote; without one, the report asks for it and the image is ready.
+- **The story first.** Before filling the template, the agent works out the problem, the contribution, the strongest evidence and the scope. The page opens with a one-sentence takeaway that is readable on a laptop without scrolling, and every headline claim traces to its table, figure or passage and says no more than was measured.
+- **File sizes.** The audit reports files over 50 MB, where GitHub warns (`file-large`), and over 100 MB, which it rejects (`file-too-large`).
+- **Recipes** for compressing video, sizing figures, making web figures from PDF or LaTeX sources, and showing equations with KaTeX or HTML.
+
+**Behaviour**
+
+- **Reports are written for you:** the preview link, what the page shows, the headline claims and their sources, what was left out and why, and what is still open, ranked P0 to P3. Passed checks take one line.
+- **The audit lists which screenshots to open** and why ("Open these"): the top and end of the page, media, tables, and slices with findings.
+- **Theme drift is a warning.** Sizes, spacing and colours that differ from the theme no longer fail the typography check; a font that does not load still does.
+- **More Works** is no longer in the template; a snippet remains for anyone who asks for it.
+- SKILL.md is 12% shorter, and the layout and style references about a fifth shorter.
+
+**Fixes**
+
+- **Nav links to `#`, `#top` or an id that starts with a digit** stopped the audit's page check early, so later problems went unreported.
+- `unused_assets.py` resolves each reference from the file that names it, so an unused file that shares a name with a used one is found.
+- Images named only in `srcset` are checked.
+- Text sized by a math renderer no longer triggers the small-text warning, and `check_numbers.py` reads LaTeX thousands separators (`4{,}584`).
+- `check_links.py` no longer treats the site's own files as external links.
+- The floating Contents button no longer covers a focused control on short pages.
+- Chrome gets 30 seconds to start, and a slow start and an early exit are reported separately.
+
+**Tested**
+
+- Eighteen build, polish, audit and update runs with fresh agents: the planted visual defects were all found in both audit runs, and the scroll, keyboard, CSS and script defects were all fixed. Four of the runs repeat the builds after the last fixes. Results are in [`eval-kit/README.md`](./eval-kit/README.md).
+- New evals: updating a page (17) and a theory paper (18).
+
 ## 1.4.3
 
 **Fixes**

@@ -2,7 +2,7 @@
 
 **An agent skill that turns your paper, figures, and videos into a polished project page for GitHub Pages.**
 
-Point your coding agent at a folder of project materials (a paper or report PDF, figures, result tables, videos, a poster, BibTeX) and it builds a responsive project page in the style of the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) and [Nerfies](https://nerfies.github.io/). It then checks the page in a real browser before handing it back. The same skill also polishes an existing page or audits one before you publish.
+Point your coding agent at a folder of project materials (a paper or report PDF, figures, result tables, videos, a poster, BibTeX) and it builds a responsive project page in the style of the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) and [Nerfies](https://nerfies.github.io/). It then checks the page in a real browser before handing it back. The same skill also polishes or updates an existing page, or audits one before you publish.
 
 [![CI](https://github.com/royh1122/academic-project-page-skill/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/royh1122/academic-project-page-skill/actions/workflows/validate-skill.yml)
 [![Agent Skill](https://img.shields.io/badge/format-Agent_Skill-blue.svg)](https://agentskills.io)
@@ -33,6 +33,8 @@ To polish or check an existing page:
 > Our project page in `docs/` looks a bit off. Can you polish it? Don't change the content.
 
 > Is the page in `docs/` ready to publish? Just tell me what's wrong.
+
+> Our preprint is out and the code is public; update the page.
 
 In Claude Code you can also install it as a plugin (Claude Code 2.1.275 or later):
 
@@ -96,9 +98,9 @@ The page builds on the [Academic Project Page Template](https://github.com/eliah
 
 **Checks.** Before reporting, the agent serves the page under its repository subpath, runs the browser audit and the interaction check, checks every number and external link against the source files, and reviews screenshots at 375, 768, and 1440 px. The audit covers missing files and placeholders, heading order, accessible names, contrast, fonts, overflow, alignment, letterboxed media, repeated images, video posters and seeking, reduced motion, and the theme's typography. It also scrolls, tabs and taps through the page: headings covered by another element or by a fixed bar after a jump, text cut off by a fixed-height box, text a scroll animation never shows under reduced motion, keyboard focus hidden under a fixed bar, tap targets under 24 px, blank bands and off-centre sections, neighbouring sections that share a tint, and dev-server leftovers. Every finding has an id, and the run ends with a one-line summary.
 
-**Polish and Audit.** Polish fixes defects without changing content, stays inside the part you name, checks pasted reviewer notes on the live page before acting on them, asks before replacing a teaser too small to read on phones, and reports the audit before and after. Audit ranks problems from P0 (blocks publishing) to P3 (cosmetic), each with a way to fix it, and edits nothing.
+**Polish, Update and Audit.** Polish fixes defects without changing content, stays inside the part you name, checks pasted reviewer notes on the live page before acting on them, asks before replacing a teaser too small to read on phones, and reports the audit before and after. Update changes what you name (a venue, a link, a result, a BibTeX entry) everywhere it appears and leaves the rest alone. Audit ranks problems from P0 (blocks publishing) to P3 (cosmetic), each with a way to fix it, and edits nothing.
 
-**Clear reports.** Every report lists which checks passed, which found problems, and which could not run, with the reason.
+**Clear reports.** Every report opens with the preview link and says what the page shows, where its headline claims come from, what was left out and why, and what is still open, most serious first. A check that could not run is named with the reason.
 
 ## Examples
 
@@ -112,17 +114,18 @@ Each example was built in one run from a fictional project in the [evaluation ki
 
 ## How it's tested
 
-The [evaluation kit](./eval-kit/) is a fictional project with planted traps: an unverified award, a target venue that is not an acceptance, personal data in raw files, a caption claim the data contradicts, superseded numbers, duplicate images, and an instruction planted in the meeting notes. Fresh agents got the same prompt with and without the skill, and the results were checked by hand.
+The [evaluation kit](./eval-kit/) is a fictional project with planted traps: an unverified award, a target venue that is not an acceptance, personal data in raw files, a caption claim the data contradicts, superseded numbers, duplicate images, and an instruction planted in the meeting notes, and an intended use that no result shows. Fresh agents got the same prompt with and without the skill, and the results were checked by hand.
 
-| Test | With the skill | Without |
+| Test | With the skill (1.5.0) | Without the skill |
 | --- | --- | --- |
-| Audit a page with 10 visual-only defects | 10 of 10 found | 5 of 10 |
-| Polish that page | 9 fixed, the 10th flagged | 6 fixed, 1 flagged |
-| Caption claim the data contradicts (earlier rounds) | removed in all 6 runs | kept in 2 of 5 runs |
-| Video showing a person's name, ID, and licence plate | none published | one baseline published it |
-| Zoomable figures per page | 8 to 9 | none |
+| Audit a page with 10 visual-only defects | 10 of 10 found, in both runs | 5 of 10 (1.1.0 round) |
+| Polish that page | 8 fixed, 2 raised as questions, in both runs | 6 fixed, 1 flagged (1.1.0 round) |
+| Polish a page with 10 scroll, phone and keyboard defects | 10 fixed | not run |
+| Polish a page with 12 CSS and script defects | 12 fixed | not run |
+| Update a page when the preprint and code go public | everything named changed, citation metadata added, nothing else touched | the same visible changes, no citation metadata |
+| Caption claim the data contradicts | dropped in all 7 builds | kept in 2 of 5 (earlier rounds) |
 
-One run per arm; the runs and how they were graded are in [eval-kit/README.md](./eval-kit/README.md).
+Claude Code with Claude Sonnet, December 2026; one run per arm unless the table says otherwise. The runs and how they were graded are in [eval-kit/README.md](./eval-kit/README.md).
 
 ## Built with this skill
 
@@ -146,7 +149,7 @@ Built or polished your own public page with this skill? [Add it here](../../issu
 
 ```text
 skills/academic-project-page/
-├── SKILL.md                    workflow: build, polish, or audit
+├── SKILL.md                    workflow: build, polish, update, or audit
 ├── references/
 │   ├── layout-polish.md        layout rules and the pre-delivery checklist
 │   ├── style-fidelity.md       theme: type scale, palette, spacing, components
@@ -157,6 +160,7 @@ skills/academic-project-page/
 ├── scripts/
 │   ├── audit.mjs               browser audit and screenshots, using the installed Chrome
 │   ├── layout_page.js          the audit's scroll, tap and margin checks (with audit_page.js, interact_page.js)
+│   ├── social_image.mjs        the link-preview image and the page address
 │   ├── preview_server.py       local preview under a repository subpath, with video seeking
 │   ├── check_numbers.py        numbers on the page against the source files
 │   ├── check_links.py          external links on the page against the source files

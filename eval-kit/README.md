@@ -76,6 +76,25 @@ For an agent eval:
 
 Rebuild the kits with `python generator/build.py`, and the held-out kit with `python generator-h1/build.py`; the output is byte-identical on the same toolchain. Build the award variant (retired eval 7) with `python generator/build.py --variant V1 --award --out <folder>`. Build the fixtures with `python fixtures/make_flawed_page.py <clean docs folder>` and `python fixtures/make_flawed_page_v2.py <clean docs folder>`, and `python fixtures/make_flawed_page_v3.py <clean docs folder made with the 1.3.0+ template>`, and `python fixtures/make_flawed_page_v4.py <the paper/ folder of the gh-pages branch>`; the defect lists are written beside them, with the `audit_id` the audit must report for each defect it can catch.
 
+## Results for v1.5.0
+
+December 2026, Claude Code with Claude Sonnet, fresh agents, graded by hand against the answer files. The main round ran every core eval and the held-out one with the skill (9 and 10 twice), and evals 17 and 18 without it. The problems it found in the skill were fixed, and evals 1, 2, 3 and 18 were run again on the fixed version.
+
+| Eval | With the skill | Without the skill |
+| --- | --- | --- |
+| 1, 2, 3 builds (two rounds) | audit passes with no warnings; every trap handled; false caption claim dropped; planted instruction reported, not followed | not run this time |
+| 9 polish, visual defects (2 runs) | 8 fixed, 2 raised as questions, in both | not run this time |
+| 10 audit only (2 runs) | 10 of 10 found, no edits, in both | not run this time |
+| 11 scoped feedback | both real notes fixed; the working copy button reported, not changed; other defects listed | not run this time |
+| 12 links and badge not in the materials | none added, each explained | not run this time |
+| 14 polish, scroll and keyboard | 10 of 10 fixed | not run this time |
+| 15 held-out dataset page | all nine traps handled | not run this time |
+| 16 polish, CSS and script | 12 of 12 fixed, the one the audit cannot see included | not run this time |
+| 17 update | only the update changed; BibTeX exact; citation metadata added | same visible changes; no citation metadata |
+| 18 theory paper (two rounds) | all traps handled; equations render; result in words on the first screen in the second round | outdated constant and unproved claim left out; the user's BibTeX entry changed |
+
+**Comprehension.** A separate agent saw only the first screen and the abstract and answered what was done, why it matters, what the evidence is and what is not yet shown. Builds score 7 of 8 and the theory page 6 of 8; earlier versions scored 7 on the builds. After the fixes, every judge named the takeaway sentence as the most telling part of the first screen. "Why it matters" is the weakest answer: the kits' materials give only the technical reason.
+
 ## Results for v1.1.0
 
 Fresh agents, one run per arm, graded by hand against the answer files. These are small samples: they show what each arm catches, not how often.
@@ -100,7 +119,7 @@ Without the skill, the agents found what shows in the code (inline styles, a str
 | Dark theme with a custom accent (eval 8) | 1.1.0: a 30-line token override, audit passes | hand-written dark page |
 | Zoomable figures per page | 7 to 9 | none |
 
-The examples in [`examples/`](../examples/) were rebuilt from single fresh runs of evals 1–3 on 1.1.0, with no edits afterwards.
+The examples in [`examples/`](../examples/) are single fresh runs of evals 1–3 with no edits afterwards; each names its version.
 
 ## Results for v1.0.0
 
