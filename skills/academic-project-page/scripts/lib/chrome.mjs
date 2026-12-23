@@ -41,7 +41,15 @@ function sweepStaleProfiles(root) {
 }
 
 // profileRoot keeps the throwaway browser profile inside the caller's working folder (default: the OS temp folder).
-export async function launch({ profileRoot = tmpdir() } = {}) {
+export async function launch(options = {}) {
+  // Chrome sometimes picks a port that fetch refuses to connect to ("bad port"); a new start picks another.
+  for (let attempt = 1; ; attempt++) {
+    try { return await start(options); }
+    catch (error) { if (attempt === 5 || error.cause?.message !== 'bad port') throw error; }
+  }
+}
+
+async function start({ profileRoot = tmpdir() }) {
   mkdirSync(profileRoot, { recursive: true });
   sweepStaleProfiles(profileRoot);
   const executable = findChrome();
@@ -50,19 +58,42 @@ export async function launch({ profileRoot = tmpdir() } = {}) {
   // The user may set PAGE_AUDIT_NO_SANDBOX=1 when their agent's own sandbox stops Chrome's (see the error below).
   const optOut = process.env.PAGE_AUDIT_NO_SANDBOX === '1';
   if (optOut) console.error('note: PAGE_AUDIT_NO_SANDBOX=1 is set, so Chrome runs without its own sandbox.');
+  // Chrome is stopped before it can tidy its own temp files, so on Windows they go inside the profile.
+  const temp = join(profile, 'tmp');
+  mkdirSync(temp);
+  // --disable-extensions: a fresh profile would otherwise install every extension registered on the computer.
   const chrome = spawn(executable, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio',
+    '--disable-extensions',
     ...(optOut ? ['--no-sandbox'] : []), 'about:blank',
-  ], { stdio: 'ignore' });
+  ], { stdio: 'ignore', env: { ...process.env, TEMP: temp, TMP: temp } });
+  let socket;
+  const close = async () => {
+    try { socket?.close(); } catch {}
+    // Windows keeps profile files locked until Chrome has exited.
+    const exited = chrome.exitCode !== null ? Promise.resolve() : new Promise(resolve => chrome.once('exit', resolve));
+    chrome.kill();
+    await Promise.race([exited, sleep(5000)]);
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
+    catch (error) { console.error(`note: could not remove browser profile ${profile} (${error.code}); a later run removes it after a day.`); }
+  };
+  try {
+    socket = await connect(chrome, executable, profile);
+    return { page: await openPage(socket), close };
+  } catch (error) {
+    await close();
+    throw error;
+  }
+}
 
+async function connect(chrome, executable, profile) {
   // Chrome writes the port it picked to DevToolsActivePort in the profile.
   const portFile = join(profile, 'DevToolsActivePort');
   // A cold start on a busy machine (or a CI runner) can take well over 10 s.
   for (let i = 0; i < 300 && !existsSync(portFile) && chrome.exitCode === null; i++) await sleep(100);
   if (!existsSync(portFile)) {
     const exited = chrome.exitCode !== null;
-    if (!exited) chrome.kill();
     throw new Error(exited
       ? `${executable} exited (code ${chrome.exitCode}) before it started; check that it runs, or set CHROME_PATH to another browser.`
       : 'Chrome was slow to start (no DevTools endpoint after 30 s). Run the audit again; if it keeps happening, close other browsers or set CHROME_PATH.');
@@ -72,6 +103,10 @@ export async function launch({ profileRoot = tmpdir() } = {}) {
 
   const socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+  return socket;
+}
+
+async function openPage(socket) {
   let nextId = 0;
   const pending = new Map();
   const listeners = new Map();
@@ -102,25 +137,13 @@ export async function launch({ profileRoot = tmpdir() } = {}) {
   ]);
   clearTimeout(timer);
   if (!answered) {
-    try { socket.close(); } catch {}
-    chrome.kill();
     throw new Error('The browser started but its tab never answered. This happens when the agent itself runs in a '
       + 'sandbox that stops Chrome from starting its own (Codex, for one). Run the audit outside the '
       + "agent's sandbox: approve the command when the agent asks, or run it yourself. For unattended runs the user "
       + 'can instead set PAGE_AUDIT_NO_SANDBOX=1, which runs Chrome without its own sandbox.');
   }
   await send('Runtime.enable');
-  const page = createPage(send, once);
-  const close = async () => {
-    try { socket.close(); } catch {}
-    // Windows keeps profile files locked until Chrome has exited.
-    const exited = chrome.exitCode !== null ? Promise.resolve() : new Promise(resolve => chrome.once('exit', resolve));
-    chrome.kill();
-    await Promise.race([exited, sleep(5000)]);
-    try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
-    catch (error) { console.error(`note: could not remove browser profile ${profile} (${error.code}); a later run removes it after a day.`); }
-  };
-  return { page, close };
+  return createPage(send, once);
 }
 
 function createPage(send, once) {

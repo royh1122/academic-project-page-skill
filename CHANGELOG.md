@@ -2,6 +2,13 @@
 
 Versions match `metadata.version` in `skills/academic-project-page/SKILL.md`. Development history before the first release is not included.
 
+## 1.5.1
+
+**Fixes**
+
+- The audit cleans up after itself: it no longer leaves browser files in the temp folder, or a browser profile when it fails to start.
+- The audit starts again when the browser picks a port Node cannot use, instead of stopping with an error.
+
 ## 1.5.0
 
 **New**
