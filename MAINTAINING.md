@@ -26,7 +26,7 @@ To check against another profile, set `THEME_PROFILE` to its path. If fonts cann
 | `<main>` never closed; two `id="results-carousel"`; `h4`/`h5` in the More Works menu before the `h1`; captions as `h2.subtitle` | `<main>` closed before the footer; class-based carousels; menu and captions use non-heading markup |
 | Icon-only close button without a label; menu toggle without `aria-expanded`; iframe and PDF iframe without `title` | Labels on every icon-only control; `aria-expanded`/`aria-controls`; titled embeds |
 | `--text-light #94a3b8`, `--text-secondary #64748b` on tints, green "Copied" `#10b981`, award `#ef4444` (alarm-red on pink) | AA colours above |
-| Accent bar fixed at `left: 50%` under left-aligned headings | Bar follows the heading's alignment |
+| Accent bar fixed at `left: 50%` under left-aligned headings | No accent bar; headings are left-aligned |
 | Fixed More Works button and scroll-to-top button stacked over content at the bottom right on phones | Menu in the page flow; one optional contents pill that hides while reading down wherever it would cover the column |
 | bulma-carousel autoplay every 5 s with no pause control; cloned slides exposed; carousel videos played regardless of motion preference | Rotation off by default, opt-in with a pause control; no clones, hidden slides inert; video play gated on visibility, current slide, and motion preference |
 | Entrance animation and smooth scrolling for everyone | Only under `prefers-reduced-motion: no-preference` |

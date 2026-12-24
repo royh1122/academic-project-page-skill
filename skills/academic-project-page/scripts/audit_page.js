@@ -110,7 +110,15 @@ async (page) => {
         section.querySelectorAll('h3, p, table, details, pre, figure').forEach(el => {
           if (el.closest('dialog, li, figure figure, td, th, summary, .publication-links') || !visible(el)) return;
           if (/^(H3|P)$/.test(el.tagName) && getComputedStyle(el).textAlign === 'center' || el.closest('.has-text-centered') || inLaterColumn(el)) return;
-          const edge = Math.round(el.getBoundingClientRect().left);
+          // A figure centred on the column and wider than it passes both edges on purpose; its caption is checked instead.
+          let box = el.getBoundingClientRect();
+          const column = (section.querySelector(':scope > .container') || section).getBoundingClientRect();
+          if (el.tagName === 'FIGURE' && box.width > column.width && Math.abs(box.left + box.right - column.left - column.right) <= 2) {
+            const caption = el.querySelector('figcaption');
+            if (!caption || !visible(caption) || getComputedStyle(caption).textAlign === 'center') return;
+            box = caption.getBoundingClientRect();
+          }
+          const edge = Math.round(box.left);
           if (!edges.has(edge)) edges.set(edge, `${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}"`);
         });
         const name = section.id || section.querySelector('h2')?.textContent.trim().slice(0, 30) || label(section);
@@ -140,7 +148,7 @@ async (page) => {
       }
       runs.forEach(run => {
         const names = run.map(sectionName);
-        out.warnings.push(`Adjacent sections share a tint: ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} have the same background, so they read as one band. Make one of them plain (in the template, remove is-light), so tinted and plain sections alternate.`);
+        out.warnings.push(`Adjacent sections share a tint: ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} have the same background, so they read as one band. Make one of them plain, so tinted and plain sections alternate (the current theme does this by itself for sections that are direct children of <main>).`);
       });
 
       // Numeric columns read best right-aligned, so digits line up.
@@ -163,7 +171,10 @@ async (page) => {
         });
       });
 
-      const disclosed = [...document.querySelectorAll('details img')].map(img => img.alt).filter(alt => /architect|pipeline|overview|method/i.test(alt));
+      const disclosed = [...document.querySelectorAll('details img')].map(img => img.alt)
+        // A results plot often names the methods it compares; it may sit in a disclosure.
+        .filter(alt => /architect|pipeline|flow ?chart/i.test(alt)
+          || /overview|method/i.test(alt) && !/\b(charts?|plots?|curves?|histograms?|heatmaps?|tables?)\b/i.test(alt));
       if (disclosed.length) out.warnings.push(`Method/architecture figure hidden in a disclosure: "${disclosed[0].slice(0, 50)}"`);
 
       const citations = [...document.querySelectorAll('pre, code')].filter(el => /@\w+\{/.test(el.textContent));
@@ -232,17 +243,41 @@ async (page) => {
     // Root-relative paths only break when the page is served beneath a repository subpath.
     if (new URL(page.url()).pathname !== '/' && report.localRefs.some(ref => ref.startsWith('/'))) failures.push('Root-relative paths (/static/...) break repository-subpath hosting; use ./static/...');
     // A dev server injects its client and serves source files; GitHub Pages serves only the built site.
-    // The browser silently merges a second <body> or <head> (a pasted or doubled template), so read the source as served.
+    // The browser silently merges a second <body> or <head> (a pasted or doubled template) and repairs an extra or missing
+    // </div>, which can drop a block out of the page column. So read the source as served.
     const serving = await page.evaluate(async () => ({
       dev: [...document.querySelectorAll('script[src], link[href]')].map(el => el.getAttribute('src') || el.getAttribute('href'))
         .filter(src => /\/@vite\/client|\/@react-refresh|webpack-dev-server|livereload\.js|\/_next\/static\/development/.test(src)),
       canonical: document.querySelector('link[rel="canonical"]')?.href || document.querySelector('meta[property="og:url"]')?.content || '',
-      doubled: await fetch(location.href).then(r => r.text()).then(source => {
-        const bare = source.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
-        return ['html', 'head', 'body'].filter(tag => (bare.match(new RegExp(`<${tag}[\\s>]`, 'gi')) || []).length > 1);
-      }).catch(() => []),
+      ...await fetch(location.href).then(r => r.text()).then(source => {
+        const blank = text => text.replace(/[^\n]/g, '');  // keeps the line numbers
+        const bare = source.replace(/<!--[\s\S]*?-->/g, blank).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, blank);
+        const doubled = ['html', 'head', 'body'].filter(tag => (bare.match(new RegExp(`<${tag}[\\s>]`, 'gi')) || []).length > 1);
+        // Only the first mismatch: one wrong tag puts every later one out of step.
+        const open = [];
+        const lineAt = index => bare.slice(0, index).split('\n').length;
+        const near = index => {
+          const heading = [...bare.slice(0, index).matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].pop();
+          const text = heading?.[2].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+          return text ? ` (under "${text}")` : '';
+        };
+        let unpaired = '';
+        for (const { 0: tag, 1: slash, 2: name, index } of bare.matchAll(/<(\/?)([a-z][\w-]*)(?:"[^"]*"|'[^']*'|[^'">])*>/gi)) {
+          const kind = name.toLowerCase();
+          if (!/^(div|section|main|article|header|footer|nav|aside|figure|details)$/.test(kind)) continue;
+          if (!slash) { open.push({ kind, index }); continue; }
+          const last = open.pop();
+          if (last?.kind === kind) continue;
+          unpaired = `${tag} on line ${lineAt(index)}${near(index)} ` + (last
+            ? `does not match the <${last.kind}> open since line ${lineAt(last.index)}` : 'closes nothing');
+          break;
+        }
+        if (!unpaired && open.length) unpaired = `<${open[0].kind}> on line ${lineAt(open[0].index)}${near(open[0].index)} is never closed`;
+        return { doubled, unpaired };
+      }).catch(() => ({ doubled: [], unpaired: '' })),
     }));
     if (serving.doubled.length) warnings.push(`Malformed page source: more than one <${serving.doubled.join('>, <')}> tag (a doubled template block); browsers merge them, so repeated content such as a second skip link shows. Keep one of each.`);
+    if (serving.unpaired) warnings.push(`Malformed page source: ${serving.unpaired}; browsers guess where the block ends, so content can fall out of the page column. Remove the extra tag or add the missing one between those lines.`);
     if (serving.dev.length) warnings.push(`Dev server markup in the page: ${serving.dev.slice(0, 2).join(', ')}. Audit the built site served with preview_server.py, not the dev server.`);
     const named = serving.canonical ? new URL(serving.canonical, page.url()).pathname.replace(/[^/]*$/, '').replace(/^\/|\/$/g, '') : '';
     if (new URL(page.url()).pathname === '/' && named)

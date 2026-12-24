@@ -42,7 +42,7 @@
   <!-- Scholar metadata (Google Scholar reads citation_*). It describes a publication: keep it, and the
        structured data below, only when a paper, preprint or report exists; delete both otherwise.
        One citation_author per author, "Last, First". citation_publication_date is the real date of that
-       publication. citation_conference_title only for a verified acceptance; delete it otherwise. -->
+       publication; for a manuscript with only a year of writing, delete it and datePublished below. citation_conference_title only for a verified acceptance; delete it otherwise. -->
   <meta name="citation_title" content="[INSERT PAPER TITLE]">
   <meta name="citation_author" content="[INSERT AUTHOR 1 LAST NAME], [INSERT AUTHOR 1 FIRST NAME]">
   <meta name="citation_author" content="[INSERT AUTHOR 2 LAST NAME], [INSERT AUTHOR 2 FIRST NAME]">
@@ -70,10 +70,10 @@
   }
   </script>
 
-  <!-- Inter at every weight the CSS uses: 400 body, 500 authors, 600 buttons and links, 700 headings, 800 title. -->
+  <!-- Inter at every weight the CSS uses: 400 body, 500 authors, 600 buttons and links, 700 title and headings. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 
   <!-- Relative paths keep GitHub Pages repository subpaths working. -->
   <link rel="stylesheet" href="./static/css/bulma.min.css">
@@ -159,12 +159,14 @@
   </div>
 </section>
 
-<!-- BEGIN optional: teaser. One medium at full width and natural aspect ratio. For two media side by
-     side see references/layout-polish.md (aspect-ratio grid columns, never a fixed height).
-     Option A, a short silent loop: set width/height to the file's pixel size and pick the poster frame by looking. -->
+<!-- Takeaway (always) and teaser (optional) -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
+      <p class="takeaway">[INSERT TAKEAWAY: why the work matters, then what it found, proved, built or collected]</p>
+      <!-- BEGIN optional: teaser. One medium at full width and natural aspect ratio. For two media side by
+           side see references/layout-polish.md (aspect-ratio grid columns, never a fixed height).
+           Option A, a short silent loop: set width/height to the file's pixel size and pick the poster frame by looking. -->
       <figure>
         <video autoplay muted loop playsinline controls preload="metadata"
                width="[INSERT VIDEO WIDTH IN PX]" height="[INSERT VIDEO HEIGHT IN PX]"
@@ -173,53 +175,57 @@
           <source src="[INSERT TEASER VIDEO PATH, e.g. ./static/videos/teaser.mp4]" type="video/mp4">
           <a href="[INSERT TEASER VIDEO PATH, e.g. ./static/videos/teaser.mp4]">Download the teaser video (MP4)</a>
         </video>
-        <figcaption class="teaser-caption">[INSERT ONE-SENTENCE TEASER CAPTION]</figcaption>
+        <figcaption class="teaser-caption">[INSERT CAPTION: what the medium shows, with a key for its colours or symbols]</figcaption>
       </figure>
+      <!-- END teaser -->
     </div>
   </div>
 </section>
-<!-- END teaser -->
 <!-- Option B, an image teaser: replace the <figure> above with this one.
       <figure>
         <img src="[INSERT TEASER IMAGE PATH, e.g. ./static/images/teaser.png]" alt="[INSERT TEASER DESCRIPTION]"
              width="[INSERT IMAGE WIDTH IN PX]" height="[INSERT IMAGE HEIGHT IN PX]" data-zoom>
-        <figcaption class="teaser-caption">[INSERT ONE-SENTENCE TEASER CAPTION]</figcaption>
+        <figcaption class="teaser-caption">[INSERT CAPTION: what the medium shows, with a key for its colours or symbols]</figcaption>
       </figure>
 -->
 
-<!-- Abstract: centered reading column, tinted band -->
-<section class="section is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>[INSERT ABSTRACT]</p>
+<!-- Option C, a real example, when no visual explains itself: replace the <figure> above with this one. Two sides
+     that differ in one thing, an input and its output, or one case (then one <dl>), quoted from the materials; never invented.
+      <figure>
+        <div class="example">
+          <dl><dt>[INSERT LABEL, e.g. Input]</dt><dd>[INSERT TEXT]</dd><dt>[INSERT LABEL, e.g. Output]</dt><dd class="example-result">[INSERT RESULT]</dd></dl>
+          <dl><dt>[INSERT LABEL, e.g. Input]</dt><dd>[INSERT TEXT]</dd><dt>[INSERT LABEL, e.g. Output]</dt><dd class="example-result">[INSERT RESULT]</dd></dl>
         </div>
-      </div>
+        <figcaption>[INSERT CAPTION: where the example comes from and, if known, how typical it is]</figcaption>
+      </figure>
+-->
+
+<!-- Abstract -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content">
+      <p>[INSERT ABSTRACT]</p>
     </div>
   </div>
 </section>
 
-<!-- BEGIN optional: YouTube video (centered column). Privacy-enhanced domain, lazy loaded, titled. -->
+<!-- BEGIN optional: YouTube video. Privacy-enhanced domain, lazy loaded, titled. -->
 <section class="section">
   <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Video</h2>
-        <div class="publication-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/[INSERT YOUTUBE VIDEO ID]?rel=0"
-                  title="[INSERT VIDEO TITLE, e.g. Project overview video]" loading="lazy"
-                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-      </div>
+    <h2 class="title is-3">Video</h2>
+    <div class="publication-video">
+      <iframe src="https://www.youtube-nocookie.com/embed/[INSERT YOUTUBE VIDEO ID]?rel=0"
+              title="[INSERT VIDEO TITLE, e.g. Project overview video]" loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
   </div>
 </section>
 <!-- END YouTube video -->
 
-<!-- BEGIN optional: method figure (full width). Shown inline, never in a disclosure; data-zoom enlarges it. -->
+<!-- BEGIN optional: method figure. Shown inline, never in a disclosure; data-zoom enlarges it. Add is-wide to a figure
+     whose panels or labels are too small in the column. -->
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Method</h2>
@@ -230,16 +236,55 @@
              data-zoom data-zoom-title="[INSERT SHORT FIGURE TITLE, e.g. Method overview]">
         <figcaption><strong>Figure 1.</strong> [INSERT METHOD FIGURE CAPTION]</figcaption>
       </figure>
-      <p class="measure">[INSERT METHOD DESCRIPTION]</p>
+      <p>[INSERT METHOD DESCRIPTION]</p>
     </div>
   </div>
 </section>
 <!-- END method figure -->
 
+<!-- BEGIN optional: results. Table caption above; the table fills the column and
+     scrolls inside a keyboard-focusable region on narrow screens. is-numeric right-aligns every column
+     after the first; mark text columns with has-text-left. -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Results</h2>
+    <div class="content">
+      <p>[INSERT RESULTS SUMMARY]</p>
+    </div>
+    <!-- BEGIN optional: bar chart, for a few values of zero or more. --max is above zero and at least the longest bar's value (100 for percentages).
+         Drop is-highlight when the finding is not about one bar. The main
+         results table stays visible below it; further tables go in
+         <details class="figure-details"><summary>[what is inside] (Table 2)</summary>...</details>. -->
+    <figure class="bar-chart" style="--max: [INSERT MAXIMUM]">
+      <figcaption><strong>[INSERT FINDING]</strong> [INSERT MEASURE, UNIT AND DIRECTION, e.g. Accuracy in %, higher is better]</figcaption>
+      <ul>
+        <li><span>[INSERT BASELINE]</span><span class="bar" style="--value: [INSERT VALUE]"></span><span>[INSERT VALUE]</span></li>
+        <li class="is-highlight"><span>[INSERT THIS WORK]</span><span class="bar" style="--value: [INSERT VALUE]"></span><span>[INSERT VALUE]</span></li>
+      </ul>
+    </figure>
+    <!-- END bar chart -->
+    <div class="table-figure">
+      <p class="table-caption" id="table-1-caption"><strong>Table 1.</strong> [INSERT TABLE CAPTION]</p>
+      <div class="table-container" role="region" aria-labelledby="table-1-caption" tabindex="0">
+        <table class="table is-narrow is-numeric">
+          <thead>
+            <tr><th scope="col">[INSERT ROW LABEL HEADING]</th><th scope="col" class="has-text-left">[INSERT TEXT COLUMN, e.g. Backbone]</th><th scope="col">[INSERT METRIC 1]</th><th scope="col">[INSERT METRIC 2]</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">[INSERT ROW 1 LABEL]</th><td class="has-text-left">[INSERT TEXT]</td><td>[INSERT VALUE]</td><td>[INSERT VALUE]</td></tr>
+            <tr><th scope="row">[INSERT ROW 2 LABEL]</th><td class="has-text-left">[INSERT TEXT]</td><td>[INSERT VALUE]</td><td>[INSERT VALUE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- END results -->
+
 <!-- BEGIN optional: image carousel. One slide at a time; off-screen slides are inert.
      Rotation is off. To rotate, add data-autoplay="6000" (ms) to the carousel: a pause button appears,
      rotation stops on hover and focus, and it never starts for reduced-motion visitors. -->
-<section class="section is-light">
+<section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3">[INSERT CAROUSEL HEADING, e.g. Qualitative Results]</h2>
     <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="[INSERT CAROUSEL NAME, e.g. Qualitative results]">
@@ -305,35 +350,8 @@
 </section>
 <!-- END video carousel -->
 
-<!-- BEGIN optional: results (full width). Table caption above; the table keeps its natural width and
-     scrolls inside a keyboard-focusable region on narrow screens. is-numeric right-aligns every column
-     after the first; mark text columns with has-text-left. -->
+<!-- BEGIN optional: PDF poster. Embedded on wider screens; phones get the link only. -->
 <section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">Results</h2>
-    <div class="content">
-      <p class="measure">[INSERT RESULTS SUMMARY]</p>
-    </div>
-    <div class="table-figure">
-      <p class="table-caption" id="table-1-caption"><strong>Table 1.</strong> [INSERT TABLE CAPTION]</p>
-      <div class="table-container" role="region" aria-labelledby="table-1-caption" tabindex="0">
-        <table class="table is-narrow is-numeric">
-          <thead>
-            <tr><th scope="col">[INSERT ROW LABEL HEADING]</th><th scope="col" class="has-text-left">[INSERT TEXT COLUMN, e.g. Backbone]</th><th scope="col">[INSERT METRIC 1]</th><th scope="col">[INSERT METRIC 2]</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">[INSERT ROW 1 LABEL]</th><td class="has-text-left">[INSERT TEXT]</td><td>[INSERT VALUE]</td><td>[INSERT VALUE]</td></tr>
-            <tr><th scope="row">[INSERT ROW 2 LABEL]</th><td class="has-text-left">[INSERT TEXT]</td><td>[INSERT VALUE]</td><td>[INSERT VALUE]</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- END results -->
-
-<!-- BEGIN optional: PDF poster (full width). Embedded on wider screens; phones get the link only. -->
-<section class="section is-light">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Poster</h2>
     <object class="poster-embed" data="[INSERT POSTER PDF PATH, e.g. ./static/pdfs/poster.pdf]" type="application/pdf"
@@ -351,11 +369,11 @@
 <!-- END PDF poster -->
 
 <!-- BEGIN optional: acknowledgments (advisors who are not authors, funding, data or compute providers),
-     in the user's wording. Keep the plain and tinted bands alternating with the sections around it. -->
+     in the user's wording. -->
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Acknowledgments</h2>
-    <div class="content has-text-justified">
+    <div class="content">
       <p>[INSERT ACKNOWLEDGMENTS, e.g. We thank our supervisor, Dr. Name, for guidance throughout the project.]</p>
     </div>
   </div>

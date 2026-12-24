@@ -2,6 +2,36 @@
 
 Versions match `metadata.version` in `skills/academic-project-page/SKILL.md`. Development history before the first release is not included.
 
+## 1.6.0
+
+Informed by a study of 50+ project pages from award-winning, oral and widely cited papers.
+
+**New**
+
+- **Pages written for a newcomer.** The page tells the work to someone who has not read the paper instead of shortening the paper. A one- or two-sentence takeaway above the teaser says why the work matters and what it found, proved, built or collected; an unfinished project gives its aim and status. Wording comes from the plainest source, facts from the final one, and the abstract stays as written.
+- **A refreshed look.** One reading column, quiet left-aligned headings, and soft section bands that alternate by themselves, without edge lines. The first button is solid and the rest are outlined, long BibTeX lines wrap, and `is-wide` lets a dense figure pass the column. The font, palette and section order are unchanged.
+- **Example block.** When the materials hold a real case that helps a newcomer, the page shows it early, with its source and how typical it is. Examples are never invented.
+- **Bar chart** in HTML and CSS, for a finding that compares a few values. The project's own plot stays when it shows more, such as single observations or intervals.
+
+**Behaviour**
+
+- **Results in view.** The main results table, the uncertainty behind the headline result, the limitations, and the cases where the work loses or finds nothing stay visible. Protocol, settings and supporting tables go in disclosures.
+- **Existing pages keep their own look.** Polish and Audit judge a page by its own design. A page built with an earlier version is not restyled; its style differences take one line in the report.
+- **"Hard to follow"** is a new P2 finding for a page that leaves its result or key terms unexplained. Polish suggests changes and rewrites only when asked.
+
+**Fixes**
+
+- The audit no longer reports a results plot inside a disclosure as a hidden method figure (`method-hidden`), and it accepts figures that pass the column on both sides.
+- A manuscript without a publication date gets no made-up date in its metadata.
+- The audit waits for the layout to settle after each change of width, so a page that needs a moment to adjust is no longer reported as overflowing.
+- An extra or missing closing tag, such as a stray `</div>` that pushes the BibTeX box out of the page column, is now reported (`malformed-source`), with its line.
+
+**Tested**
+
+- Sixteen build, polish, audit and update runs with fresh agents, plus two repeat polish runs after a fix. The audit found every planted defect, and polish fixed each one or raised it as a question. Results are in [`eval-kit/README.md`](./eval-kit/README.md).
+- New evals: a study whose results are tables (19), a published field study outside computing (20) and a device built by students (21).
+- The examples now show four different projects: a methods paper, a labelling study, a device built for a final year project and a field study.
+
 ## 1.5.1
 
 **Fixes**

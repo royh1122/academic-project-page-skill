@@ -156,12 +156,34 @@ function createPage(send, once) {
     return result.value;
   };
 
+  // Right after a resize Chrome can still lay out with the old vw, and CSS transitions are still running. Wait (2 s at
+  // most) until the layout holds still. Overflow gets the whole wait, once per width: a real one is still there at the end.
+  const overflowing = new Set();
+  const settle = async width => {
+    const stuck = await evaluateExpression(`(async (width, patient) => {
+      const root = document.documentElement;
+      const overflows = () => root.scrollWidth > root.clientWidth;
+      let last = '', same = 0;
+      for (const end = performance.now() + 2000; performance.now() < end;) {
+        const now = [innerWidth, root.scrollWidth, root.scrollHeight].join();
+        const moving = document.getAnimations().some(a => a instanceof CSSTransition && a.playState === 'running');
+        same = now === last && !moving && innerWidth === width ? same + 1 : 0;
+        last = now;
+        if (same >= 2 && !(patient && overflows())) break;
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      return overflows();
+    })(${width}, ${!overflowing.has(width)})`);
+    if (stuck) overflowing.add(width);
+  };
+
   const page = {
     url: () => currentUrl,
     viewportSize: () => ({ ...viewport }),
     async setViewportSize(size) {
       viewport = { ...size };
       await send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: false });
+      await settle(size.width);
     },
     async goto(url) {
       await page.setViewportSize(viewport);
@@ -169,6 +191,7 @@ function createPage(send, once) {
       const { errorText } = await send('Page.navigate', { url });
       if (errorText) throw new Error(`Could not open ${url}: ${errorText}`);
       await loaded;
+      overflowing.clear();
       currentUrl = await evaluateExpression('location.href');
       await evaluateExpression('document.fonts.ready.then(() => true)');
       await sleep(500);

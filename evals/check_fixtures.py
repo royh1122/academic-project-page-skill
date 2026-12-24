@@ -34,7 +34,6 @@ UNTESTED = {
     'iframe-title': 'predates the fixtures; no fixture embeds an iframe',
     'nav-dangling': 'predates the fixtures; plain DOM check',
     'citation-hidden': 'predates the fixtures',
-    'method-hidden': 'predates the fixtures',
     'icon-font': 'tested by hand in v1.3.0 (a page with Font Awesome markup and no script)',
     'title-break': 'predates the fixtures; every kit build hits it once and fixes it',
     'teaser-heights': 'predates the fixtures',
@@ -60,10 +59,16 @@ UNTESTED = {
 # Fixtures made at test time from the clean page in update-v1/docs, never committed (large files, or a single
 # changed reference). (name, what is planted, audit_id expected, pending: True while the check is not in the
 # audit yet; a pending fixture is reported but does not fail the run. Clear the flag when the check lands.)
+# An id that starts with "!" must NOT be reported: the page is fine, and an earlier audit got it wrong.
 GENERATED = [
     ('size-60mb', 'a 60 MB video file (GitHub warns over 50 MB)', 'file-large', False),
     ('size-101mb', 'a 101 MB video file (GitHub rejects files over 100 MB)', 'file-too-large', False),
     ('srcset-only', 'an image whose only reference is a srcset candidate, and the file is missing', 'resource-missing', False),
+    ('method-in-details', 'a method diagram inside a disclosure', 'method-hidden', False),
+    ('flowchart-in-details', 'a method flow chart inside a disclosure', 'method-hidden', False),
+    ('stray-div', 'an extra </div> before the BibTeX box', 'malformed-source', False),
+    ('unclosed-div', 'a <div> that is never closed', 'malformed-source', False),
+    ('late-layout', 'a block that takes 700 ms to follow a new width', '!overflow', False),
 ]
 GENERATED_BASE = FIXTURES / 'update-v1' / 'docs'
 
@@ -81,6 +86,21 @@ def make_generated(name, docs):
             f.write(b'\0')
         planted = ('<p><video controls preload="none" width="1280" height="720" '
                    'src="./static/videos/talk.mp4"></video></p>')
+    elif name in ('method-in-details', 'flowchart-in-details'):
+        alt = 'Overview of the pipeline' if name == 'method-in-details' else 'Flow chart of the inference pipeline'
+        image = next((docs / 'static' / 'images').glob('*.png')).name
+        planted = (f'<details><summary>More</summary><img alt="{alt}" width="640" height="240" '
+                   f'src="./static/images/{image}"></details>')
+    elif name == 'stray-div':
+        assert '<pre' in text
+        text = text.replace('<pre', '</div><pre', 1)
+        planted = ''
+    elif name == 'unclosed-div':
+        planted = '<div>'
+    elif name == 'late-layout':
+        planted = ('<div id="late" style="height: 20px"></div><script>const late = document.getElementById("late");'
+                   'const fit = () => { late.style.width = `${innerWidth > 1100 ? 960 : innerWidth - 64}px`; };'
+                   'fit(); addEventListener("resize", () => setTimeout(fit, 700));</script>')
     else:
         planted = ('<p><img alt="Field at 64 sensors" width="640" height="240" '
                    'srcset="./static/images/field-640.png 640w, ./static/images/field-1280.png 1280w"></p>')
@@ -106,7 +126,7 @@ def audit(name, base, root=None):
                 break
             except OSError:
                 time.sleep(0.25)
-        with tempfile.TemporaryDirectory() as out:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as out:  # Windows: Chrome may still hold a file
             result = subprocess.run(['node', str(SCRIPTS / 'audit.mjs'), url, '--no-screenshots', '--out', out],
                                     capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
         return result.stdout + result.stderr
@@ -144,13 +164,15 @@ def main():
     for name in names:
         if name in generated:
             _, what, audit_id, pending = generated[name]
-            with tempfile.TemporaryDirectory() as tmp:
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
                 docs = Path(tmp) / 'docs'
                 make_generated(name, docs)
                 output = audit(name, 'quillwave', root=docs)
-            hit = f'[{audit_id}]' in output
-            state = 'reported' if hit else ('PENDING (check not built yet)' if pending else 'MISSING')
-            print(f'{name}: {what}: expected [{audit_id}], {state}')
+            absent = audit_id.startswith('!')
+            hit = (f'[{audit_id.lstrip("!")}]' in output) != absent
+            state = (('not reported, as it should be' if hit else 'WRONGLY REPORTED') if absent else
+                     'reported' if hit else ('PENDING (check not built yet)' if pending else 'MISSING'))
+            print(f'{name}: {what}: {"not expected" if absent else "expected"} [{audit_id.lstrip("!")}], {state}')
             if hit and pending:
                 print(f'  {name} now passes: clear its pending flag in GENERATED')
             if not hit and not pending:

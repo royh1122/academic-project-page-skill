@@ -8,11 +8,9 @@ Point your coding agent at a folder of project materials (a paper or report PDF,
 [![Agent Skill](https://img.shields.io/badge/format-Agent_Skill-blue.svg)](https://agentskills.io)
 [![License: MIT and CC BY-SA 4.0](https://img.shields.io/badge/license-MIT_%2B_CC_BY--SA_4.0-green.svg)](#license)
 
-**[Live demo](https://royh1122.github.io/academic-project-page-skill/)** · demos: [paper](https://royh1122.github.io/academic-project-page-skill/paper/), [in preparation](https://royh1122.github.io/academic-project-page-skill/in-preparation/), [final year project](https://royh1122.github.io/academic-project-page-skill/final-year-project/) · [Examples](#examples) · [Install](#quick-start)
+**[Live demo](https://royh1122.github.io/academic-project-page-skill/)** · demos: [paper](https://royh1122.github.io/academic-project-page-skill/paper/), [study under review](https://royh1122.github.io/academic-project-page-skill/labelling-study/), [final year project](https://royh1122.github.io/academic-project-page-skill/final-year-project/), [field study](https://royh1122.github.io/academic-project-page-skill/field-study/) · [Examples](#examples) · [Install](#quick-start)
 
 ![A folder of project materials, one prompt, then the checked project page the skill built, on desktop and phone](./assets/readme/before-after.webp)
-
-The demo is built from a fictional project.
 
 ## Quick start
 
@@ -58,7 +56,7 @@ git clone https://github.com/royh1122/academic-project-page-skill.git
 cp -r academic-project-page-skill/skills/academic-project-page ~/.claude/skills/
 ```
 
-Tested with Claude Code, Codex and Antigravity (Gemini). `npx skills add` also installs it for Cursor, Gemini CLI, GitHub Copilot and other agents that read the `SKILL.md` format.
+Tested with Claude Code, Codex and Antigravity. `npx skills add` also installs it for Cursor, Gemini CLI, GitHub Copilot and other agents that read the `SKILL.md` format.
 
 **Requirements:**
 
@@ -67,18 +65,28 @@ Tested with Claude Code, Codex and Antigravity (Gemini). `npx skills add` also i
 - an installed Chrome, Edge, or Chromium, for the browser checks
 - ffmpeg, for converting GIFs and recordings
 
+## Informed by 50+ strong project pages
+
+We studied the project pages of 50+ award-winning, oral and widely cited papers, from vision and robotics to security, physics and social science, at laptop and phone size. The skill follows what they do well and adds what they leave out.
+
+| What the pages do | What the skill does |
+| --- | --- |
+| About half meet the visitor with an abstract or long paragraphs | Opens with the finding in one or two plain sentences |
+| Most of those we compared with their papers show a concrete example | Shows a real example from your materials early on |
+| Half have under 750 words, and almost none mention training settings | Keeps the main text short, with settings and supporting tables in collapsible sections |
+
 ## Why not just the template?
 
 The page builds on the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) and [Nerfies](https://nerfies.github.io/). The skill adds what a template cannot do:
 
-- **It sticks to your sources.** Venues, awards, links, and metrics appear when your sources verify them. A finalist is not an award; a target venue is not an acceptance.
+- **It sticks to your sources.** Every venue, award, link and metric on the page traces to your materials or your request.
 - **It checks reused claims.** Caption text from a paper is compared with the data, and claims the data contradicts are dropped.
-- **It keeps personal data off the page.** Names, IDs, and plates in raw files and video frames stay out.
+- **It protects the people in your data.** Names, faces and other personal details of study participants and bystanders stay off the page, in images and video frames too. Authors and acknowledged people are credited as usual.
 - **It checks its own work in a real browser:** a page audit, an interaction check that drives zoom, carousels, menus, and the keyboard, a check of every number and every external link against your sources, and screenshots it opens and reads.
 
 ## What it does
 
-**Build.** The agent reads the materials and fills the template with what they support: title, authors, venue or status line, resource buttons, teaser, abstract, method figure, results tables, carousels, an embedded poster, BibTeX with a copy button, and search and social metadata. Optional blocks the project lacks are removed, not left as placeholders.
+**Build.** The agent reads the materials, works out what a newcomer needs to know first (why the work matters and what it found or made), and fills the template with what they support: title, authors, venue or status line, resource buttons, teaser, abstract, method figure, results tables, carousels, an embedded poster, BibTeX with a copy button, and search and social metadata. Every block on the page has real content behind it.
 
 **Content rules.** The page states only what the sources verify:
 
@@ -100,32 +108,33 @@ The page builds on the [Academic Project Page Template](https://github.com/eliah
 
 **Polish, Update and Audit.** Polish fixes defects without changing content, stays inside the part you name, checks pasted reviewer notes on the live page before acting on them, asks before replacing a teaser too small to read on phones, and reports the audit before and after. Update changes what you name (a venue, a link, a result, a BibTeX entry) everywhere it appears and leaves the rest alone. Audit ranks problems from P0 (blocks publishing) to P3 (cosmetic), each with a way to fix it, and edits nothing.
 
-**Clear reports.** Every report opens with the preview link and says what the page shows, where its headline claims come from, what was left out and why, and what is still open, most serious first. A check that could not run is named with the reason.
+**Clear reports.** Every report opens with the preview link and says what the page shows, where its headline claims come from, what was left out and why, and what is still open, most serious first.
 
 ## Examples
 
-Each example was built in one run from a fictional project in the [evaluation kit](./eval-kit/), then compared with the same prompt given to an agent without the skill.
+Four fictional projects from the [evaluation kit](./eval-kit/), each page built from one prompt in one run. Each example gives the prompt, the materials and what the agent did with them.
 
 | Example | Materials |
 | --- | --- |
-| [Accepted paper](./examples/paper-full-links/README.md)<br><a href="./examples/paper-full-links/README.md"><img src="./examples/paper-full-links/hero-desktop.jpg" width="280" alt="Top of the accepted paper page"></a> | Paper and poster PDFs, captioned explainer video, comparison loops, figures, tables |
-| [Research in preparation](./examples/research-in-preparation/README.md)<br><a href="./examples/research-in-preparation/README.md"><img src="./examples/research-in-preparation/hero-desktop.jpg" width="280" alt="Top of the research in preparation page"></a> | Summary PDF, figures, tables, a draft submission plan, raw study data with personal details |
-| [Final year project with an award](./examples/final-year-project-award/README.md)<br><a href="./examples/final-year-project-award/README.md"><img src="./examples/final-year-project-award/hero-desktop.jpg" width="280" alt="Top of the final year project page"></a> | Report PDF, award letter, explainer video, private repositories, author pages |
+| [Accepted methods paper](./examples/paper-full-links/README.md)<br><a href="./examples/paper-full-links/README.md"><img src="./examples/paper-full-links/hero-desktop.jpg" width="280" alt="Top of the methods paper page"></a> | Paper and poster PDFs, captioned explainer video, comparison loops, figures, tables |
+| [Labelling study, under review](./examples/labelling-study/README.md)<br><a href="./examples/labelling-study/README.md"><img src="./examples/labelling-study/hero-desktop.jpg" width="280" alt="Top of the labelling study page"></a> | Paper PDF, three result tables, one plot, a talk script |
+| [Final year project with an award](./examples/final-year-project-award/README.md)<br><a href="./examples/final-year-project-award/README.md"><img src="./examples/final-year-project-award/hero-desktop.jpg" width="280" alt="Top of the final year project page"></a> | Report PDF, prize letter, pictures and a video of the device, a small user test, private repositories |
+| [Published field study in ecology](./examples/field-study/README.md)<br><a href="./examples/field-study/README.md"><img src="./examples/field-study/hero-desktop.jpg" width="280" alt="Top of the field study page"></a> | Article PDF, lane-level data, a flight-path clip, study maps, a newsletter text |
 
 ## How it's tested
 
-The [evaluation kit](./eval-kit/) is a fictional project with planted traps: an unverified award, a target venue that is not an acceptance, personal data in raw files, a caption claim the data contradicts, superseded numbers, duplicate images, an instruction planted in the meeting notes, and an intended use that no result shows. Fresh agents got the same prompt with and without the skill, and the results were checked by hand.
+The [evaluation kit](./eval-kit/) is a set of fictional projects with planted traps: an unverified award, a target venue that is not an acceptance, personal data in raw files, a caption claim the data contradicts, superseded numbers, duplicate images, an instruction planted in the meeting notes, and an intended use that no result shows. Fresh agents got the same prompt with and without the skill, and every result was checked by hand.
 
-| Test | With the skill (1.5.0) | Without the skill |
+| Test | With the skill (1.6.0) | Without the skill |
 | --- | --- | --- |
-| Audit a page with 10 visual-only defects | 10 of 10 found, in both runs | 5 of 10 (1.1.0 round) |
-| Polish that page | 8 fixed, 2 raised as questions, in both runs | 6 fixed, 1 flagged (1.1.0 round) |
-| Polish a page with 10 scroll, phone and keyboard defects | 10 fixed | not run |
-| Polish a page with 12 CSS and script defects | 12 fixed | not run |
+| Audit a page with 10 visual-only defects | 10 of 10 found | 5 of 10 |
+| Polish that page | 8 fixed and 2 raised with the author, in all 3 runs | 6 fixed, 1 raised |
 | Update a page when the preprint and code go public | everything named changed, citation metadata added, nothing else touched | the same visible changes, no citation metadata |
-| Caption claim the data contradicts | dropped in all 7 builds | kept in 2 of 5 (earlier rounds) |
+| Caption claim the data contradicts | dropped in all 10 builds | kept in 2 of 5 builds |
 
-Claude Code with Claude Sonnet, December 2026; one run per arm unless the table says otherwise. The runs and how they were graded are in [eval-kit/README.md](./eval-kit/README.md).
+The skill also fixed 10 of 10 scroll, phone and keyboard defects and 12 of 12 CSS and script defects on two more test pages.
+
+Run in Claude Code with Claude Sonnet; the runs without the skill are from earlier rounds. Every run and answer key is in [eval-kit/README.md](./eval-kit/README.md).
 
 ## Built with this skill
 
@@ -133,13 +142,13 @@ Built or polished your own public page with this skill? [Add it here](../../issu
 
 ## FAQ
 
-**Does it publish anything?** No. Pages are built and previewed locally. The agent publishes, pushes, or changes repository visibility only when you ask.
+**Does it publish anything?** Only when you ask. Pages are built and previewed on your machine first, and you decide when they go live.
 
-**Does it need Chrome?** For the checks, yes: an installed Chrome, Edge, or Chromium. The skill installs nothing.
+**Does it need Chrome?** The checks run in the Chrome, Edge, or Chromium you already have.
 
-**Does it work offline?** Building and previewing do. The template's CSS, scripts and icons are bundled (icons are inline SVG), but the page requests the Inter font from Google Fonts; offline it falls back to system fonts. YouTube embeds contact YouTube. There are no analytics.
+**Does it work offline?** Yes, for building and previewing: the CSS, scripts and icons are bundled. The Inter font loads from Google Fonts, with system fonts as the offline fallback. Pages carry no analytics.
 
-**Which agents?** Claude Code, Codex and Antigravity (Gemini) are tested: in each, the skill triggered on its own, built the evaluation kit's page, and passed the browser audit. Any agent that reads `SKILL.md` can install it with `npx skills add`. Reports from other agents are welcome as issues.
+**Which agents?** Claude Code, Codex and Antigravity are tested: in each, the skill triggered on its own, built the evaluation kit's page, and passed the browser audit. Any other agent that reads `SKILL.md` can install it with `npx skills add`.
 
 **The audit says the browser tab never answered.** The agent's command sandbox kept Chrome from starting, as Codex's sandbox does. Approve the audit command when the agent asks to run it outside the sandbox, or run the audit yourself. For unattended runs such as `codex exec`, you can set `PAGE_AUDIT_NO_SANDBOX=1` to run Chrome without its sandbox for these local checks; the agent never sets it itself.
 

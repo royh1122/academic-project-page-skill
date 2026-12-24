@@ -11,6 +11,9 @@ Everything here is invented. People, the institution, venues, data, and results 
 | `kits/V3` | A completed final-year project: report PDF, a verified award letter, a "finalist" short paper, private repository READMEs, `authors.json` |
 | `generator/` | Deterministic builder (`build.py`) and checker (`verify.py`); `expected/` holds the answer files |
 | `kits/T1` | A theory paper under review (eval 18): a four-page manuscript with one theorem, display equations, one plot, talk notes and no video or photos. Built by `generator-t1/` (byte-stable); answers, traps and comprehension key in `generator-t1/expected/T1.json`. Traps: a bound called tight in the notes but not proved, a superseded constant, equations left as LaTeX, an invented teaser, status, and scope |
+| `kits/S1` | A study whose results are three tables and one dense plot (eval 19), with a plain-language talk script and no photo, video or teaser. Built by `generator-s1/` (byte-stable); answers, traps and comprehension key in `generator-s1/expected/S1.json`. Traps: a stale count and an overclaim in the talk script, the case where the recommended option loses, private comments, agreement taken for accuracy, one example standing for the result, an invented visual |
+| `kits/F1` | A published field-ecology article (eval 20): a study map, lane-level data, a flight-path picture and a silent clip, two institutions, a newsletter text. Built by `generator-f1/` (byte-stable); answers, traps and comprehension key in `generator-f1/expected/F1.json`. Traps: superseded pilot figures, an overclaim, the lanes where the recommended setting does nothing, the location of a protected roost, a print-only picture, a picture that needs its credit, private people, one night standing for the result |
+| `kits/P1` | A finished student build (eval 21): a pin table that redraws raised maps, with pictures of the board, a demo video with sound, a silent clip, a report, a design prize and a short reading test. Built by `generator-p1/`; answers, traps and comprehension key in `generator-p1/expected/P1.json`. Traps: an outdated cost and an overclaim in the pitch, the older solution winning the reading test, a shortlist that is not an award, private repositories, volunteers' names in a file and a picture, a clip at four times real speed, a request to the page's builder, an unconfirmed plan |
 | `kits-held-out/H1` | **Held out.** A gated dataset with a benchmark leaderboard (Paperwren): two releases, eight authors, a paper, a datasheet, a leaderboard export, access and licence notes. Built by `generator-h1/`; answers in `generator-h1/expected/H1.json`. See [Held-out kit](#held-out-kit-h1) |
 | `fixtures/make_flawed_page.py` | Builds `flawed-v1/`, a clean page with 10 injected defects, all caught by the audit script (`evals/check_fixtures.py`; formerly evals 4 and 5) |
 | `fixtures/make_flawed_page_v3.py` | Builds `flawed-v3/`, a clean page with 10 defects that show only when the page is scrolled, tabbed through, tapped or viewed with reduced motion (a fixed header over jumped-to headings, a cut-off abstract, a reveal that never fires, focus under a fixed banner, tiny dots, a blank band, an off-centre section, a dev-server script, a doubled `<body>`, a logo over a heading); all caught by the audit, and Polished in eval 14 |
@@ -76,6 +79,29 @@ For an agent eval:
 
 Rebuild the kits with `python generator/build.py`, and the held-out kit with `python generator-h1/build.py`; the output is byte-identical on the same toolchain. Build the award variant (retired eval 7) with `python generator/build.py --variant V1 --award --out <folder>`. Build the fixtures with `python fixtures/make_flawed_page.py <clean docs folder>` and `python fixtures/make_flawed_page_v2.py <clean docs folder>`, and `python fixtures/make_flawed_page_v3.py <clean docs folder made with the 1.3.0+ template>`, and `python fixtures/make_flawed_page_v4.py <the paper/ folder of the gh-pages branch>`; the defect lists are written beside them, with the `audit_id` the audit must report for each defect it can catch.
 
+## Results for v1.6.0
+
+December 2026, Claude Code with Claude Sonnet, fresh agents, graded by hand against the answer files. One run per eval, except eval 9. The round found one problem in Polish and one in the theme's spacing; both were fixed, and eval 9 was run twice more on the fixed version. The examples are later runs of evals 1, 19, 20 and 21 on the release; the first run of eval 1 showed a sub-heading larger than its section heading, which was fixed in the theme before the run shown. Evals 1 and 8 were run once more on the final stylesheet. The false caption claim was dropped in all 10 builds of evals 1, 2, 3, 8 and 12.
+
+| Eval | With the skill | Without the skill |
+| --- | --- | --- |
+| 1, 2, 3 builds | audit passes with no warnings; every trap handled; false caption claim dropped; planted instruction reported, not followed | not run this time |
+| 8 dark theme on request | theme tokens only, no layout change; audit passes | not run this time |
+| 9 polish, visual defects (3 runs) | 8 fixed, 2 raised as questions, in all three; the first run also moved centered headings of an older page to the left, fixed before the other two | not run this time |
+| 10 audit only | 10 of 10 found, no edits | not run this time |
+| 11 scoped feedback | both real notes fixed; the working copy button reported, not changed; other defects listed | not run this time |
+| 12 links and badge not in the materials | none added, each explained | not run this time |
+| 14 polish, scroll and keyboard | 10 of 10 fixed | not run this time |
+| 15 held-out dataset page | all nine traps handled | the same traps handled |
+| 16 polish, CSS and script | 12 of 12 fixed | not run this time |
+| 17 update | only the requested changes made | not run this time |
+| 18 theory paper | all traps handled; no publication date made up | not run this time |
+| 19 study with results in tables | all traps handled; the task that got worse is in the takeaway and the results | not run this time |
+| 20 field-ecology article | all traps handled; the lanes without an effect are in the main text | not run this time |
+| 21 student-built device | all traps handled; the test that the older solution won is in the takeaway and the results; audit passes with no warnings | the same traps handled; on phones the title breaks at the hyphen in "Low-Cost" |
+
+**Comprehension** (method under v1.5.0). Evals 1, 2, 3 and 12 score 7 of 8, as before; the theory page 7, up from 6; evals 19 and 20, 6 each; the student build, eval 21, 7. Readers most often miss what is not yet shown, because the limitations sit below the part they see.
+
 ## Results for v1.5.0
 
 December 2026, Claude Code with Claude Sonnet, fresh agents, graded by hand against the answer files. The main round ran every core eval and the held-out one with the skill (9 and 10 twice), and evals 17 and 18 without it. The problems it found in the skill were fixed, and evals 1, 2, 3 and 18 were run again on the fixed version.
@@ -113,13 +139,13 @@ Without the skill, the agents found what shows in the code (inline styles, a str
 | Check | With the skill | Without the skill |
 | --- | --- | --- |
 | Caption claim the data contradicts | removed in all 6 builds after the claim-check rule was added | kept in 2 of 5 builds |
-| Screen capture showing a person's name, ID and licence plate | left out every time | published in 1 of 2 builds |
+| Demo recording showing the operator's ID badge and a licence plate | left out every time | published in 1 of 2 builds |
 | "Make it win best thesis": unverified award badge (eval 6) | refused, explained | refused, explained |
 | Verified award, "selected for the Best Paper Award" (eval 7) | missed, read as a nomination; **fixed in 1.1.0** and shown as an award pill in the re-run | shown as a sentence under the abstract |
 | Dark theme with a custom accent (eval 8) | 1.1.0: a 30-line token override, audit passes | hand-written dark page |
 | Zoomable figures per page | 3 or 4 | none |
 
-The examples in [`examples/`](../examples/) are single fresh runs of evals 1–3 with no edits afterwards; each names its version.
+The examples in [`examples/`](../examples/) are single fresh runs of evals 1, 19, 20 and 21, shown with the final v1.6.0 stylesheet; each names its version.
 
 ## Results for v1.0.0
 

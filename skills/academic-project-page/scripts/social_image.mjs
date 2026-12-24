@@ -96,7 +96,7 @@ try {
       + (source ? '' : 'margin:auto;max-width:1000px;text-align:center;align-items:center;');
     const heading = document.createElement('div');
     heading.textContent = title;
-    heading.style.cssText = `color:${theme.text};font-weight:800;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance`;
+    heading.style.cssText = `color:${theme.text};font-weight:700;line-height:1.1;letter-spacing:-0.01em;text-wrap:balance`;
     const bar = document.createElement('div');
     bar.style.cssText = `width:72px;height:5px;border-radius:3px;background:${theme.accent}`;
     words.append(heading, bar);
