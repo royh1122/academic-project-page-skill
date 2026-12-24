@@ -25,7 +25,7 @@ Read this before arranging media. Part 1 applies to any academic project page, w
   @media (max-width: 600px) { .teaser-grid { grid-template-columns: 1fr; } }
   ```
 
-- The takeaway goes above the teaser as `<p class="takeaway">`, inside the first 1440 x 900 slice: it is the page's headline, so it never looks like a caption. The caption says what the medium shows, with a key for its colours or symbols. It may give the key number, but only for the comparison the medium shows.
+- The takeaway goes above the teaser as `<p class="takeaway">`, its main sentence in `<strong>` and the rest plain, inside the first 1440 x 900 slice: it is the page's headline, so it never looks like a caption. The caption says what the medium shows, with a key for its colours or symbols. It may give the key number, but only for the comparison the medium shows.
 - Never a fixed `height` with `object-fit: contain` on teaser media: it letterboxes. One caption per medium or one for the group, not both, and never by position ("left", "right"): media stack on phones.
 
 ### Figures
@@ -44,7 +44,7 @@ Read this before arranging media. Part 1 applies to any academic project page, w
 - **The project's own plot** stays when it shows what bars would lose: single observations, intervals, trends, negative values. Crop or re-export it to the panels the finding needs, and give its main values in the sentence or table beside it.
 - **Uncertainty:** the interval, spread or test behind a headline result stands beside it in the main flow, in a few words ("3.1 points higher, 95% interval 1.8 to 4.4"); the rest goes in the disclosure.
 - **Supporting visuals** (a study map, a setup photo, a portrait of the subject) come after the main result or beside the text, not at full width ahead of it. A demo or diagram of the system is not supporting when the system is the contribution.
-- **Disclosures** (`<details class="figure-details">`): supporting tables, protocol, settings, extra plots. The summary names what is inside ("PSNR at each sensor count, Table 2"). The main results table stays visible, also under a chart that shows part of it; when it is long, show the rows and columns the finding needs and put the full one in the disclosure.
+- **Disclosures** (`<details class="figure-details">`): supporting tables, protocol, settings, extra plots. The summary names what is inside ("PSNR at each sensor count, Table 2"). Show the main results once in the main flow, in the form that reads best; a second form that repeats them goes in the disclosure. When a table is long, show the rows and columns the finding needs and put the full one in the disclosure.
 
 ### Video
 
@@ -105,9 +105,9 @@ Class names and values are in [style-fidelity.md](style-fidelity.md). The templa
 
 ### Header
 
-- Venue or status: `.publication-venue` (plain text). Award: the commented `.publication-awards` line, only for a verified award of any kind; a quiet warm pill with an optional trophy, award, or medal icon. Keep its text to one line at 360 px and put the details in the abstract or a sentence below.
+- Venue or status: `.publication-venue`, a grey pill. Award: the commented `.publication-awards` line, only for a verified award of any kind; a quiet warm pill with an optional trophy, award, or medal icon. Keep its text to one line at 360 px and put the details in the abstract or a sentence below.
 - Equal contribution: `*` marks after the names and the `.eql-cntrb` note; delete both together.
-- Order the buttons by importance: the first is solid, the rest outlined.
+- Order the buttons by importance; they all look alike.
 - Button icons are inline SVG from [icons.md](icons.md); a deleted button takes its icon with it.
 - Other projects by the same group, only when the user gives them: a plain section before the footer, not a menu.
 

@@ -81,7 +81,7 @@ Rebuild the kits with `python generator/build.py`, and the held-out kit with `py
 
 ## Results for v1.6.0
 
-December 2026, Claude Code with Claude Sonnet, fresh agents, graded by hand against the answer files. One run per eval, except eval 9. The round found one problem in Polish and one in the theme's spacing; both were fixed, and eval 9 was run twice more on the fixed version. The examples are later runs of evals 1, 19, 20 and 21 on the release; the first run of eval 1 showed a sub-heading larger than its section heading, which was fixed in the theme before the run shown. Evals 1 and 8 were run once more on the final stylesheet. The false caption claim was dropped in all 10 builds of evals 1, 2, 3, 8 and 12.
+December 2026, Claude Code with Claude Sonnet, fresh agents, graded by hand against the answer files. One run per eval, except eval 9. The round found one problem in Polish and one in the theme's spacing; both were fixed, and eval 9 was run twice more on the fixed version. Evals 1, 19, 20 and 21 were run again on the release; the first of these runs of eval 1 showed a sub-heading larger than its section heading, which was fixed in the theme before the run shown. Evals 1 and 8 were run once more on the final stylesheet. The false caption claim was dropped in all 10 builds of evals 1, 2, 3, 8 and 12.
 
 | Eval | With the skill | Without the skill |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ Without the skill, the agents found what shows in the code (inline styles, a str
 | Dark theme with a custom accent (eval 8) | 1.1.0: a 30-line token override, audit passes | hand-written dark page |
 | Zoomable figures per page | 3 or 4 | none |
 
-The examples in [`examples/`](../examples/) are single fresh runs of evals 1, 19, 20 and 21, shown with the final v1.6.0 stylesheet; each names its version.
+The examples in [`examples/`](../examples/) are single fresh runs of evals 1, 19, 20 and 21 on v1.6.1, graded the same way; each names its version.
 
 ## Results for v1.0.0
 

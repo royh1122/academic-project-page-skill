@@ -14,13 +14,13 @@ One family, Inter, requested from Google Fonts css2 at the weights the CSS uses:
 | Author links | as authors | 600 | `#2563eb` (5.2:1), gradient underline on hover/focus |
 | Affiliations `.publication-affiliations` | 17 / 27.2 px | 400 | `#475569` |
 | Equal-contribution note `.eql-cntrb` | 14 px, italic; its `sup` stays ≥12 px | 400 | `#5b6576` |
-| Venue / status `.publication-venue` | 16 px | 500 | `#475569`, plain text |
+| Venue / status `.publication-venue` | 16 px | 600 | `#475569` on `#f1f5f9`, 12 px radius |
 | Award `.publication-awards` | 16 px | 600 | `#7c4a03` on `#fef3c7`, 1 px `#f3d98b` border, 12 px radius; optional trophy or award SVG icon (icons.md) in the text colour |
-| Resource buttons `.publication-links .button` | 16 px; 14 px at ≤480 px | 600 | first: white on `#1e293b`; the rest: `#1e293b` on white with a `#e2e8f0` border; hover white on `#2563eb`; 12 px radius |
+| Resource buttons `.publication-links .button` | 16 px; 14 px at ≤480 px | 600 | white on `#1e293b`, all alike; hover white on `#2563eb`; 12 px radius |
 | Section heading `h2.title.is-3` | 24 / 30 px | 700 | `#1e293b` |
 | Sub-heading `h3.title.is-4` | 19 px | 600 | `#1e293b` |
 | Section text `.section .content` | 17 / 27.2 px, left-aligned | 400 | `#1e293b` |
-| Takeaway `.takeaway` | 24 / 32.4 px, left-aligned, scaling down to 20 px on phones | 600 | `#1e293b` |
+| Takeaway `.takeaway` | 19.2 / 29.8 px, left-aligned | 400; main sentence in `<strong>` | `#1e293b` |
 | Teaser, figure and table captions | 15 px, upright, left-aligned (carousel captions centered) | 400 | `#475569`; label in `<strong>` |
 | BibTeX `pre` | 14.4 px, long lines wrap, `SF Mono, Monaco, Cascadia Code, Consolas, Roboto Mono, monospace` | 400 | `#1e293b` on `#f1f5f9` |
 | Footer | 14 px / 1.7 | 400 | `#475569`; links `#2563eb`, underlined |
@@ -65,7 +65,7 @@ A requested theme (dark, a lab colour) is one `:root` block placed after the def
 4. **State and award:** `--success-color` with `--on-success`; `--award-color`, `--award-background`, `--award-border`.
 5. **Shadows,** darker on a dark page.
 
-Text still needs 4.5:1 on its background, and focus rings and carousel dots 3:1; borders are decoration. On a dark page an accent that works as a fill can fail as text: give `--link-color` and `--primary-color` (links, focus rings, author links) a lighter shade and pick `--on-primary` for it. Audit with `--skip-style` (the typography profile expects the default colours), then look at the buttons (first and outlined), charts, tables, BibTeX block, carousel controls, captions, award pill, and contents pill.
+Text still needs 4.5:1 on its background, and focus rings and carousel dots 3:1; borders are decoration. On a dark page an accent that works as a fill can fail as text: give `--link-color` and `--primary-color` (links, focus rings, author links) a lighter shade and pick `--on-primary` for it. Audit with `--skip-style` (the typography profile expects the default colours), then look at the buttons, venue pill, charts, tables, BibTeX block, carousel controls, captions, award pill, and contents pill.
 
 ## Spacing and layout
 
@@ -86,4 +86,4 @@ Text still needs 4.5:1 on its background, and focus rings and carousel dots 3:1;
 
 `audit.mjs` compares the rendered page with these values (`references/theme-profile.json`): a wrong font family, or a face the browser did not actually draw, fails; size, weight and colour drift is a warning. For a requested redesign, pass `--skip-style` and say so.
 
-A page built with an earlier version of this theme keeps the stylesheet it came with, and its size and colour warnings are expected; do not restyle it in a Polish or Update. When the user asks for the current look: replace `static/css/index.css`, keeping the page's own rules (`--shadow-xl` no longer exists); remove `is-light`, `measure`, `has-text-justified` and the `.columns` wrappers; give a headline sentence above the teaser the class `takeaway`; then audit.
+A page built with an earlier version of this theme keeps the stylesheet it came with, and its size and colour warnings are expected; do not restyle it in a Polish or Update. When the user asks for the current look: replace `static/css/index.css`, keeping the page's own rules (`--shadow-xl` no longer exists); remove `is-light`, `measure`, `has-text-justified` and the `.columns` wrappers; give a headline sentence above the teaser the class `takeaway`, its main sentence in `<strong>`; then audit.

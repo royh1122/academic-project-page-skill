@@ -56,6 +56,10 @@ try {
       pill: token('--background-accent', '#f1f5f9'), font: getComputedStyle(document.body).fontFamily,
     };
 
+    // Lazy images below the fold have no size yet: load them all before choosing.
+    for (const img of document.images) img.loading = 'eager';
+    await Promise.race([Promise.all([...document.images].map(img => img.decode().catch(() => {}))), new Promise(r => setTimeout(r, 15000))]);
+
     // The visual: the teaser's image or video, else the largest figure in the page, else none.
     const shown = el => el.checkVisibility() && !el.closest('[data-cloned], [inert], dialog');
     const area = img => img.naturalWidth * img.naturalHeight;

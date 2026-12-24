@@ -11,4 +11,4 @@ The template draws its icons as inline SVG, so no icon font or script is loaded.
 
 Never use `<i class="fa-...">`: no icon font is loaded, so it draws nothing, and the audit fails it. If the user asks for the full Font Awesome library, add its stylesheet as they ask.
 
-The page keeps one licence comment in its `<head>` (Font Awesome Free icons are CC BY 4.0; the arXiv icon is from Academicons, SIL OFL 1.1). Keep it while any of these icons is on the page.
+The page keeps one licence comment in its `<head>` (Font Awesome Free icons are CC BY 4.0; the arXiv icon is adapted from Academicons, SIL OFL 1.1). Keep it while any of these icons is on the page.

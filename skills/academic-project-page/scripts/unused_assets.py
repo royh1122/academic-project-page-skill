@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+sys.stdout.reconfigure(encoding='utf-8')  # a console or pipe encoding may lack a character the page uses
+
 # Path-like tokens: anything ending in a short extension, as found in attributes, srcset lists, url() and strings.
 TOKEN = re.compile(r'[\w./%~+-]+\.[A-Za-z0-9]{2,5}(?=[\s"\'`),?#]|$)')
 

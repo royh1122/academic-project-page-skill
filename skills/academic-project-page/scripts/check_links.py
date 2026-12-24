@@ -68,6 +68,7 @@ def own_file(url, page, markup):
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')  # a console or pipe encoding may lack a character the page uses
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(2)

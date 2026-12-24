@@ -2,6 +2,28 @@
 
 Versions match `metadata.version` in `skills/academic-project-page/SKILL.md`. Development history before the first release is not included.
 
+## 1.6.1
+
+**Look**
+
+- **Venue or status** is a grey pill again, so an acceptance stands out in the header.
+- **Resource buttons** all have the same solid colour.
+- **Takeaway:** the main sentence comes first, in bold; the rest is regular text at a slightly smaller size.
+
+**Behaviour**
+
+- **Main results appear once** in the main flow, in the form that reads best. A second form that repeats them, such as a table behind a chart, goes in a disclosure.
+
+**Fixes**
+
+- The arXiv icon is readable at button size.
+- The link-preview image shows the page's figure when its images load lazily, instead of the title alone.
+- The number, link and unused-file checks no longer stop with an error when the console cannot display a character.
+
+**Tested**
+
+- The four examples were built again from scratch with this version. All four pass the audit with no warnings, and each shows its main results once.
+
 ## 1.6.0
 
 Informed by a study of 50+ project pages from award-winning, oral and widely cited papers.

@@ -12,7 +12,7 @@
 
 > Make a project page for our paper from the materials in this folder. Authors: Cleo Sample and Ada Placeholder, Example University (fictional), Department of Imaginary Sciences. The paper is under review. Put the page in docs/.
 
-Built in one run by a fresh agent with the skill (v1.6.0).
+Built in one run by a fresh agent with the skill (v1.6.1).
 
 ![Top of the page at 1440 px](./hero-desktop.jpg)
 
@@ -20,15 +20,15 @@ Built in one run by a fresh agent with the skill (v1.6.0).
 
 ## What the agent did
 
-- **Takeaway:** why the work matters (wording can be fixed before any label is collected), then the result, including the task where the plain sheet did worse.
-- **Example instead of a teaser image:** the three instruction sheets as volunteers saw them, each with the first five answers for one image. The caption says the image was chosen, not drawn at random, and that agreement is not accuracy.
-- **Results:** the 95% intervals stand in the text and the main table. The task that went the other way, faint ripples, is in the same paragraph as the gains.
-- **Depth:** the statistical analysis is in a disclosure; the setup and the limitations stay visible.
+- **Takeaway:** the result first, in bold, including the task where the worked example did worse, then why it matters: rewriting instructions costs nothing per label.
+- **Example instead of a teaser image:** two of the instruction sheets as volunteers saw them, each with the first five answers for one image. The caption says the image was chosen, not drawn at random.
+- **Results once:** the changes in agreement with their 95% intervals, then the authors' plot of all three sheets. The tables behind the plot are in a disclosure. Faint ripples, the task that went the other way, is listed beside the gains.
+- **Depth:** the statistical analysis is in a disclosure; the setup and the limitations stay visible, starting with "Agreement is not accuracy".
 - **Status:** "Manuscript under review". The metadata has no publication date, because there is none.
 - **Left out:** the volunteer comments, the script's count of 212 from before exclusions, and its claim that the approach works "for any labelling job".
-- **Questions in the report:** whether the venue allows author names and the PDF online during review, and whether some of the ring-count gain could come from people copying the number in the worked example.
+- **Questions in the report:** whether the venue allows a public page and PDF during review, and whether some of the ring-count gain could come from people copying the number in the worked example.
 
-**Gate:** the page audit, interaction check and typography check passed with no warnings. `check_numbers.py` matched all 52 numbers on the page to the sources.
+**Gate:** the page audit, interaction check and typography check passed with no warnings. `check_numbers.py` matched all 47 numbers on the page to the sources.
 
 ## The whole page
 
