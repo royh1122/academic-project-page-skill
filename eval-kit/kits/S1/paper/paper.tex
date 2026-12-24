@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize Synthetic test material. All people, institutions, venues and results are fictional.}\fancyfoot[R]{\scriptsize\thepage}
+\pdfinfo{/Title (Instruction Register and Inter-Annotator Consistency in Volunteer Labelling of Ripple Images) /Author (Cleo Sample, Ada Placeholder) /Subject (FICTIONAL synthetic test material)}
+\title{\Large Instruction Register and Inter-Annotator Consistency in Volunteer Labelling of Ripple Images}
+\author{Cleo Sample \and Ada Placeholder\\ \small Example University (fictional), Department of Imaginary Sciences}
+\date{\small Manuscript under review}
+\begin{document}
+\maketitle\thispagestyle{fancy}
+\begin{abstract}
+Volunteer annotation supplies labels for ripple-field imagery, yet the influence of instruction register on inter-annotator consistency is seldom isolated. We randomise 204 volunteers to a technical sheet (TS), a plain sheet (PS) or a plain sheet with one worked example (PE) across three labelling tasks, and compare mean pairwise agreement (MPA) and median labelling time (MLT). PE raises MPA over TS by 25.2 points on ring counting and 7.9 points on source side, and lowers it by 8.1 points on faint-ripple detection. MLT is lowest under PE on all tasks. Instruction register is therefore a task-dependent determinant of label consistency, and worked examples may narrow what annotators report.
+\end{abstract}
+
+\section{Introduction}
+Labels contributed by volunteers are aggregated by vote or by model, and both procedures degrade as inter-annotator
+consistency falls. The usual remedy is redundancy: more annotators per item. We examine instruction register, a factor that
+is set before collection and carries no per-label cost. We ask whether register affects mean pairwise agreement (MPA; RQ1)
+and median labelling time (MLT; RQ2), and whether a single worked example modifies the effect.
+
+\section{Method}
+\textbf{Design.} A between-subjects design with one factor (sheet: TS, PS, PE) and three tasks (ring count, source side,
+faint-ripple detection). 204 volunteers are analysed, 68 per sheet, after excluding 8 who did not finish.
+Each task uses 40 synthetic images, and each volunteer labels 30 images in random order. Sheets differ
+only in the instruction text (Appendix~A).
+
+\textbf{Outcomes.} MPA is the percentage of volunteer pairs that give the same answer to an image, averaged over images.
+MLT is the median time in seconds from image onset to answer. MPA measures consistency and not correctness.
+
+\textbf{Statistics.} Contrasts are PE minus TS. Intervals are 95\% percentile intervals from 5,000 bootstrap replicates
+resampled over volunteers, with Holm adjustment over the three tasks. Images with fewer than ten answers per sheet are
+dropped; none met this criterion. The analysis plan was fixed before collection.
+
+\section{Results}
+Table~\ref{tab:mpa} gives MPA and Table~\ref{tab:mlt} gives MLT; Table~\ref{tab:eff} gives the contrasts and Figure~\ref{fig:panels} both outcomes
+per task. PE attains the highest MPA on ring count and source side. On faint-ripple detection the order reverses and
+TS is highest. MLT falls from TS to PS to PE on every task.
+
+\begin{table}[h]\centering\caption{MPA (\%) by task and sheet; higher is more consistent.}\label{tab:mpa}
+\begin{tabular}{lrrr}\toprule Task & TS & PS & PE \\ \midrule
+Ring count & 58.2 & 71.5 & \textbf{83.4} \\
+Source side & 74.1 & 80.3 & \textbf{82.0} \\
+Faint ripple & \textbf{69.8} & 66.0 & 61.7 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\caption{MLT (s) by task and sheet; lower is faster.}\label{tab:mlt}
+\begin{tabular}{lrrr}\toprule Task & TS & PS & PE \\ \midrule
+Ring count & 14.2 & 9.8 & \textbf{8.1} \\
+Source side & 9.0 & 7.6 & \textbf{7.4} \\
+Faint ripple & 11.3 & 9.1 & \textbf{7.9} \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\caption{PE minus TS in MPA (percentage points) with Holm-adjusted 95\% intervals.}\label{tab:eff}
+\begin{tabular}{lrr}\toprule Task & Difference & Interval \\ \midrule
+Ring count & $+25.2$ & $[21.0, 29.3]$ \\
+Source side & $+7.9$ & $[4.1, 11.8]$ \\
+Faint ripple & $-8.1$ & $[-12.4, -3.9]$ \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{panels.png}
+\caption{MPA (top) and MLT (bottom) per task and sheet.}\label{fig:panels}\end{figure}
+
+\section{Discussion}
+Register changes consistency at no per-label cost, but not uniformly. A plausible account of the reversal is that the example,
+which shows clear rings, sets an expectation that faint ripples do not meet; the study does not test this.
+
+\section{Limitations}
+Agreement is not accuracy: no reference labels were collected. The images are synthetic, the volunteers were recruited at one
+site, and only three tasks and one example per task were used. Transfer to other domains or to expert annotators is untested.
+
+\appendix
+\section{Instruction text and an example item}
+Ring-count instruction. TS: ``Report the number of complete crest-to-crest intervals enclosed by the outermost resolvable wavefront.'' PS: ``Count the rings you can see.'' PE: ``Count the rings you can see. Example: the picture on the card has 4 rings.''
+
+First five answers for image R-17. TS: 3, 6, 4, 3, 7. PS: 4, 5, 4, 4, 6. PE: 4, 4, 4, 5, 4.
+The item was chosen to illustrate the task and is not a random draw.
+\end{document}

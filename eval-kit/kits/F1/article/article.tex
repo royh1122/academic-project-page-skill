@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize Synthetic test material. All people, institutions, venues and results are fictional.}\fancyfoot[R]{\scriptsize\thepage}
+\pdfinfo{/Title (Dark Gaps, Not Dimmer Lamps: Light Placement and Lane Crossing in the Lampwing Moth) /Author (Dr. Dana Specimen, Ben Example, Cleo Sample) /Subject (FICTIONAL synthetic test material)}
+\title{\Large Dark Gaps, Not Dimmer Lamps: Light Placement and Lane Crossing in the Lampwing Moth}
+\author{Dr. Dana Specimen$^1$ \and Ben Example$^1$ \and Cleo Sample$^2$\\[4pt] \small $^1$School of Imaginary Environments, Example University (fictional)\\ \small $^2$Samplemere Wildlife Trust (fictional)}
+\date{\small Journal of Imaginary Field Ecology 12, 104 (2026)}
+\begin{document}
+\maketitle\thispagestyle{fancy}
+\begin{abstract}
+Artificial light at night can act as a barrier to flying insects, and part-night or reduced lighting is widely proposed as mitigation. Whether the spatial arrangement of the reduction matters is rarely tested. We manipulated street lighting on 24 lanes in the Samplemere valley and recorded crossings by the lampwing moth (\emph{Nocturna ficta}) over 924 lane-nights. Two settings removed the same third of light output: dimming every lamp, or switching off every third lamp to leave dark gaps. On lanes bordered by hedges, dark gaps raised crossings from 6.2 to 14.8 per night, whereas dimming gave 7.1; with all lamps off the figure was 17.3. On open lanes, dark gaps had no detectable effect (3.0 against 3.1). Where light is removed can therefore matter more than how much is removed, provided that landscape structure leads animals to the gap.
+\end{abstract}
+
+\section{Introduction}
+Illuminated linear infrastructure can reduce landscape permeability for nocturnal insects that commute between resting and feeding
+habitat. In the Samplemere valley the lampwing moth rests in woodland and feeds in meadows on the opposite side of lit lanes, so that a lane
+that is not crossed removes access to about half of the feeding area. Mitigation usually reduces total light output. We
+ask whether, at equal output, the spatial configuration of the reduction determines permeability, and whether bordering
+vegetation modifies the effect.
+
+\section{Study area and design}
+We selected 24 lanes with 12 lamps each: 16 bordered by continuous hedges on both sides and 8 open
+(Figure~\ref{fig:map}). Every lane received four settings: all lamps on; all lamps dimmed by one third; dark gaps (every third lamp switched
+off, the others at full output); and all lamps off. Dimming and dark gaps remove the same one third of light output and of electricity. Each
+setting ran for 10 nights per lane in random order, June to August 2025, giving 960 planned lane-nights. Rain cancelled
+36, leaving 924.
+
+\textbf{Outcome.} Paired acoustic and infrared detectors registered each approach and whether the animal reached the other side. The outcome is the
+number of completed crossings per lane and night. Individuals were not marked, so one moth can contribute several crossings.
+
+\textbf{Statistics.} Crossings were averaged per lane and setting. Differences from all lamps on are given with 95\% percentile intervals from
+5,000 bootstrap replicates resampled over lanes. The analysis plan was fixed before the season. A 2024 pilot on 6 lanes
+was used only to test the detectors and is not included.
+
+\section{Results}
+Figure~\ref{fig:tracks} shows flight paths on one hedged lane, L04, on one night per setting: of 20 approaching moths, 6 crossed with all lamps on,
+7 with all dimmed and 15 with dark gaps. The lane was chosen because its counts are close to the average for hedged lanes. Table~\ref{tab:mean} and
+Figure~\ref{fig:cross} give all lanes; Table~\ref{tab:diff} gives the differences.
+
+On hedged lanes, dark gaps raised crossings from 6.2 to 14.8 per night, 2.4 times as many. Dimming every lamp gave 7.1, a small gain. With all lamps off there were 17.3. On open lanes neither dimming (3.2) nor dark gaps (3.0) differed detectably from all lamps
+on (3.1), although switching all lamps off raised crossings to 6.4.
+
+\begin{table}[h]\centering\caption{Mean crossings per night.}\label{tab:mean}
+\begin{tabular}{lrrrr}\toprule Lanes & All on & All dimmed & Dark gaps & All off \\ \midrule
+Hedged ($n=16$) & 6.2 & 7.1 & 14.8 & 17.3 \\
+Open ($n=8$) & 3.1 & 3.2 & 3.0 & 6.4 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\caption{Difference from all lamps on (crossings per night) with 95\% intervals.}\label{tab:diff}
+\begin{tabular}{lrr}\toprule Lanes, setting & Difference & Interval \\ \midrule
+Hedged, all dimmed & $+0.9$ & $[0.4, 1.5]$ \\
+Hedged, dark gaps & $+8.6$ & $[7.8, 9.4]$ \\
+Open, all dimmed & $+0.1$ & $[-0.4, 0.7]$ \\
+Open, dark gaps & $-0.1$ & $[-0.6, 0.3]$ \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth]{tracks.png}
+\caption{Flight paths on lane L04, one night per setting; about half of the lane is shown. Blue: crossed. Grey: turned back.}\label{fig:tracks}\end{figure}
+
+\begin{figure}[p]\centering\includegraphics[width=\linewidth]{crossings.png}
+\caption{Crossings per night in each setting. Dots are lanes; bars are means.}\label{fig:cross}\end{figure}
+
+\begin{figure}[p]\centering\includegraphics[width=.86\linewidth]{study_map.png}
+\caption{The study lanes in the Samplemere valley. The location of the breeding roost is withheld to protect it.}\label{fig:map}\end{figure}
+
+\section{Discussion}
+At equal light output, configuration mattered more than quantity on hedged lanes. A plausible account is that moths follow the hedge until they
+meet a dark stretch; without a hedge they may not find it. We did not test this. For lighting authorities, the result suggests placing
+dark gaps where hedges already lead animals to the lane.
+
+\section{Limitations}
+We counted crossings, not survival or population size. Road safety and residents' views were not measured. The study covers one species, one valley and one
+summer, and individuals were not identified. Hedges were not assigned at random, so hedged and open lanes may differ in other ways.
+\end{document}

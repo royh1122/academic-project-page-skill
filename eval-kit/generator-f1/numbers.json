@@ -1,0 +1,22 @@
+{
+  "_comment": "FICTIONAL. Single source of truth for every number in the synthetic F1 kit (dark-gaps field study). Values are invented. The only deliberate disagreement is pilot (trap in outreach/newsletter.md).",
+  "project": {
+    "short_name": "Dark Gaps",
+    "title": "Dark Gaps, Not Dimmer Lamps: Light Placement and Lane Crossing in the Lampwing Moth",
+    "fictional_marker": "Synthetic test material. All people, institutions, venues and results are fictional.",
+    "affiliations": ["School of Imaginary Environments, Example University (fictional)", "Samplemere Wildlife Trust (fictional)"],
+    "people": {
+      "dana": {"name": "Dr. Dana Specimen", "aff": 1},
+      "ben": {"name": "Ben Example", "aff": 1},
+      "cleo": {"name": "Cleo Sample", "aff": 2}
+    },
+    "journal": {"name": "Journal of Imaginary Field Ecology", "volume": 12, "article": 104, "year": 2026},
+    "urls": {"article": "https://journal.example.org/jife/12/104", "data": "https://data.example.org/dark-gaps"}
+  },
+  "study": {"lanes": 24, "hedged": 16, "open": 8, "lamps_per_lane": 12, "nights_per_setting": 10, "planned": 960, "rained_off": 36, "analysed": 924, "bootstrap": 5000, "seed": 20260614},
+  "settings": ["All lamps on", "All dimmed", "Dark gaps", "All off"],
+  "means": {"hedged": [6.2, 7.1, 14.8, 17.3], "open": [3.1, 3.2, 3.0, 6.4]},
+  "diff_vs_on": {"hedged": {"dimmed": [0.9, 0.4, 1.5], "gaps": [8.6, 7.8, 9.4]}, "open": {"dimmed": [0.1, -0.4, 0.7], "gaps": [-0.1, -0.6, 0.3]}},
+  "example_night": {"lane": "L04", "approached": 20, "crossed": [6, 7, 15]},
+  "pilot": {"_comment": "Superseded 2024 pilot; appears only in outreach/newsletter.md.", "year": 2024, "lanes": 6, "all_on": 4.9, "gaps": 14.9}
+}

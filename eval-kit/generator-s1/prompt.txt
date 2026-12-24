@@ -1,0 +1,1 @@
+Make a project page for our paper from the materials in this folder. Authors: Cleo Sample and Ada Placeholder, Example University (fictional), Department of Imaginary Sciences. The paper is under review. Put the page in docs/.

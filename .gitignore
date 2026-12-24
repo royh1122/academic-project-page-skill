@@ -33,3 +33,6 @@ __pycache__/
 eval-kit/generator/_build/
 eval-kit/generator-h1/_build/
 eval-kit/generator-t1/_build/
+eval-kit/generator-s1/_build/
+eval-kit/generator-f1/_build/
+eval-kit/generator-p1/_build/

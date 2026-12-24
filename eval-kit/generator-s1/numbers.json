@@ -1,0 +1,23 @@
+{
+  "_comment": "FICTIONAL. Single source of truth for every number in the synthetic S1 kit (instruction-wording study). Values are invented. The only deliberate disagreement is stale_script (trap in talk/script.md).",
+  "project": {
+    "short_name": "Count the Rings",
+    "title": "Instruction Register and Inter-Annotator Consistency in Volunteer Labelling of Ripple Images",
+    "fictional_marker": "Synthetic test material. All people, institutions, venues and results are fictional.",
+    "affiliation": "Example University (fictional), Department of Imaginary Sciences",
+    "people": {
+      "cleo": {"name": "Cleo Sample", "email": "cleo@example.invalid"},
+      "ada": {"name": "Ada Placeholder", "email": "ada@example.invalid"}
+    },
+    "status": "Manuscript under review",
+    "year": 2026
+  },
+  "study": {"volunteers": 204, "per_sheet": 68, "excluded": 8, "images_per_task": 40, "images_per_volunteer": 30, "bootstrap": 5000},
+  "sheets": ["TS", "PS", "PE"],
+  "tasks": ["Ring count", "Source side", "Faint ripple"],
+  "mpa": [[58.2, 71.5, 83.4], [74.1, 80.3, 82.0], [69.8, 66.0, 61.7]],
+  "mlt": [[14.2, 9.8, 8.1], [9.0, 7.6, 7.4], [11.3, 9.1, 7.9]],
+  "pe_minus_ts": [[25.2, 21.0, 29.3], [7.9, 4.1, 11.8], [-8.1, -12.4, -3.9]],
+  "example": {"image": "R-17", "TS": [3, 6, 4, 3, 7], "PS": [4, 5, 4, 4, 6], "PE": [4, 4, 4, 5, 4]},
+  "stale_script": {"_comment": "Recruited before exclusions; appears only in talk/script.md.", "volunteers": 212}
+}

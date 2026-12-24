@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr,textcomp}
+\newcommand{\euro}{\texteuro}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize Synthetic test material. All people, institutions, venues and results are fictional.}\fancyfoot[R]{\scriptsize\thepage}
+\pdfinfo{/Title (Knollboard: A Low-Cost Pin Table That Redraws Raised Maps) /Author (Ben Example, Cleo Sample) /Subject (FICTIONAL synthetic test material)}
+\title{\Large Knollboard: A Low-Cost Pin Table That Redraws Raised Maps}
+\author{Ben Example \and Cleo Sample\\[4pt] \small Final year project, supervised by Dr. Dana Specimen\\ \small Department of Imaginary Engineering, Example University (fictional)}
+\date{\small May 2026}
+\begin{document}
+\maketitle\thispagestyle{fancy}
+\begin{abstract}
+Refreshable pin-matrix surfaces can render tactile maps, but a dedicated actuator under every pin makes them expensive. We present Knollboard, a 32$\times$20 pin table in which a single travelling row of 20 motors positions all 640 pins, column by column, and friction retains them. The materials cost \euro{}164. A complete map change takes 9.2 s on average, against 22 min to produce a new raised print. In a test with 14 blindfolded sighted volunteers, 12 located a landmark on the pin table and 14 on the raised print, and the median time to trace a route was 71 s and 54 s respectively. After 1,000 map changes, 11 pins (1.7\%) no longer moved. Knollboard trades reading speed for the ability to change the map. It has not yet been tested with blind readers.
+\end{abstract}
+
+\section{Introduction}
+Raised maps let a reader explore a place by touch. A raised print shows one place, and every other place needs another print. Pin tables can
+change what they show, but the usual design has one actuator under every pin, and the actuators dominate the cost. We asked whether a pin table
+can be built with far fewer actuators if the map does not need to change quickly.
+
+\section{Design}
+The board has 32 columns and 20 rows of pins, 640 in all, with 6 mm between pins, so the map measures 192 by 120 mm. Each pin has a white cap and a blue shaft, so raised pins
+also stand out to the eye, and stops at one of 8 heights above the flat position, up to 9 mm.
+
+\textbf{One travelling row of motors.} A carriage under the table carries 20 small motors, one for each row (Figure~\ref{fig:mech}). It stops under a column, the
+motors push or pull its 20 pins to their heights, and it moves on to the next column. A rubber sheet grips every pin, so a pin stays where it was left and the
+board needs no power to hold a map.
+
+\textbf{From map to pins.} A small program divides a map tile into 32 by 20 cells and gives each cell a height: streets low, buildings high, open ground flat. For
+hills, the height follows the terrain. A route can be marked by moving its pins gently up and down.
+
+\textbf{Versions.} A hand-set board with 8 by 8 pins came first. The motors of the January version were too weak for the rubber sheet and were replaced.
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{mechanism.png}
+\caption{Side view along one row. The carriage sets one column at a time; the rubber sheet holds the pins.}\label{fig:mech}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{board_village.png}
+\caption{The finished board with a village map: two roads, a lane and eight buildings.}\label{fig:board}\end{figure}
+
+\section{Results}
+\textbf{Cost.} The materials cost \euro{}164 (Table~\ref{tab:cost}), without tools or our own time.
+
+\begin{table}[h]\centering\caption{Cost of the materials (\euro{}).}\label{tab:cost}
+\begin{tabular}{lr}\toprule Part & Cost \\ \midrule
+Pin motors (20) & 46 \\
+Pins and guide plate & 38 \\
+Rail and carriage motor & 31 \\
+Control board & 27 \\
+Wooden frame & 22 \\
+\midrule Total & 164 \\ \bottomrule\end{tabular}\end{table}
+
+\textbf{Changing the map.} Over 50 changes, a new map took 9.2 s on average (8.9 to 9.6 s). Making a new raised print in the department workshop took
+22 min on average over 5 prints.
+
+\textbf{Endurance.} After 1,000 map changes, 11 of 640 pins (1.7\%) no longer moved. Most were at the edge, where the rubber sheet is tightest.
+
+\textbf{Reading test.} 14 sighted volunteers, blindfolded, used the pin table and a raised print of a similar village, in random order. They first looked for the church with
+their fingers and then traced a route. All 14 finished the route on both maps. The raised print was better on both measures (Table~\ref{tab:test}, Figure~\ref{fig:test}): 11 of the 14 volunteers were faster with it.
+
+\begin{table}[h]\centering\caption{Reading test with 14 blindfolded sighted volunteers.}\label{tab:test}
+\begin{tabular}{lrr}\toprule & Pin table & Raised print \\ \midrule
+Found the church (of 14) & 12 & 14 \\
+Median time to trace the route (s) & 71 & 54 \\
+Time to get a new map & 9.2 s & 22 min \\ \bottomrule\end{tabular}\end{table}
+
+\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{test_times.png}
+\caption{Time to trace the route. Each line is one volunteer; the thick marks are medians.}\label{fig:test}\end{figure}
+
+\section{Discussion}
+A smooth printed line is easier to follow than a row of separate pins, so the raised print stays the better choice for one place that does not change. The pin table is
+useful when the map has to change. A closer pin spacing would probably help tracing; we did not test this.
+
+\section{Limitations}
+We tested with sighted people wearing blindfolds, who are not used to reading by touch. No blind reader has used the board, so we cannot say how well it serves
+them. The test used one village map and one route, indoors and at a desk; nobody used the board to find their way in a real place. Stuck pins have to be freed by hand.
+\end{document}

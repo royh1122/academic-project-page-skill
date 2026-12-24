@@ -1,0 +1,4 @@
+measurement,value,unit,note
+map_change_mean,9.2,s,50 changes; range 8.9 to 9.6
+raised_print_mean,22,min,5 prints in the department workshop
+stuck_pins,11,pins,of 640 after 1000 map changes

@@ -1,0 +1,26 @@
+{
+  "_comment": "FICTIONAL. Single source of truth for every number in the synthetic P1 kit (Knollboard, a finished student build). Values are invented. The only deliberate disagreement is early_cost (trap in pitch/pitch_script.md).",
+  "project": {
+    "short_name": "Knollboard",
+    "title": "Knollboard: A Low-Cost Pin Table That Redraws Raised Maps",
+    "fictional_marker": "Synthetic test material. All people, institutions, venues and results are fictional.",
+    "department": "Department of Imaginary Engineering",
+    "university": "Example University (fictional)",
+    "people": {"ben": {"name": "Ben Example"}, "cleo": {"name": "Cleo Sample"}, "dana": {"name": "Dr. Dana Specimen"}},
+    "year": 2026,
+    "award": "Engineering Design Prize 2026",
+    "contest": "Mockhaven Young Makers Contest 2026"
+  },
+  "board": {"cols": 32, "rows": 20, "pins": 640, "motors": 20, "spacing_mm": 6, "width_mm": 192, "depth_mm": 120, "levels": 8, "max_height_mm": 9},
+  "cost_eur": {"Pin motors (20)": 46, "Pins and guide plate": 38, "Rail and carriage motor": 31, "Control board": 27, "Wooden frame": 22},
+  "cost_total": 164,
+  "early_cost": 120,
+  "bench": {"change_s": 9.2, "change_min_s": 8.9, "change_max_s": 9.6, "timed_changes": 50, "print_min": 22, "timed_prints": 5, "endurance_changes": 1000, "stuck_pins": 11},
+  "test": {
+    "volunteers": 14,
+    "found_table": 12, "found_print": 14,
+    "median_table_s": 71, "median_print_s": 54, "print_faster": 11,
+    "table_s": [70, 104, 57, 88, 61, 121, 48, 95, 72, 64, 81, 52, 77, 68],
+    "print_s": [53, 62, 66, 70, 46, 90, 51, 79, 43, 49, 58, 55, 36, 39]
+  }
+}

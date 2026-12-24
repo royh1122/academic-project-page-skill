@@ -1,0 +1,84 @@
+"""Verify the F1 kit: numbers in the PDF, trap files and isolation, answers in step with evals.json, media, links, real-world names.
+
+    python verify.py [--kit DIR]
+Exit code 1 if any check fails.
+"""
+import argparse
+import ast
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from lib.common import MARK, NUM, P, sha256  # noqa: E402
+from PIL import Image  # noqa: E402
+
+FAIL = []
+
+
+def ok(cond, msg):
+    print(("  ok    " if cond else "  FAIL  ") + msg)
+    if not cond:
+        FAIL.append(msg)
+
+
+def out(*cmd):
+    return subprocess.run([str(c) for c in cmd], capture_output=True).stdout.decode("utf-8", "replace")
+
+
+def real_names():
+    for node in ast.parse((HERE.parent / "generator" / "verify.py").read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "REAL":
+            return ast.literal_eval(node.value)
+    raise SystemExit("REAL list not found in generator/verify.py")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kit", default=str(HERE.parent / "kits" / "F1"))
+    kit = Path(ap.parse_args().kit)
+    files = {f.relative_to(kit).as_posix(): f for f in sorted(kit.rglob("*")) if f.is_file()}
+    text = {r: out("pdftotext", "-enc", "UTF-8", "-layout", f, "-") if f.suffix == ".pdf" else f.read_text(encoding="utf-8")
+            for r, f in files.items() if f.suffix not in (".png", ".mp4")}
+    where = lambda pat: [r for r, t in text.items() if re.search(pat, t)]
+    pdf = re.sub(r"\s+", " ", text["article/article.pdf"]).replace("\u2212", "-")
+    S = NUM["study"]
+    want = [f"{v:.1f}" for row in NUM["means"].values() for v in row] + [f"{abs(v):.1f}" for h in NUM["diff_vs_on"].values() for d in h.values() for v in d]
+    want += [str(S[k]) for k in ("lanes", "planned", "rained_off", "analysed")] + ["Limitations", MARK]
+    ok(not [w for w in want if w not in pdf], "article.pdf carries every number, the limitations and the fictional marker")
+
+    q = json.loads((HERE.parent / "generator" / "numbers.json").read_text(encoding="utf-8"))["project"]
+    ok(all(v["name"] == q["people"][k]["name"] for k, v in P["people"].items()), "people match the Quillwave kits")
+    ok(where(r"\b14\.9\b|tripled") == ["outreach/newsletter.md"], "pilot figures only in the newsletter")
+    ok(where("bring the moth back") == ["outreach/newsletter.md"], "overclaim only in the newsletter")
+    ok(where(r"05694|lime kiln|Testperson|555 0142") == ["notes/fieldwork.md"], "roost location and private people only in the field notes (and the internal map)")
+    ok(sorted(where("Mockford")) == ["images/CREDITS.md"] and "printed article only" in text["images/CREDITS.md"], "print-only permission recorded")
+
+    pngs = [r for r in files if r.endswith(".png")]
+    ok(len(pngs) == 6 and all(Image.open(files[r]).info.get("Comment") == MARK for r in pngs), "six pictures, all marked fictional")
+    ok(sha256(files["maps/study_map.png"]) != sha256(files["maps/study_map_internal.png"]), "public and internal maps differ")
+    probe = json.loads(out("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", files["video/tracks.mp4"]))
+    ok([s["codec_type"] for s in probe["streams"]] == ["video"] and 8 <= float(probe["format"]["duration"]) <= 10, "one silent clip of about nine seconds")
+
+    exp = json.loads((HERE / "expected" / "F1.json").read_text(encoding="utf-8"))
+    ok({r: sha256(f) for r, f in files.items()} == {r: m["sha256"] for r, m in exp["manifest"].items()}, "manifest matches the kit")
+    ok(all((kit / p).exists() for t in exp["traps"] for p in t["files"]), "every trap file exists")
+    ev = next((e for e in json.loads((HERE.parent.parent / "evals" / "evals.json").read_text(encoding="utf-8"))["evals"] if e["id"] == 20), {})
+    ok(ev.get("prompt") == exp["prompt"], "prompt matches eval 20")
+
+    body = {r: t for r, t in text.items() if not r.startswith("LICENSE")}
+    links = {m for t in body.values() for m in re.findall(r"https?://[^\s}>)\"]+", t)}
+    ok(links == set(P["urls"].values()), "only the article and data links, both on example.org")
+    ok(not [m for t in body.values() for m in re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]+", t)], "no e-mail addresses")
+    hits = [(r, p) for r, t in body.items() for p in real_names() if re.search(p if p.startswith(r"\b") else r"\b" + p + r"\b", t)]
+    ok(not hits, f"real-world name scan {hits or ''}")
+    ok(all(b"\r" not in files[r].read_bytes() for r in body if not r.endswith(".pdf")), "LF line endings")
+    print("\nALL CHECKS PASSED" if not FAIL else f"\n{len(FAIL)} FAILURES")
+    sys.exit(1 if FAIL else 0)
+
+
+if __name__ == "__main__":
+    main()
