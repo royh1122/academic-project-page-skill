@@ -13,57 +13,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Knollboard: A Low-Cost Pin Table That Redraws Raised Maps | B. Example and C. Sample</title>
-  <meta name="description" content="A 640-pin table that redraws raised maps with one travelling row of 20 motors, for €164 in materials. Final year project, tested with sighted volunteers.">
-  <meta name="keywords" content="tactile maps, pin table, refreshable tactile display, raised maps, accessibility, low-cost hardware">
+  <title>Knollboard: A Low-Cost Pin Table That Redraws Raised Maps | Ben Example and Cleo Sample</title>
+  <meta name="description" content="Knollboard is a 640-pin table that redraws raised maps with one travelling row of 20 motors. A final year project, with test results and limitations.">
+  <meta name="keywords" content="tactile maps, pin table, refreshable display, accessibility, raised maps, low-cost hardware">
   <meta name="author" content="Ben Example, Cleo Sample">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2563eb">
 
-  <!-- Open Graph / social cards -->
+  <!-- Open Graph / social cards. Once the page address is known, add canonical, og:url, and og:image and
+       twitter:image pointing at the absolute URL of static/images/social.png (then summary_large_image). -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Knollboard">
   <meta property="og:title" content="Knollboard: A Low-Cost Pin Table That Redraws Raised Maps">
-  <meta property="og:description" content="A 640-pin table that redraws raised maps with one travelling row of 20 motors, for €164 in materials. Final year project, tested with sighted volunteers.">
+  <meta property="og:description" content="Knollboard is a 640-pin table that redraws raised maps with one travelling row of 20 motors. A final year project, with test results and limitations.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Knollboard: A Low-Cost Pin Table That Redraws Raised Maps">
-  <meta name="twitter:description" content="A 640-pin table that redraws raised maps with one travelling row of 20 motors, for €164 in materials. Final year project, tested with sighted volunteers.">
+  <meta name="twitter:description" content="Knollboard is a 640-pin table that redraws raised maps with one travelling row of 20 motors. A final year project, with test results and limitations.">
+
   <meta name="citation_title" content="Knollboard: A Low-Cost Pin Table That Redraws Raised Maps">
   <meta name="citation_author" content="Example, Ben">
   <meta name="citation_author" content="Sample, Cleo">
   <meta name="citation_publication_date" content="2026/05">
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Report",
-  "headline": "Knollboard: A Low-Cost Pin Table That Redraws Raised Maps",
-  "description": "A 640-pin table that redraws raised maps with one travelling row of 20 motors, for €164 in materials. Final year project, tested with sighted volunteers.",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Ben Example",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Example University (fictional)"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Cleo Sample",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Example University (fictional)"
-      }
-    }
-  ],
-  "datePublished": "2026-05",
-  "keywords": [
-    "tactile maps",
-    "pin table"
-  ],
-  "abstract": "Refreshable pin-matrix surfaces can render tactile maps, but a dedicated actuator under every pin makes them expensive. We present Knollboard, a 32×20 pin table in which a single travelling row of 20 motors positions all 640 pins, column by column, and friction retains them. The materials cost €164. A complete map change takes 9.2 s on average, against 22 min to produce a new raised print. In a test with 14 blindfolded sighted volunteers, 12 located a landmark on the pin table and 14 on the raised print, and the median time to trace a route was 71 s and 54 s respectively. After 1,000 map changes, 11 pins (1.7%) no longer moved. Knollboard trades reading speed for the ability to change the map. It has not yet been tested with blind readers."
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "Report",
+    "headline": "Knollboard: A Low-Cost Pin Table That Redraws Raised Maps",
+    "description": "Knollboard is a 640-pin table that redraws raised maps with one travelling row of 20 motors. A final year project, with test results and limitations.",
+    "author": [
+      { "@type": "Person", "name": "Ben Example", "affiliation": { "@type": "Organization", "name": "Example University (fictional)" } },
+      { "@type": "Person", "name": "Cleo Sample", "affiliation": { "@type": "Organization", "name": "Example University (fictional)" } }
+    ],
+    "datePublished": "2026-05",
+    "keywords": ["tactile maps", "pin table", "refreshable display", "accessibility", "raised maps", "low-cost hardware"],
+    "abstract": "Refreshable pin-matrix surfaces can render tactile maps, but a dedicated actuator under every pin makes them expensive. We present Knollboard, a 32×20 pin table in which a single travelling row of 20 motors positions all 640 pins, column by column, and friction retains them. The materials cost €164. A complete map change takes 9.2 s on average, against 22 min to produce a new raised print. In a test with 14 blindfolded sighted volunteers, 12 located a landmark on the pin table and 14 on the raised print, and the median time to trace a route was 71 s and 54 s respectively. After 1,000 map changes, 11 pins (1.7%) no longer moved. Knollboard trades reading speed for the ability to change the map. It has not yet been tested with blind readers."
+  }
   </script>
 
   <!-- Inter at every weight the CSS uses: 400 body, 500 authors, 600 buttons and links, 700 title and headings. -->
@@ -77,7 +62,7 @@
   <!-- Figure viewer: keep with figure-viewer.js while any <img> has data-zoom; delete both otherwise. -->
   <link rel="stylesheet" href="./static/css/figure-viewer.css">
 
-  <!-- Icons are inline SVG: Font Awesome Free 6.7.2 (CC BY 4.0, https://fontawesome.com/license/free); the arXiv icon is from Academicons (SIL OFL 1.1). -->
+  <!-- Icons are inline SVG: Font Awesome Free 6.7.2 (CC BY 4.0, https://fontawesome.com/license/free); the arXiv icon is adapted from Academicons (SIL OFL 1.1). -->
   <script defer src="./static/js/index.js"></script>
   <script defer src="./static/js/figure-viewer.js"></script>
   <!-- Pauses <video autoplay> loops for reduced-motion visitors; delete when no video autoplays. -->
@@ -99,7 +84,8 @@
           <span class="author-block">Cleo Sample</span>
         </p>
         <p class="is-size-5 publication-affiliations">
-          <span class="author-block">Department of Imaginary Engineering, Example University (fictional)</span>
+          <span class="author-block">Department of Imaginary Engineering,</span>
+          <span class="author-block">Example University (fictional)</span>
         </p>
         <p class="publication-venue">Final year project, 2026</p>
         <p class="publication-awards"><svg class="icon-svg" viewBox="0 0 576 512" aria-hidden="true"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"/></svg><span>Engineering Design Prize 2026</span></p>
@@ -121,15 +107,15 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <p class="takeaway">A raised print shows only one place. Knollboard redraws its map: one travelling row of 20 motors sets all 640 pins, for &euro;164 in materials. Most blindfolded sighted volunteers still traced a route faster on a print.</p>
+      <p class="takeaway"><strong>One travelling row of 20 motors sets all 640 pins of our map table, changing the map in 9.2 s with €164 of materials.</strong> In a test with blindfolded sighted volunteers, a raised print was still faster to read; no blind reader has tried the table yet.</p>
       <figure>
         <video autoplay muted loop playsinline controls preload="metadata" width="960" height="540"
-               poster="./static/images/map-changes-poster.jpg"
-               aria-label="The pin table changing from a village map to hills, to a station plan and back">
-          <source src="./static/videos/map-changes-4x.mp4" type="video/mp4">
-          <a href="./static/videos/map-changes-4x.mp4">Download the clip (MP4)</a>
+               poster="./static/images/teaser-poster.jpg"
+               aria-label="The pin table changing between three maps at four times real speed">
+          <source src="./static/videos/map_changes_4x.mp4" type="video/mp4">
+          <a href="./static/videos/map_changes_4x.mp4">Download the teaser video (MP4)</a>
         </video>
-        <figcaption class="teaser-caption">Three map changes, shown at four times real speed: the board is set column by column, from a village to an island with hills, a train station, and back.</figcaption>
+        <figcaption class="teaser-caption">The table redraws itself column by column: a village, an island with two hills, and a train station. Shown at four times real speed, no sound.</figcaption>
       </figure>
     </div>
   </div>
@@ -148,24 +134,25 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">Video</h2>
     <figure class="figure-block">
-      <video controls playsinline preload="metadata" width="960" height="540" poster="./static/images/demo-poster.jpg"
-             aria-label="Knollboard demo video">
+      <video controls playsinline preload="none" width="960" height="540" poster="./static/images/demo-poster.jpg"
+             aria-label="Demo video of Knollboard, with motor sound and captions">
         <source src="./static/videos/demo.mp4" type="video/mp4">
-        <track kind="captions" src="./static/videos/demo.en.vtt" srclang="en" label="English" default>
+        <track kind="captions" src="./static/videos/demo.en.vtt" srclang="en" label="English">
         <a href="./static/videos/demo.mp4">Download the demo video (MP4)</a>
       </video>
       <figcaption>Demo with motor sound and captions (33 s).</figcaption>
     </figure>
-    <details class="figure-details">
-      <summary>Video transcript</summary>
-      <p>Knollboard: a pin table that redraws raised maps.</p>
-      <p>640 pins form a map you can read with your fingers.</p>
-      <p>The way to the church moves up and down, so a finger can follow it.</p>
-      <p>[motors whirr] A new map, in real time.</p>
-      <p>One row of 20 motors travels under the table and sets one column after another.</p>
-      <p>Now it is an island with two hills.</p>
-      <p>[motors whirr] A train station, at four times real speed.</p>
-      <p>We tested it with 14 blindfolded sighted volunteers. A raised print was faster to follow.</p>
+    <details class="figure-details"><summary>Transcript of the video</summary>
+      <div class="content">
+        <p>Knollboard: a pin table that redraws raised maps.</p>
+        <p>640 pins form a map you can read with your fingers.</p>
+        <p>The way to the church moves up and down, so a finger can follow it.</p>
+        <p>[motors whirr] A new map, in real time.</p>
+        <p>One row of 20 motors travels under the table and sets one column after another.</p>
+        <p>Now it is an island with two hills.</p>
+        <p>[motors whirr] A train station, at four times real speed.</p>
+        <p>We tested it with 14 blindfolded sighted volunteers. A raised print was faster to follow.</p>
+      </div>
     </details>
   </div>
 </section>
@@ -174,20 +161,20 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">How it works</h2>
     <div class="content" data-zoom-context>
-      <p>Pin tables usually put a motor under every pin, and the motors dominate the cost. Knollboard gives up speed to use far fewer: a carriage under the table holds 20 small motors, one for each row. It stops under a column, sets that column&rsquo;s 20 pins, and moves on. A rubber sheet grips every pin, so the board needs no power to hold a map.</p>
-      <figure class="figure-block">
-        <img src="./static/images/mechanism.png" alt="Side view of one row: a motor on a moving carriage sets one pin at a time; pins behind it show the new map and pins ahead the old one" width="1400" height="640" data-zoom data-zoom-title="How the board sets its pins">
+      <p>Raised maps let a reader explore a place by touch, but a raised print shows only one place. Pin tables can change what they show, but the usual design has a motor under every pin, and the motors dominate the cost. We asked whether far fewer motors are enough if the map does not need to change quickly.</p>
+      <figure class="figure-block is-wide">
+        <img src="./static/images/mechanism.png" alt="Side view of one row of pins: a carriage with a motor moves along under the table; pins behind it show the new map, pins ahead still show the old one, and a rubber sheet holds them all"
+             width="1400" height="640" data-zoom data-zoom-title="How the board sets its pins">
         <figcaption><strong>Figure 1.</strong> Side view along one row. The carriage sets one column at a time; the rubber sheet holds the pins.</figcaption>
       </figure>
-      <p>The board has 32 columns and 20 rows of pins, 6 mm apart, so the map measures 192 by 120 mm. Each pin stops at one of 8 heights above the flat position, up to 9 mm, and has a white cap and a blue shaft so that raised pins also stand out to the eye.</p>
-      <p>A small program turns a map tile into 32 by 20 cells and gives each a height: streets low, buildings high, open ground flat; for hills, the height follows the terrain. A route can be marked by moving its pins gently up and down. The code for this map tool and for the carriage and motors is not public.</p>
+      <p><strong>One travelling row of motors.</strong> A carriage under the table carries 20 small motors, one for each row. It stops under a column, the motors push or pull its 20 pins to their heights, and it moves on to the next of the 32 columns. A rubber sheet grips every pin, so a pin stays where it was left and the board needs no power to hold a map.</p>
+      <p><strong>From map to pins.</strong> A small program divides a map tile into 32 by 20 cells and gives each cell a height: streets low, buildings high, open ground flat. For hills, the height follows the terrain. A route can be marked by moving its pins gently up and down.</p>
+      <p><strong>The board.</strong> Pins are 6 mm apart, so the map measures 192 by 120 mm. Each pin stops at one of 8 heights above the flat position, up to 9 mm, and has a white cap and a blue shaft, so raised pins also stand out to the eye.</p>
     </div>
-    <details class="figure-details">
-      <summary>Earlier versions</summary>
-      <p>A hand-set board with 8 by 8 pins came first. The motors of the January version were too weak for the rubber sheet and were replaced.</p>
+    <details class="figure-details"><summary>Earlier versions, with a photo of the first prototype</summary>
       <figure class="figure-block">
-        <img src="./static/images/first-prototype.png" alt="Small wooden prototype with an 8 by 8 grid of hand-set pins" width="900" height="600" loading="lazy">
-        <figcaption>The first, hand-set prototype.</figcaption>
+        <img src="./static/images/first_prototype.png" alt="A small wooden box with a grid of 8 by 8 pins, some raised to form roads and buildings" width="900" height="600" loading="lazy" data-zoom>
+        <figcaption>A hand-set board with 8 by 8 pins came first. The motors of the January version were later too weak for the rubber sheet and were replaced.</figcaption>
       </figure>
     </details>
   </div>
@@ -195,72 +182,39 @@
 
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">One table, different maps</h2>
-    <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Maps on the finished board">
-      <div class="carousel-viewport">
-        <div class="carousel-track">
-          <div class="carousel-slide">
-            <figure class="carousel-card">
-              <img src="./static/images/board-village.png" alt="Pins raised as two roads, a lane and eight building blocks" width="1440" height="810" loading="lazy" data-zoom>
-              <figcaption>A village: two roads, a lane and eight buildings.</figcaption>
-            </figure>
-          </div>
-          <div class="carousel-slide">
-            <figure class="carousel-card">
-              <img src="./static/images/board-island.png" alt="Pins raised to different heights forming an island with two hills" width="1440" height="810" loading="lazy" data-zoom>
-              <figcaption>An island with two hills; pin height follows the terrain.</figcaption>
-            </figure>
-          </div>
-          <div class="carousel-slide">
-            <figure class="carousel-card">
-              <img src="./static/images/board-station.png" alt="Pins raised as the walls, platforms and openings of a train station" width="1440" height="810" loading="lazy" data-zoom>
-              <figcaption>A train station.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
     <h2 class="title is-3">Results</h2>
     <div class="content">
-      <p>A new map took 9.2 s on average over 50 changes (8.9 to 9.6 s), against 22 min on average to make a new raised print in the department workshop (5 prints).</p>
-      <p>For the reading test, 14 sighted volunteers, blindfolded, used the pin table and a raised print of a similar village, in random order. They looked for the church with their fingers, then traced a route. All 14 finished the route on both. The raised print did better on both measures, and 11 of the 14 were faster with it.</p>
+      <p>On the raised print, routes were traced faster and more volunteers found the church; the pin table is much quicker to give a new map. Each of the 14 sighted volunteers, blindfolded, used the table and a raised print of a similar village, in random order: they looked for the church, then traced a route. All 14 finished the route on both, and 11 were faster with the print.</p>
     </div>
     <div class="table-figure">
-      <p class="table-caption" id="table-1-caption"><strong>Table 1.</strong> Reading test with 14 blindfolded sighted volunteers on the pin table and the raised print, and the time to get a new map.</p>
+      <p class="table-caption" id="table-1-caption"><strong>Table 1.</strong> Reading test with 14 blindfolded sighted volunteers, and the time to get a new map (pin table: mean of 50 changes, 8.9 to 9.6 s; raised print: mean of 5 prints in the department workshop).</p>
       <div class="table-container" role="region" aria-labelledby="table-1-caption" tabindex="0">
         <table class="table is-narrow is-numeric">
-          <thead>
-            <tr><th scope="col">Measure</th><th scope="col">Pin table</th><th scope="col">Print</th></tr>
-          </thead>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Pin table</th><th scope="col">Print</th></tr></thead>
           <tbody>
             <tr><th scope="row">Church found (of 14)</th><td>12</td><td>14</td></tr>
-            <tr><th scope="row">Median route time</th><td>71 s</td><td>54 s</td></tr>
-            <tr><th scope="row">New map ready in</th><td>9.2 s</td><td>22 min</td></tr>
+            <tr><th scope="row">Median route time (s)</th><td>71</td><td>54</td></tr>
+            <tr><th scope="row">New map takes</th><td>9.2 s</td><td>22 min</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <div class="content" data-zoom-context>
+    <details class="figure-details"><summary>Each volunteer's route times (plot)</summary>
       <figure class="figure-block">
-        <img src="./static/images/test-times.png" alt="Paired plot of route tracing times: 11 of 14 volunteers were faster on the raised print; medians 71 s on the pin table and 54 s on the print" width="1200" height="660" data-zoom data-zoom-title="Time to trace the route" loading="lazy">
+        <img src="./static/images/test_times.png" alt="Route times of 14 volunteers on the pin table and the raised print, joined per volunteer; the median is 71 s on the table and 54 s on the print" width="1200" height="660" loading="lazy" data-zoom>
         <figcaption><strong>Figure 2.</strong> Time to trace the route. Each line is one volunteer; the thick marks are medians.</figcaption>
       </figure>
-      <p>After 1,000 map changes, 11 of the 640 pins (1.7%) no longer moved, most of them at the edge, where the rubber sheet is tightest. The materials cost &euro;164, not counting tools or our own time.</p>
+    </details>
+    <div class="content">
+      <p><strong>Endurance.</strong> After 1,000 map changes, 11 of 640 pins (1.7%) no longer moved. Most were at the edge, where the rubber sheet is tightest.</p>
+      <p><strong>Cost.</strong> The materials cost €164, without tools or our own time.</p>
     </div>
-    <details class="figure-details">
-      <summary>Cost of the materials (Table 2)</summary>
+    <details class="figure-details"><summary>Cost of the materials by part</summary>
     <div class="table-figure">
-      <p class="table-caption" id="table-2-caption"><strong>Table 2.</strong> Cost of the materials (&euro;).</p>
+      <p class="table-caption" id="table-2-caption"><strong>Table 2.</strong> Cost of the materials (€).</p>
       <div class="table-container" role="region" aria-labelledby="table-2-caption" tabindex="0">
         <table class="table is-narrow is-numeric">
-          <thead>
-            <tr><th scope="col">Part</th><th scope="col">Cost</th></tr>
-          </thead>
+          <thead><tr><th scope="col">Part</th><th scope="col">Cost</th></tr></thead>
           <tbody>
             <tr><th scope="row">Pin motors (20)</th><td>46</td></tr>
             <tr><th scope="row">Pins and guide plate</th><td>38</td></tr>
@@ -280,8 +234,8 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">Limitations</h2>
     <div class="content">
-      <p><strong>No blind reader has used the board</strong>, so we cannot say how well it serves them. The test used sighted people wearing blindfolds, who are not used to reading by touch.</p>
-      <p>It used one village map and one route, indoors and at a desk; nobody used the board to find their way in a real place. A smooth printed line is easier to follow than a row of separate pins, so a raised print remains the better choice for one place that does not change. A closer pin spacing would probably help tracing; we did not test this. Stuck pins have to be freed by hand.</p>
+      <p>We tested with sighted people wearing blindfolds, who are not used to reading by touch. No blind reader has used the board, so we cannot say how well it serves them. The test used one village map and one route, indoors and at a desk; nobody used the board to find their way in a real place.</p>
+      <p>A smooth printed line is easier to follow than a row of separate pins, so the raised print stays the better choice for one place that does not change. A closer pin spacing would probably help tracing; we did not test this. Stuck pins have to be freed by hand.</p>
     </div>
   </div>
 </section>
@@ -290,7 +244,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">Acknowledgments</h2>
     <div class="content">
-      <p>Supervised by Dr. Dana Specimen.</p>
+      <p>This project was supervised by Dr. Dana Specimen.</p>
     </div>
   </div>
 </section>

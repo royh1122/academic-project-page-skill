@@ -215,8 +215,11 @@ summary:focus-visible {
 }
 
 .publication-venue {
+  padding: .5rem 1rem;
+  border-radius: var(--border-radius);
   color: var(--text-secondary);
-  font-weight: 500;
+  background: var(--background-accent);
+  font-weight: 600;
 }
 
 /* A pill in a warm tone, so it reads as recognition, not an alert.
@@ -265,17 +268,8 @@ summary:focus-visible {
   background: var(--button-background);
 }
 
-/* The first link is the main one; the rest are quiet. */
-.publication-links .button ~ .button {
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  background: var(--background-primary);
-}
-
 .button.is-dark:hover,
-.button.is-dark:focus-visible,
-.publication-links .button ~ .button:hover,
-.publication-links .button ~ .button:focus-visible {
+.button.is-dark:focus-visible {
   color: var(--on-primary);
   background: var(--primary-color);
 }
@@ -366,9 +360,14 @@ main video {
 .takeaway {
   margin-bottom: 1.5rem;
   color: var(--text-primary);
-  font-size: clamp(1.25rem, 1.1rem + .7vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* Its main sentence. */
+.takeaway strong {
+  color: inherit;
 }
 
 /* ---------- Example block and bar chart (layout-polish.md, Examples and result charts) ---------- */
